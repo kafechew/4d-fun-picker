@@ -5,6 +5,6 @@ A small static page that gives a random four-digit pick for fun, with an optiona
 **For entertainment only.** Every 4D number has the same odds in every draw. Past results and the picker's digit lean cannot predict or improve a result. There are no buying or betting links.
 
 - `index.html`: the whole page (data is embedded, no build step).
-- `data/`: the same draw history as CSV and JSON, 1 Jan 2025 to 13 Dec 2026 (319 draws), taken from unofficial results sites (lotteryguru.com, go4d.my) and not checked against Damacai's official site.
+- `data/`: the same draw history as CSV and JSON, 1 Jan 2005 to 13 Dec 2026 (3,685 draws). Mostly from the open [riverbird83/malaysia-4d](https://github.com/riverbird83/malaysia-4d) dataset (MIT licence), with two 2012 draws from go4d.my. These are unofficial copies, not checked against Damacai's official site. The 2020 and 2021 gaps are the lockdown pauses when no draws were held.
 
 Hosted with GitHub Pages from the `main` branch, root folder.
