@@ -838,7 +838,7 @@ function drawDots(anim){const col=dotColor();dg.clearRect(0,0,dc.width,dc.height
   let r=0;const per=Math.max(1,Math.round(G.rows/25));const step=()=>{for(let k=0;k<per&&r<G.rows;k++,r++)for(let c=0;c<G.cols;c++)dot(r,c);if(r<G.rows)requestAnimationFrame(step);else dotsDrawn=true};step()}
 function ring(cls,n){const w=$('dotwrap');w.querySelectorAll('.ring.'+cls).forEach(e=>e.remove());if(n==null)return;const[x,y]=dotXY(n);const e=document.createElement('div');e.className='ring '+cls;
   const box=dc.getBoundingClientRect(),wb=w.getBoundingClientRect();e.style.left=(box.left-wb.left+x/dc.width*box.width)+'px';e.style.top=(box.top-wb.top+y/dc.height*box.height)+'px';w.append(e)}
-function mineNum(){const q=$('q').value.replace(/\D/g,'');return cur||(q.length===4?q:'')}
+function mineNum(){const q=$('q').value.replace(/\D/g,'');return cur||(q.length===G.d?q:'')}
 function markDots(){ring('mine',mineNum()||null);if(winDot)ring('win',winDot)}
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){drawDots(true);o.disconnect();setTimeout(markDots,400)}}).observe(dc);
 addEventListener('resize',markDots);
