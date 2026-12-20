@@ -34,7 +34,7 @@ header p.sub{margin:8px 0 0;max-width:62ch;opacity:.92}
 .drum{width:clamp(96px,22vw,132px);aspect-ratio:1;border-radius:50%;position:relative;flex:none;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(255,255,255,.08) 60%,rgba(0,0,0,.15));border:4px solid var(--gold);box-shadow:inset 0 0 0 4px rgba(0,0,0,.12);overflow:hidden}
 .drum i{position:absolute;width:24%;aspect-ratio:1;border-radius:50%;background:#fff;color:#141012;font:800 clamp(11px,2.6vw,15px)/1 Archivo,sans-serif;font-style:normal;display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
 .drum i.f{background:#ffe9a8}
-.drum.go i{animation:tumble .5s ease-in-out infinite alternate}
+.drum.spinning i{animation:tumble .5s ease-in-out infinite alternate}
 @keyframes tumble{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(var(--x1),var(--y1)) rotate(90deg)}60%{transform:translate(var(--x2),var(--y2)) rotate(220deg)}100%{transform:translate(var(--x3),var(--y3)) rotate(360deg)}}
 .balls{display:flex;gap:clamp(8px,2vw,16px);flex-wrap:wrap}
 .digit{width:clamp(60px,15vw,108px);aspect-ratio:1;border-radius:50%;background:#fff;color:#141012;display:grid;place-items:center;font-size:clamp(38px,9vw,70px);font-weight:800;box-shadow:inset 0 -8px 0 rgba(0,0,0,.08),0 0 0 5px var(--gold)}
@@ -42,7 +42,7 @@ header p.sub{margin:8px 0 0;max-width:62ch;opacity:.92}
 .digit.wait{background:rgba(255,255,255,.18);color:rgba(255,255,255,.7);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
 .digit.drop{animation:drop .42s cubic-bezier(.3,1.4,.6,1)}
 @keyframes drop{0%{transform:translateY(-70px) scale(.6);opacity:0}70%{opacity:1}100%{transform:none}}
-@media(prefers-reduced-motion:reduce){.digit.drop,.drum.go i{animation:none}}
+@media(prefers-reduced-motion:reduce){.digit.drop,.drum.spinning i{animation:none}}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
 button{font:600 17px Inter,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:0;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -262,13 +262,13 @@ $('theme').addEventListener('click',()=>{const c=document.documentElement.datase
 
 /* draw machine */
 const drum=$('drum');
-drum.innerHTML=Array.from({length:10},(_,d)=>{const a=d/10*Math.PI*2,r=26;const x=50+r*Math.cos(a)-12,y=50+r*Math.sin(a)-12;const j=()=>Math.round((Math.random()-.5)*70)+'px';return `<i class="${FIRE.includes(d)||EARTH.includes(d)?'f':''}" style="left:${x}%;top:${y}%;--x1:${j()};--y1:${j()};--x2:${j()};--y2:${j()};--x3:${j()};--y3:${j()};animation-delay:-${(d*.07).toFixed(2)}s">${d}</i>`}).join('');
+drum.innerHTML=Array.from({length:10},(_,d)=>{const P=[[18,52],[40,60],[62,54],[28,30],[50,36],[70,30],[14,30],[38,10],[60,12],[50,74]][d];const x=P[0],y=P[1];const j=()=>Math.round((Math.random()-.5)*70)+'px';return `<i class="${FIRE.includes(d)||EARTH.includes(d)?'f':''}" style="left:${x}%;top:${y}%;--x1:${j()};--y1:${j()};--x2:${j()};--y2:${j()};--x3:${j()};--y3:${j()};animation-delay:-${(d*.07).toFixed(2)}s">${d}</i>`}).join('');
 const rnd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296};
 const weights=()=>Array.from({length:10},(_,d)=>!$('lean').checked?1:FIRE.includes(d)?1.6:EARTH.includes(d)?1.3:1);
 function digit(){const w=weights(),t=w.reduce((a,b)=>a+b,0);let r=rnd()*t;for(let d=0;d<10;d++){r-=w[d];if(r<0)return d}return 9}
 const ball=(d,cls)=>`<div class="digit${FIRE.includes(d)||EARTH.includes(d)?' fav':''}${cls?' '+cls:''}">${d}</div>`;
 const picks=[];let cur='',timers=[],busy=false;
-function finish(ds){timers.forEach(clearTimeout);timers=[];busy=false;drum.classList.remove('go');
+function finish(ds){timers.forEach(clearTimeout);timers=[];busy=false;drum.classList.remove('spinning');
   $('balls').innerHTML=ds.map(d=>ball(d)).join('');
   picks.unshift(cur);picks.length=Math.min(picks.length,6);
   $('recent').textContent=picks.length>1?'Earlier picks: '+picks.slice(1).join(', '):'';
@@ -280,7 +280,7 @@ $('pick').addEventListener('click',()=>{
   if(reduce){finish(ds);return}
   busy=true;$('pick').textContent='Skip';$('story').hidden=true;
   $('balls').innerHTML=ds.map(()=>'<div class="digit wait">?</div>').join('');
-  drum.classList.add('go');
+  drum.classList.add('spinning');
   ds.forEach((d,i)=>timers.push(setTimeout(()=>{const b=$('balls').children[i];b.outerHTML=ball(d,'drop');navigator.vibrate?.(15)},650+i*380)));
   timers.push(setTimeout(()=>finish(ds),650+4*380+250));
 });
@@ -320,10 +320,10 @@ async function makeCard(){
   const ds=cur.split(''),r=105,gap=36,x0=W/2-(4*2*r+3*gap)/2+r;
   ds.forEach((d,i)=>{const x=x0+i*(2*r+gap),y=520;g.beginPath();g.arc(x,y,r+14,0,7);g.fillStyle='#f2b705';g.fill();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#fff';g.fill();g.fillStyle='#141012';g.font='800 150px Archivo, Inter, sans-serif';g.textBaseline='middle';g.fillText(d,x,y+8);g.textBaseline='alphabetic'});
   g.fillStyle='#fff';g.font='600 44px Inter, sans-serif';g.fillText('Next draw',W/2,780);
-  g.font='800 64px Archivo, Inter, sans-serif';g.fillText(nextLabel(),W/2,860);
+  let fs=64;g.font=`800 ${fs}px Archivo, Inter, sans-serif`;while(g.measureText(nextLabel()).width>W-100&&fs>30){fs-=2;g.font=`800 ${fs}px Archivo, Inter, sans-serif`}g.fillText(nextLabel(),W/2,860);
   const h=where&&where[cur];g.font='400 38px Inter, sans-serif';g.globalAlpha=.9;
   if(D)g.fillText(h?`Won ${h.length} prize${h.length>1?'s':''} in ${D.length.toLocaleString()} draws since 1992`:`No prize in ${D.length.toLocaleString()} draws since 1992`,W/2,950);g.globalAlpha=1;
-  g.fillStyle='#141012';g.font='800 46px Archivo, Inter, sans-serif';g.fillText('Every number has the same 1 in 10,000 odds.',W/2,H-200);
+  g.fillStyle='#141012';g.font='800 46px Archivo, Inter, sans-serif';{let f=46;while(g.measureText('Every number has the same 1 in 10,000 odds.').width>W-80&&f>28){f-=2;g.font=`800 ${f}px Archivo, Inter, sans-serif`}}g.fillText('Every number has the same 1 in 10,000 odds.',W/2,H-200);
   g.font='400 36px Inter, sans-serif';g.fillText('Random pick, no predictions. Only spend what you planned.',W/2,H-140);
   g.font='600 32px Inter, sans-serif';g.fillText('kafechew.github.io/4d-fun-picker',W/2,H-70);
   return c;}
@@ -340,13 +340,13 @@ function checkNum(){const out=$('numout');const q=$('q').value.replace(/\D/g,'')
   if(!where){out.textContent='Past draws are still loading.';return}
   const h=where[q]||[],bet=$('bet').value,P=PRIZE[bet];
   const spent=D.length,back=h.reduce((a,[,p])=>a+P[p],0),net=back-spent,avg=AVG[bet];
-  const kinds={};for(const[,p]of h)kinds[p]=(kinds[p]||0)+1;
+  const kinds={};for(const[,p]of h)kinds[p]=(kinds[p]||0)+1;const BET=bet==='big'?'Big':'Small';const KN={'1st':['first prize','first prizes'],'2nd':['second prize','second prizes'],'3rd':['third prize','third prizes'],'Starter':['starter prize','starter prizes'],'Consolation':['consolation prize','consolation prizes']};const kindText=['1st','2nd','3rd','Starter','Consolation'].filter(k=>kinds[k]).map(k=>`${kinds[k]} ${KN[k][kinds[k]>1?1:0]}`).join(', ');
   const ahead=TOT[bet].ahead;
-  out.innerHTML=`<div class="money"><div><b>${rm(spent)}</b><span>spent, RM1 ${bet} in each of ${D.length.toLocaleString()} draws</span></div><div><b>${rm(back)}</b><span>paid back by ${esc(q)}</span></div><div class="${net<0?'neg':''}"><b>${net<0?'−':'+'}${rm(Math.abs(net))}</b><span>${net<0?'down overall':'up overall'}</span></div></div>`+
-   `<p class="small" style="margin:0">Across all 10,000 numbers, RM1 ${bet} in every draw paid back an average of <b>${(avg*100).toFixed(0)} sen</b> for each RM1. ${ahead.toLocaleString()} of the 10,000 numbers would have ended up ahead, and that says nothing about which will win next.</p>`+
-   `<div class="meter" aria-hidden="true"><div style="width:${Math.min(100,avg*100).toFixed(1)}%"></div></div>`+
+  out.innerHTML=`<div class="money"><div><b>${rm(spent)}</b><span>spent, RM1 ${BET} in each of ${D.length.toLocaleString()} draws</span></div><div><b>${rm(back)}</b><span>paid back by ${esc(q)}</span></div><div class="${net<0?'neg':''}"><b>${net<0?'−':'+'}${rm(Math.abs(net))}</b><span>${net<0?'down overall':'up overall'}</span></div></div>`+
+   `<p class="small" style="margin:0">Across all 10,000 numbers, RM1 ${BET} in every draw paid back an average of <b>${(avg*100).toFixed(0)} sen</b> for each RM1. ${ahead.toLocaleString()} of the 10,000 numbers would have ended up ahead, and that says nothing about which will win next.</p>`+
+   `<div class="meter" aria-hidden="true"><div style="width:${Math.min(100,avg*100).toFixed(1)}%"></div></div><p class="small" style="margin:0">The gold part is what came back from each RM1, on average across every number.</p>`+
    `<h3>${h.length?`${esc(q)} won ${h.length} prize${h.length>1?'s':''}`:`${esc(q)} didn't win a prize in these draws`}</h3>`+
-   (h.length?`<p class="small" style="margin:0">${Object.entries(kinds).map(([k,v])=>`${v} ${k.toLowerCase()}`).join(', ')}. Tap a date to see that draw.</p><ul id="hits">${h.slice().reverse().map(([d,p])=>`<li><a href="#date" data-d="${d}">${esc(fmtDate(d))}</a>: ${esc(p)}</li>`).join('')}</ul>`:'<p class="small">That says nothing about the next draw.</p>');
+   (h.length?`<p class="small" style="margin:0">${kindText}. Tap a date to see that draw.</p><ul id="hits">${h.slice().reverse().map(([d,p])=>`<li><a href="#date" data-d="${d}">${esc(fmtDate(d))}</a>: ${esc(p)}</li>`).join('')}</ul>`:'<p class="small">That says nothing about the next draw.</p>');
   out.querySelectorAll('a[data-d]').forEach(a=>a.onclick=()=>{showDate(a.dataset.d)});}
 $('find').addEventListener('click',checkNum);$('bet').addEventListener('change',()=>{if($('q').value)checkNum()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')checkNum()});
