@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kafechew.github.io/4d-fun-picker/sitemap.xml
+Sitemap: https://4d.kheai.com/sitemap.xml

@@ -12,4 +12,4 @@ A small static page in English, Malay and Chinese for a random four-digit pick, 
 - `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`: home-screen install and offline copy. The service worker always tries the network first, so a new data update shows on the next visit.
 - `data/`: the same draw history as CSV and JSON, 1 Jan 1992 to 13 Dec 2026 (5,762 draws). Draws since 2005 are mostly from the open [riverbird83/malaysia-4d](https://github.com/riverbird83/malaysia-4d) dataset (MIT licence). Draws from 1992 to 2004 are from go4d.my, which has no record of four draws from 1994 and 1996. These are unofficial copies, not checked against Damacai's official site. The 2020 and 2021 gaps are the lockdown pauses when no draws were held.
 
-Hosted with GitHub Pages from the `main` branch, root folder.
+Hosted with GitHub Pages from the `main` branch, root folder, at https://4d.kheai.com/.
