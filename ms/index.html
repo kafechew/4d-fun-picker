@@ -99,8 +99,9 @@ section{padding:40px 0;border-bottom:1px solid var(--line);scroll-margin-top:60p
 .lead{color:var(--soft);max-width:70ch;margin:0 0 20px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 @media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.dotwrap{position:relative;max-width:560px;aspect-ratio:1;background:var(--panel);border-radius:16px;padding:8px}
-.dotwrap canvas{width:100%;height:100%;display:block}
+.dotwrap{position:relative;max-width:560px;background:var(--panel);border-radius:16px;padding:8px}
+.dotwrap canvas{width:100%;height:auto;display:block}
+[hidden]{display:none!important}
 .ring{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
 .ring.win{width:34px;height:34px;border:4px solid var(--gold);box-shadow:0 0 0 4px rgba(242,183,5,.35);animation:pulse 1s ease-in-out infinite alternate}
 .ring.mine{width:24px;height:24px;border:3px solid var(--red)}
@@ -243,7 +244,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
  </div>
 </div>
 
-<nav class="jump" aria-label="Sections"><div class="wrap"><a href="#dots" data-t="navOdds">Peluang</a><a href="#number" data-t="navNum">Nombor anda</a><a href="#date" data-t="navDate">Ikut tarikh</a><a href="#years" data-t="navYears">Tahun</a><a href="#digits" data-t="navDigits">Digit</a><a href="#lab" data-t="navLab">Makmal peluang</a><a href="#lean" data-t="navLean">Carta</a><a href="#latest-s" data-t="navLatest">Terkini</a><a href="#faq" data-t="navFaq">Soalan</a><a href="{other}" class="other" data-t="navOther">Versi 3D</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="wrap"><a href="#dots" data-t="navOdds">Peluang</a><a href="#number" data-t="navNum">Nombor anda</a><a href="#date" data-t="navDate">Ikut tarikh</a><a href="#years" data-t="navYears">Tahun</a><a href="#digits" data-t="navDigits">Digit</a><a href="#lab" data-t="navLab">Makmal peluang</a><a href="#lean" data-t="navLean">Carta</a><a href="#latest-s" data-t="navLatest">Terkini</a><a href="#faq" data-t="navFaq">Soalan</a><a href="../3d/ms/" class="other" data-t="navOther">Versi 3D</a></div></nav>
 
 <section id="dots">
  <div class="wrap grid2">
@@ -744,6 +745,7 @@ $('theme').addEventListener('click',()=>setTheme(themes[(themes.indexOf(curTheme
 function applyText(){
   document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
   document.querySelectorAll('[data-t]').forEach(el=>{const v=T(el.dataset.t);if(typeof v==='string')el.innerHTML=fill(v)});
+  document.querySelectorAll('a.other').forEach(a=>a.href=fill('{other}'));
   $('cnyfrom').placeholder=T('cnyFrom');$('cnyfrom').setAttribute('aria-label',T('cnyFrom'));
   $('langs').innerHTML=LANGS.length>1?LANGS.map(l=>`<button aria-pressed="${l===lang}" data-l="${l}">${LNAME[l]}</button>`).join(''):'';
   $('langs').hidden=LANGS.length<2;
@@ -1078,7 +1080,7 @@ function build(rows){
   if(cur&&!$('story').hidden)story(!!curNames);
 }
 applyText();refresh();
-if(/^\d{4}$/.test(QN)){cur=QN;sharedIn=QN;picks.unshift(cur);renderBalls(cur.split('').map(Number));$('copy').hidden=false;$('pick').textContent=T('spinOwn');$('q').value=cur;story();}
+if(QN.length===G.d){cur=QN;sharedIn=QN;picks.unshift(cur);renderBalls(cur.split('').map(Number));$('copy').hidden=false;$('pick').textContent=T('spinOwn');$('q').value=cur;story();}
 const start=()=>requestAnimationFrame(()=>setTimeout(init,0));
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();
 }
