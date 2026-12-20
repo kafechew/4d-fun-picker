@@ -6,28 +6,32 @@
 <title>4D fun picker</title>
 <meta name="description" content="A just-for-fun 4D number picker with past-draw stats. Every number has the same odds; nothing here predicts a draw.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="claude:search" content="A just-for-fun Damacai 4D number picker. Press a button for a random four-digit pick from a little draw machine, optionally leaning toward fire and earth digits from a Chinese five-elements chart. Look up any past draw by date, see a number's history since 1992 and what buying it every draw would have cost, and make a share picture. Every number has the same odds and nothing here predicts a draw.">
+<meta name="claude:search" content="A just-for-fun Damacai 4D number picker in English and Malay. Spin a little draw machine for a random four-digit pick, alone or passing the phone with friends, optionally leaning toward fire and earth digits from a Chinese five-elements chart. See the 1 in 10,000 odds as 10,000 dots with pretend draws, look up any past draw by date, swipe a fact card for every year since 1992, check a number's history and what buying it every draw would have cost, and make a share picture. Every number has the same odds and nothing here predicts a draw.">
 <meta name="theme-color" content="#c8102e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140708);--ink:light-dark(#141012,#f6eeee);--soft:light-dark(#5e5458,#c9b9bb);--red:light-dark(#c8102e,#9e0f24);--redink:#fff;--gold:light-dark(#f2b705,#f5c542);--line:light-dark(#eadfe0,#3a2326);--panel:light-dark(#fbf3f3,#241112);--card:light-dark(#ffffff,#1c0b0c)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140708);--ink:light-dark(#141012,#f6eeee);--soft:light-dark(#5e5458,#c9b9bb);--red:light-dark(#c8102e,#9e0f24);--redink:#fff;--gold:light-dark(#f2b705,#f5c542);--line:light-dark(#eadfe0,#3a2326);--panel:light-dark(#fbf3f3,#241112);--card:light-dark(#ffffff,#1c0b0c);--dot:light-dark(#d4bcbf,#6a3d42)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.digit,.big{font-family:Archivo,Inter,sans-serif}
-h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0;font-weight:800}
-h2{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:0 0 8px;font-weight:800}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+h1,h2,h3,.digit,.big{font-family:Archivo,Inter,"PingFang SC","Noto Sans SC",sans-serif}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:0;font-weight:800}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 8px;font-weight:800}
 h3{font-size:18px;margin:18px 0 8px;font-weight:800}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 header{background:var(--red);color:var(--redink);padding:18px 0 32px;padding-top:max(18px,env(safe-area-inset-top))}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.topbar .tag{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.topbar .tag{white-space:nowrap}.topbar .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.topbar .tag{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;white-space:nowrap;padding-top:10px}
+.topbar .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .mini{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.mini[aria-pressed=true]{background:rgba(255,255,255,.22)}
+.langs{display:inline-flex;border:2px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden}
+.langs button{min-height:36px;padding:0 12px;border-radius:0;background:transparent;color:#fff;font-size:14px}
+.langs button[aria-pressed=true]{background:#fff;color:#141012}
 header p.sub{margin:8px 0 0;max-width:62ch;opacity:.92}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:20px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
@@ -38,6 +42,8 @@ header p.sub{margin:8px 0 0;max-width:62ch;opacity:.92}
 .drum.spinning i{animation:tumble .5s ease-in-out infinite alternate}
 @keyframes tumble{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(var(--x1),var(--y1)) rotate(90deg)}60%{transform:translate(var(--x2),var(--y2)) rotate(220deg)}100%{transform:translate(var(--x3),var(--y3)) rotate(360deg)}}
 .balls{display:flex;gap:clamp(8px,2vw,16px);flex-wrap:wrap}
+.slot{display:grid;justify-items:center;gap:6px}
+.slot small{font-size:12px;opacity:.9;max-width:clamp(60px,15vw,108px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .digit{width:clamp(60px,15vw,108px);aspect-ratio:1;border-radius:50%;background:#fff;color:#141012;display:grid;place-items:center;font-size:clamp(38px,9vw,70px);font-weight:800;box-shadow:inset 0 -8px 0 rgba(0,0,0,.08),0 0 0 5px var(--gold)}
 .digit.fav{box-shadow:inset 0 -8px 0 rgba(0,0,0,.08),0 0 0 5px var(--gold),0 0 0 10px rgba(255,255,255,.35)}
 .digit.wait{background:rgba(255,255,255,.18);color:rgba(255,255,255,.7);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
@@ -46,18 +52,22 @@ header p.sub{margin:8px 0 0;max-width:62ch;opacity:.92}
 @media(prefers-reduced-motion:reduce){.digit.drop,.drum.spinning i{animation:none}}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
 button{font:600 17px Inter,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:0;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .go{background:var(--gold);color:#141012}
 .ghost{background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.5)}
 label.tog{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
 label.tog input{width:22px;height:22px;accent-color:var(--gold)}
-.story{margin-top:14px;background:rgba(0,0,0,.18);border-radius:14px;padding:12px 16px;max-width:60ch}
-.story[hidden]{display:none}
-.story b{font-family:Archivo,sans-serif}
-.story .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.story .acts button{min-height:40px;font-size:15px;padding:0 16px}
+.panel{margin-top:14px;background:rgba(0,0,0,.18);border-radius:14px;padding:12px 16px;max-width:60ch}
+.panel[hidden]{display:none}
+.panel b{font-family:Archivo,sans-serif}
+.panel .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.panel .acts button{min-height:40px;font-size:15px;padding:0 16px}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.names input{font:600 16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff}
+.names input::placeholder{color:rgba(255,255,255,.7)}
 .drawcard{background:rgba(0,0,0,.18);border-radius:18px;padding:20px 22px}
-.drawcard .big{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.1}
+.drawcard .big{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.15}
 .count{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
 .count b{font:800 28px Archivo,sans-serif;display:block;line-height:1}
 .count span{font-size:13px;opacity:.85}
@@ -72,6 +82,22 @@ section{padding:40px 0;border-bottom:1px solid var(--line);scroll-margin-top:60p
 .lead{color:var(--soft);max-width:70ch;margin:0 0 20px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
 @media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.dotwrap{position:relative;max-width:560px;aspect-ratio:1;background:var(--panel);border-radius:16px;padding:8px}
+.dotwrap canvas{width:100%;height:100%;display:block}
+.ring{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+.ring.win{width:34px;height:34px;border:4px solid var(--gold);box-shadow:0 0 0 4px rgba(242,183,5,.35);animation:pulse 1s ease-in-out infinite alternate}
+.ring.mine{width:24px;height:24px;border:3px solid var(--red)}
+@keyframes pulse{to{transform:translate(-50%,-50%) scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.ring.win{animation:none}}
+.dotout{min-height:3em;margin-top:12px}
+.dotout b{font-family:Archivo,sans-serif}
+.yrs{display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,320px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.yr{scroll-snap-align:start;background:var(--panel);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.yr .y{font:800 40px Archivo,sans-serif;line-height:1;color:var(--red)}
+.yr .n{font-weight:600}
+.yr ul{margin:4px 0 0;padding-left:1.1em;font-size:14px;color:var(--soft)}
+.yr ul b{color:var(--ink);font-family:Archivo,sans-serif;letter-spacing:.03em}
+.yr button{margin-top:auto;min-height:40px;font-size:14px;background:var(--card);color:var(--ink);border:2px solid var(--line)}
 .bars{display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:2.2em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
 .bar .d{font:800 22px Archivo,sans-serif;text-align:center}
@@ -94,6 +120,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line);scroll-margin-top:60p
 .search input.num{letter-spacing:.2em;width:7em}
 .search button,.btn{background:var(--red);color:#fff}
 .btn2{background:var(--panel);color:var(--ink)}
+.btn3,.search .btn3{background:var(--card);color:var(--ink);border:2px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chips button{min-height:38px;font-size:14px;padding:0 14px;background:var(--panel);color:var(--ink)}
 .chips button.on{background:var(--red);color:#fff}
@@ -135,30 +162,37 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 <body>
 <header>
  <div class="wrap">
-  <div class="topbar"><span class="tag">Entertainment only</span><span class="btns"><button class="mini" id="install" hidden>Install app</button><button class="mini" id="theme" aria-label="Colour theme">Theme: auto</button></span></div>
-  <h1>Your 4D pick, just for fun</h1>
-  <p class="sub">Spin the little draw machine for a random four-digit number for Damacai 4D, with an optional lean toward your chart's fire and earth digits.</p>
+  <div class="topbar"><span class="tag" data-t="tag"></span><span class="btns"><span class="langs" id="langs" role="group" aria-label="Language"></span><button class="mini" id="sound" aria-pressed="false"></button><button class="mini" id="install" hidden data-t="install"></button><button class="mini" id="theme"></button></span></div>
+  <h1 data-t="h1"></h1>
+  <p class="sub" data-t="sub"></p>
   <div class="hero">
    <div>
     <div class="machine">
      <div class="drum" id="drum" aria-hidden="true"></div>
-     <div class="balls" id="balls" aria-live="polite" aria-label="Your pick">
+     <div class="balls" id="balls" aria-live="polite">
       <div class="digit">?</div><div class="digit">?</div><div class="digit">?</div><div class="digit">?</div>
      </div>
     </div>
     <div class="controls">
-     <button class="go" id="pick">Spin for a number</button>
-     <button class="ghost" id="copy" hidden>Copy</button>
-     <label class="tog"><input type="checkbox" id="lean" checked> Lean toward chart digits 2, 7, 5, 0</label>
+     <button class="go" id="pick"></button>
+     <button class="ghost" id="copy" hidden></button>
+     <button class="ghost" id="grp" aria-pressed="false"></button>
+     <label class="tog"><input type="checkbox" id="lean" checked> <span data-t="lean"></span></label>
     </div>
-    <div class="story" id="story" hidden></div>
+    <div class="panel" id="group" hidden>
+     <div data-t="groupLead"></div>
+     <div class="names" id="names"></div>
+     <div class="small" style="color:inherit;opacity:.85" data-t="groupNote"></div>
+     <div class="acts"><button class="go" id="gspin"></button><button class="ghost" id="greset" data-t="groupRestart"></button></div>
+    </div>
+    <div class="panel" id="story" hidden></div>
     <div class="recent" id="recent"></div>
    </div>
    <div class="drawcard">
-    <div>Next regular draw</div>
+    <div data-t="nextReg"></div>
     <div class="big" id="nextdate">…</div>
     <div class="count" id="count"></div>
-    <div class="recent">Regular draws are Wednesday, Saturday and Sunday at 7:00 PM Malaysia time. Damacai also announces some special Tuesday draws, which this page can't see.</div>
+    <div class="recent" data-t="drawNote"></div>
    </div>
   </div>
  </div>
@@ -166,44 +200,65 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
 <div class="odds">
  <div class="wrap">
-  <p><b>Every number has the same odds.</b> Any 4D number has a 1 in 10,000 chance of being the 1st prize in a draw, whatever you pick.</p>
-  <p><b>Nothing here predicts a draw.</b> Past results and your chart don't change what the draw machine does. The lean only changes which numbers this page shows you.</p>
-  <p><b>Only spend what you planned.</b> Treat any ticket as the cost of a bit of fun, not a plan to win money back.</p>
+  <p data-t="odds1"></p>
+  <p data-t="odds2"></p>
+  <p data-t="odds3"></p>
  </div>
 </div>
 
-<nav class="jump" aria-label="Sections"><div class="wrap"><a href="#number">Your number</a><a href="#date">Any date</a><a href="#digits">Digits</a><a href="#lean">Chart lean</a><a href="#latest-s">Latest</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="wrap"><a href="#dots" data-t="navOdds"></a><a href="#number" data-t="navNum"></a><a href="#date" data-t="navDate"></a><a href="#years" data-t="navYears"></a><a href="#digits" data-t="navDigits"></a><a href="#lean" data-t="navLean"></a><a href="#latest-s" data-t="navLatest"></a></div></nav>
+
+<section id="dots">
+ <div class="wrap grid2">
+  <div>
+   <h2 data-t="dotsH"></h2>
+   <p class="lead" data-t="dotsLead"></p>
+   <div class="search"><button id="pdraw" data-t="dotsBtn1"></button><button class="btn3" id="pyear" data-t="dotsBtn2"></button></div>
+   <div class="dotout" id="dotout"></div>
+   <p class="small" data-t="dotsAny"></p>
+  </div>
+  <div class="dotwrap" id="dotwrap"><canvas id="dotc" width="1000" height="1000" role="img" aria-label="10,000 dots, one for each 4D number"></canvas></div>
+ </div>
+</section>
 
 <section id="number">
  <div class="wrap">
-  <h2>Your number since 1992</h2>
-  <p class="lead">Type any four digits to see every prize it won, and what buying it in every draw would have cost against what it paid back.</p>
+  <h2 data-t="numH"></h2>
+  <p class="lead" data-t="numLead"></p>
   <div class="search">
    <input id="q" class="num" inputmode="numeric" maxlength="4" aria-label="Four-digit number" placeholder="0000">
-   <select id="bet" aria-label="Bet type"><option value="big">RM1 Big</option><option value="small">RM1 Small</option></select>
-   <button id="find">Check</button>
+   <select id="bet" aria-label="Bet type"><option value="big"></option><option value="small"></option></select>
+   <button id="find" data-t="check"></button>
   </div>
-  <div id="numout" class="small">Spin a number above, or type one here.</div>
+  <div id="numout" class="small"></div>
  </div>
 </section>
 
 <section id="date">
  <div class="wrap">
-  <h2>What came out on a date?</h2>
-  <p class="lead">Pick a birthday, an anniversary or any day since 1 January 1992 to see that draw's full 23 numbers. On a day with no draw, you'll see the nearest one before it.</p>
-  <div class="search"><input type="date" id="day" aria-label="Date" min="1992-01-01"><button id="show">Show</button></div>
+  <h2 data-t="dateH"></h2>
+  <p class="lead" data-t="dateLead"></p>
+  <div class="search"><input type="date" id="day" aria-label="Date" min="1992-01-01"><button id="show" data-t="show"></button></div>
   <div id="board"></div>
-  <h3 id="otdh">On this date in past years</h3>
+  <h3 id="otdh"></h3>
   <div class="chips" id="otd"></div>
+ </div>
+</section>
+
+<section id="years">
+ <div class="wrap">
+  <h2 data-t="yearsH"></h2>
+  <p class="lead" data-t="yearsLead"></p>
+  <div class="yrs" id="yrs"></div>
  </div>
 </section>
 
 <section id="digits">
  <div class="wrap">
-  <h2 id="dhead">Each digit shows up about as often as chance says</h2>
-  <p class="lead" id="dlead">Loading past draws…</p>
+  <h2 data-t="digitsH"></h2>
+  <p class="lead" id="dlead"></p>
   <div class="grid2">
-   <div><div class="bars" id="bars"></div><div class="key">The dark line on each bar is 10%, what pure chance gives. Gold bars are your chart digits.</div></div>
+   <div><div class="bars" id="bars"></div><div class="key" data-t="barsKey"></div></div>
    <div>
     <div class="stat" id="stat"></div>
     <p class="small" id="repeatnote"></p>
@@ -214,152 +269,336 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
 <section id="lean">
  <div class="wrap">
-  <h2>How the chart lean works</h2>
-  <p class="lead">Your BaZi reading names fire as your most favourable element and earth as the second. This page uses the traditional He Tu (河图) pairing of digits to elements.</p>
+  <h2 data-t="leanH"></h2>
+  <p class="lead" data-t="leanLead"></p>
   <div class="he" id="he"></div>
-  <p class="small">With the lean on, each digit is drawn on its own: fire digits (2, 7) get 1.6 times the usual weight and earth digits (5, 0) get 1.3 times. That's a light tilt, so every digit still shows up often. Picks use your browser's secure random generator. Turn the lean off for a fully even pick. The real draw machine doesn't know about any of this.</p>
+  <p class="small" data-t="leanNote"></p>
  </div>
 </section>
 
 <section id="latest-s">
  <div class="wrap">
-  <h2>Latest draws</h2>
-  <p class="lead">The top three prizes from the most recent draws in the data. Tap a date to see all 23 numbers.</p>
-  <div><table class="stack"><thead><tr><th>Date</th><th>1st</th><th>2nd</th><th>3rd</th></tr></thead><tbody id="latest"></tbody></table></div>
+  <h2 data-t="latestH"></h2>
+  <p class="lead" data-t="latestLead"></p>
+  <div><table class="stack"><thead><tr><th data-t="thDate"></th><th data-t="th1"></th><th data-t="th2"></th><th data-t="th3"></th></tr></thead><tbody id="latest"></tbody></table></div>
  </div>
 </section>
 
 <footer>
  <div class="wrap">
   <p id="src"></p>
-  <p>Results since 2005 come from the open riverbird83/malaysia-4d dataset (MIT licence). Results from 1992 to 2004 come from go4d.my, read one date at a time. Four draws from 1994 and 1996 aren't stored there. These are unofficial copies and weren't checked against Damacai's own site. Draws missing in 2020 and 2021 were the lockdown pauses. Check any ticket against Damacai's official results.</p>
-  <p>The cost check uses Damacai's current 4D prize table for every draw (per RM1 Big: RM2,500, RM1,000, RM500, RM180 for each starter, RM60 for each consolation; per RM1 Small: RM3,500, RM2,000, RM1,000). Older draws may have paid differently. This page is for entertainment only and has no buying links.</p>
-  <p id="iosnote" hidden>On an iPhone, tap Share in Safari, then Add to Home Screen, to keep this page on your home screen.</p>
+  <p data-t="foot1"></p>
+  <p data-t="foot2"></p>
+  <p id="iosnote" hidden data-t="ios"></p>
  </div>
 </footer>
 
 <dialog id="sharedlg" aria-label="Share picture">
- <img id="shareimg" alt="Share picture of your pick">
- <p class="small">Long-press the picture to save it, or use the buttons.</p>
- <div class="row"><button class="btn" id="sharego">Share</button><button class="btn2" id="sharedl">Download</button><button class="btn2" id="shareclose">Close</button></div>
+ <img id="shareimg" alt="">
+ <p class="small" data-t="shareHint"></p>
+ <div class="row"><button class="btn" id="sharego" data-t="share"></button><button class="btn2" id="sharedl" data-t="download"></button><button class="btn2" id="shareclose" data-t="close"></button></div>
 </dialog>
 
 <script>
 {
+const S={
+en:{
+ tag:'Entertainment only',install:'Install app',theme:t=>'Theme: '+{auto:'auto',light:'light',dark:'dark'}[t],sound:on=>on?'Sound: on':'Sound: off',
+ h1:'Your 4D pick, just for fun',sub:"Spin the little draw machine for a random four-digit number for Damacai 4D, with an optional lean toward your chart's fire and earth digits.",
+ spin:'Spin for a number',spinAgain:'Spin again',skip:'Skip',copy:'Copy',copied:'Copied',lean:'Lean toward chart digits 2, 7, 5, 0',
+ grp:'Group pick',solo:'Back to solo',groupLead:'Pass the phone around. Each person spins one digit.',name:i=>'Name '+i,player:i=>'Player '+i,gspin:n=>'Spin for '+n,
+ groupNote:'Names stay on this phone and only go on your share picture.',groupRestart:'Start again',gdone:'All four spun',groupDone:n=>`Your group number is <b>${n}</b>.`,
+ earlier:'Earlier picks: ',nextReg:'Next regular draw',days:'days',hours:'hours',minutes:'minutes',at7:', 7:00 PM',
+ drawNote:"Regular draws are Wednesday, Saturday and Sunday at 7:00 PM Malaysia time. Damacai also announces some special Tuesday draws, which this page can't see.",
+ odds1:'<b>Every number has the same odds.</b> Any 4D number has a 1 in 10,000 chance of being the 1st prize in a draw, whatever you pick.',
+ odds2:"<b>Nothing here predicts a draw.</b> Past results and your chart don't change what the draw machine does. The lean only changes which numbers this page shows you.",
+ odds3:'<b>Only spend what you planned.</b> Treat any ticket as the cost of a bit of fun, not a plan to win money back.',
+ navOdds:'Odds',navNum:'Your number',navDate:'Any date',navYears:'Years',navDigits:'Digits',navLean:'Chart lean',navLatest:'Latest',
+ dotsH:'1 in 10,000, as a picture',dotsLead:'Each dot is one 4D number, from 0000 at the top left to 9999 at the bottom right. In every draw, just one dot wins 1st prize.',
+ dotsBtn1:'Run a pretend draw',dotsBtn2:'Run a year of pretend draws',
+ dotsAny:'Each draw also pays 22 smaller prizes, so 23 of the 10,000 numbers win something: about 1 in 435.',
+ dotsNoPick:'Spin or type a number first to see your dot outlined in red.',
+ dotsOne:(w,m)=>`Pretend 1st prize: <b>${w}</b>.`+(m?(w===m?` <b>${m}</b> won! That happens about once in 10,000 draws.`:` <b>${m}</b> missed, like 9,999 of the 10,000 numbers.`):''),
+ dotsYear:(m,f,a)=>`156 pretend draws, about one year: <b>${m}</b> won 1st prize ${f} time${f===1?'':'s'} and any prize ${a} time${a===1?'':'s'}. On average, a 1st prize takes about 10,000 draws, which is about 64 years at three draws a week.`,
+ dotsYearNo:'Spin or type a number first, then run a year of pretend draws for it.',
+ storyWon:(n,k,d,last,date)=>`<b>${n}</b> has won ${k} prize${k>1?'s':''} in ${d} draws since 1992, most recently ${last} on ${date}.`,
+ storyNone:(n,d)=>`<b>${n}</b> hasn't won a prize in ${d} draws since 1992.`,storyAvg:a=>` The average number has won about ${a}, and none of it changes the next draw.`,
+ storyLoading:n=>`<b>${n}</b>. Past draws are still loading.`,makeShare:'Make a share picture',seeHist:'See its full history',
+ prizeName:{'1st':'the 1st prize','2nd':'the 2nd prize','3rd':'the 3rd prize','Starter':'a starter prize','Consolation':'a consolation prize'},
+ prizeShort:{'1st':'1st','2nd':'2nd','3rd':'3rd','Starter':'Starter','Consolation':'Consolation'},
+ kinds:{'1st':['first prize','first prizes'],'2nd':['second prize','second prizes'],'3rd':['third prize','third prizes'],'Starter':['starter prize','starter prizes'],'Consolation':['consolation prize','consolation prizes']},
+ numH:'Your number since 1992',numLead:'Type any four digits to see every prize it won, and what buying it in every draw would have cost against what it paid back.',
+ big:'RM1 Big',small:'RM1 Small',check:'Check',numStart:'Spin a number above, or type one here.',loading:'Past draws are still loading.',
+ spent:(b,d)=>`spent, RM1 ${b} in each of ${d} draws`,paid:n=>`paid back by ${n}`,down:'down overall',up:'up overall',Big:'Big',Small:'Small',
+ avgLine:(b,sen,ahead)=>`Across all 10,000 numbers, RM1 ${b} in every draw paid back an average of <b>${sen} sen</b> for each RM1. ${ahead} of the 10,000 numbers would have ended up ahead, and that says nothing about which will win next.`,
+ meterNote:'The gold part is what came back from each RM1, on average across every number.',
+ wonH:(n,k)=>`${n} won ${k} prize${k>1?'s':''}`,noneH:n=>`${n} didn't win a prize in these draws`,tapDate:'Tap a date to see that draw.',nothingNext:'That says nothing about the next draw.',
+ dateH:'What came out on a date?',dateLead:"Pick a birthday, an anniversary or any day since 1 January 1992 to see that draw's full 23 numbers. On a day with no draw, you'll see the nearest one before it.",
+ show:'Show',noDraw:d=>`No draw on ${d}. This is the nearest draw before it.`,starters:'Starters',consol:'Consolation',earlierDraw:'Earlier draw',laterDraw:'Later draw',
+ outlined:n=>`Your number ${n} is outlined.`,otdH:d=>`On ${d} in past years`,otdNone:'No draws fell on this date.',
+ yearsH:'Every year since 1992',yearsLead:"Swipe through a card for each year. These are just facts about past draws, and none of them carries into the next one.",
+ yDraws:n=>`${n} draws`,ySpecial:k=>`, ${k} on other days`,yFirst:(n,d)=>`First 1st prize: <b>${n}</b>, ${d}`,yLast:(n,d,p)=>`${p?'Latest':'Last'} 1st prize: <b>${n}</b>, ${d}`,
+ yRange:(a,b)=>`Lowest and highest 1st prize: <b>${a}</b> and <b>${b}</b>`,yRep:(r,n)=>`1st prizes with a repeated digit, like 1123: ${r} of ${n}`,
+ yTwice:m=>`Numbers that won more than one prize this year: ${m}`,yCovid:'Draws paused for part of this year during the Covid lockdowns.',ySoFar:d=>`So far, up to ${d}.`,yGo:'See its first draw',
+ digitsH:'Each digit shows up about as often as chance says',
+ dlead:(d,w,lo,hi)=>`Across ${d} draws and ${w} winning numbers (all 23 prizes per draw), every digit lands between ${lo}% and ${hi}% of the time. Small wobbles like this are normal for random draws and don't carry forward to the next one.`,
+ barsKey:'The dark line on each bar is 10%, what pure chance gives. Gold bars are your chart digits.',
+ statL:['draws in the data','winning numbers','different numbers seen','what pure chance would give'],
+ repeat:(a,nv)=>`Each number has won about ${a} prizes on average${nv?`, and ${nv} never won`:''}. With this many draws, every number comes up again and again by chance alone, and a number that has come up before is no more or less likely next time.`,
+ leanH:'How the chart lean works',leanLead:'Your BaZi reading names fire as your most favourable element and earth as the second. This page uses the traditional He Tu (河图) pairing of digits to elements.',
+ leanNote:"With the lean on, each digit is drawn on its own: fire digits (2, 7) get 1.6 times the usual weight and earth digits (5, 0) get 1.3 times. That's a light tilt, so every digit still shows up often. Picks use your browser's secure random generator. Turn the lean off for a fully even pick. The real draw machine doesn't know about any of this.",
+ he:['Water 水','Fire 火','Wood 木','Metal 金','Earth 土'],
+ th1:'1st',th2:'2nd',th3:'3rd',latestH:'Latest draws',latestLead:'The top three prizes from the most recent draws in the data. Tap a date to see all 23 numbers.',thDate:'Date',
+ src:(n,a,b)=>`Data: ${n} Damacai 4D draws from ${a} to ${b}.`,
+ foot1:"Results since 2005 come from the open riverbird83/malaysia-4d dataset (MIT licence). Results from 1992 to 2004 come from go4d.my, read one date at a time. Four draws from 1994 and 1996 aren't stored there. These are unofficial copies and weren't checked against Damacai's own site. Draws missing in 2020 and 2021 were the lockdown pauses. Check any ticket against Damacai's official results.",
+ foot2:"The cost check uses Damacai's current 4D prize table for every draw (per RM1 Big: RM2,500, RM1,000, RM500, RM180 for each starter, RM60 for each consolation; per RM1 Small: RM3,500, RM2,000, RM1,000). Older draws may have paid differently. This page is for entertainment only and has no buying links.",
+ ios:'On an iPhone, tap Share in Safari, then Add to Home Screen, to keep this page on your home screen.',
+ shareHint:'Long-press the picture to save it, or use the buttons.',share:'Share',download:'Download',close:'Close',
+ cTag:'ENTERTAINMENT ONLY',cTitle:'My 4D pick, just for fun',cTitleG:'Our 4D pick, just for fun',cNext:'Next draw',
+ cWon:(k,d)=>`Won ${k} prize${k>1?'s':''} in ${d} draws since 1992`,cNone:d=>`No prize in ${d} draws since 1992`,
+ cOdds:'Every number has the same 1 in 10,000 odds.',cSmall:'Random pick, no predictions. Only spend what you planned.',shareText:'My 4D pick, just for fun. Every number has the same odds.'
+},
+ms:{
+ tag:'Hiburan sahaja',install:'Pasang aplikasi',theme:t=>'Tema: '+{auto:'auto',light:'cerah',dark:'gelap'}[t],sound:on=>on?'Bunyi: buka':'Bunyi: tutup',
+ h1:'Nombor 4D anda, untuk suka-suka',sub:'Putar mesin cabutan kecil untuk mendapatkan nombor empat digit rawak bagi Damacai 4D, dengan pilihan untuk condong ke digit api dan tanah dalam carta anda.',
+ spin:'Putar nombor',spinAgain:'Putar lagi',skip:'Langkau',copy:'Salin',copied:'Disalin',lean:'Condong ke digit carta 2, 7, 5, 0',
+ grp:'Pilih beramai-ramai',solo:'Main seorang',groupLead:'Hulurkan telefon kepada rakan. Setiap orang memutar satu digit.',name:i=>'Nama '+i,player:i=>'Pemain '+i,gspin:n=>'Putar untuk '+n,
+ groupNote:'Nama kekal dalam telefon ini dan hanya dipaparkan pada gambar kongsi anda.',groupRestart:'Mula semula',gdone:'Keempat-empat sudah diputar',groupDone:n=>`Nombor kumpulan anda ialah <b>${n}</b>.`,
+ earlier:'Pilihan tadi: ',nextReg:'Cabutan biasa seterusnya',days:'hari',hours:'jam',minutes:'minit',at7:', 7:00 malam',
+ drawNote:'Cabutan biasa diadakan pada hari Rabu, Sabtu dan Ahad, jam 7:00 malam waktu Malaysia. Damacai juga mengadakan beberapa cabutan khas pada hari Selasa, yang tidak dapat dipaparkan oleh halaman ini.',
+ odds1:'<b>Setiap nombor ada peluang yang sama.</b> Mana-mana nombor 4D ada peluang 1 dalam 10,000 untuk memenangi hadiah pertama dalam satu cabutan, apa pun nombor pilihan anda.',
+ odds2:'<b>Tiada apa-apa di sini yang meramal cabutan.</b> Keputusan lalu dan carta anda tidak mengubah hasil mesin cabutan. Ciri condong hanya mengubah nombor yang dipaparkan oleh halaman ini.',
+ odds3:'<b>Belanja hanya mengikut bajet.</b> Anggap setiap tiket sebagai kos untuk berseronok, bukan cara untuk mendapatkan semula wang.',
+ navOdds:'Peluang',navNum:'Nombor anda',navDate:'Ikut tarikh',navYears:'Tahun',navDigits:'Digit',navLean:'Carta',navLatest:'Terkini',
+ dotsH:'1 dalam 10,000, dalam gambar',dotsLead:'Setiap titik ialah satu nombor 4D, dari 0000 di kiri atas hingga 9999 di kanan bawah. Dalam setiap cabutan, hanya satu titik memenangi hadiah pertama.',
+ dotsBtn1:'Buat cabutan olok-olok',dotsBtn2:'Buat cabutan olok-olok setahun',
+ dotsAny:'Setiap cabutan juga ada 22 hadiah yang lebih kecil, jadi 23 daripada 10,000 nombor memenangi sesuatu: kira-kira 1 dalam 435.',
+ dotsNoPick:'Putar atau taip nombor dahulu untuk melihat titik anda bergaris merah.',
+ dotsOne:(w,m)=>`Hadiah pertama olok-olok: <b>${w}</b>.`+(m?(w===m?` <b>${m}</b> menang! Itu berlaku kira-kira sekali dalam 10,000 cabutan.`:` <b>${m}</b> tidak menang, sama seperti 9,999 daripada 10,000 nombor.`):''),
+ dotsYear:(m,f,a)=>`156 cabutan olok-olok, kira-kira setahun: <b>${m}</b> memenangi hadiah pertama ${f} kali dan sebarang hadiah ${a} kali. Secara purata, hadiah pertama mengambil masa kira-kira 10,000 cabutan, iaitu kira-kira 64 tahun jika ada tiga cabutan seminggu.`,
+ dotsYearNo:'Putar atau taip nombor dahulu, kemudian buat cabutan olok-olok setahun untuknya.',
+ storyWon:(n,k,d,last,date)=>`<b>${n}</b> telah memenangi ${k} hadiah dalam ${d} cabutan sejak 1992, terkini ${last} pada ${date}.`,
+ storyNone:(n,d)=>`<b>${n}</b> belum pernah memenangi hadiah dalam ${d} cabutan sejak 1992.`,storyAvg:a=>` Purata setiap nombor menang kira-kira ${a} kali, dan semua ini tidak mengubah cabutan seterusnya.`,
+ storyLoading:n=>`<b>${n}</b>. Keputusan lalu masih dimuatkan.`,makeShare:'Buat gambar kongsi',seeHist:'Lihat sejarah penuh',
+ prizeName:{'1st':'hadiah pertama','2nd':'hadiah kedua','3rd':'hadiah ketiga','Starter':'hadiah permulaan','Consolation':'hadiah saguhati'},
+ prizeShort:{'1st':'Pertama','2nd':'Kedua','3rd':'Ketiga','Starter':'Permulaan','Consolation':'Saguhati'},
+ kinds:{'1st':['hadiah pertama','hadiah pertama'],'2nd':['hadiah kedua','hadiah kedua'],'3rd':['hadiah ketiga','hadiah ketiga'],'Starter':['hadiah permulaan','hadiah permulaan'],'Consolation':['hadiah saguhati','hadiah saguhati']},
+ numH:'Nombor anda sejak 1992',numLead:'Taip mana-mana empat digit untuk melihat semua hadiah yang pernah dimenanginya, dan perbandingan kos membelinya dalam setiap cabutan dengan jumlah yang dibayar balik.',
+ big:'RM1 Besar',small:'RM1 Kecil',check:'Semak',numStart:'Putar nombor di atas, atau taip di sini.',loading:'Keputusan lalu masih dimuatkan.',
+ spent:(b,d)=>`dibelanjakan, RM1 ${b} dalam setiap ${d} cabutan`,paid:n=>`dibayar balik kepada ${n}`,down:'rugi keseluruhan',up:'untung keseluruhan',Big:'Besar',Small:'Kecil',
+ avgLine:(b,sen,ahead)=>`Bagi kesemua 10,000 nombor, RM1 ${b} dalam setiap cabutan membayar balik purata <b>${sen} sen</b> bagi setiap RM1. ${ahead} daripada 10,000 nombor akan untung, dan ini tidak menunjukkan nombor mana yang akan menang seterusnya.`,
+ meterNote:'Bahagian emas ialah jumlah yang dibayar balik bagi setiap RM1, secara purata untuk semua nombor.',
+ wonH:(n,k)=>`${n} memenangi ${k} hadiah`,noneH:n=>`${n} tidak memenangi hadiah dalam cabutan ini`,tapDate:'Ketik tarikh untuk melihat cabutan itu.',nothingNext:'Ini tidak menunjukkan apa-apa tentang cabutan seterusnya.',
+ dateH:'Apa yang keluar pada satu tarikh?',dateLead:'Pilih hari jadi, ulang tahun atau mana-mana hari sejak 1 Januari 1992 untuk melihat kesemua 23 nombor cabutan itu. Jika tiada cabutan pada hari itu, anda akan melihat cabutan terdekat sebelumnya.',
+ show:'Papar',noDraw:d=>`Tiada cabutan pada ${d}. Ini cabutan terdekat sebelumnya.`,starters:'Hadiah permulaan',consol:'Hadiah saguhati',earlierDraw:'Cabutan sebelum',laterDraw:'Cabutan selepas',
+ outlined:n=>`Nombor anda ${n} bergaris.`,otdH:d=>`Pada ${d} tahun-tahun lalu`,otdNone:'Tiada cabutan pada tarikh ini.',
+ yearsH:'Setiap tahun sejak 1992',yearsLead:'Leret kad bagi setiap tahun. Ini hanya fakta tentang cabutan lalu, dan tiada satu pun mempengaruhi cabutan seterusnya.',
+ yDraws:n=>`${n} cabutan`,ySpecial:k=>`, ${k} pada hari lain`,yFirst:(n,d)=>`Hadiah pertama terawal: <b>${n}</b>, ${d}`,yLast:(n,d,p)=>`Hadiah pertama ${p?'terbaru':'terakhir'}: <b>${n}</b>, ${d}`,
+ yRange:(a,b)=>`Hadiah pertama terendah dan tertinggi: <b>${a}</b> dan <b>${b}</b>`,yRep:(r,n)=>`Hadiah pertama dengan digit berulang, seperti 1123: ${r} daripada ${n}`,
+ yTwice:m=>`Nombor yang memenangi lebih daripada satu hadiah tahun ini: ${m}`,yCovid:'Cabutan dihentikan seketika pada tahun ini semasa sekatan pergerakan Covid.',ySoFar:d=>`Setakat ${d}.`,yGo:'Lihat cabutan pertamanya',
+ digitsH:'Setiap digit muncul hampir sekerap yang dijangka secara rawak',
+ dlead:(d,w,lo,hi)=>`Dalam ${d} cabutan dan ${w} nombor yang menang (kesemua 23 hadiah setiap cabutan), setiap digit muncul antara ${lo}% dan ${hi}% daripada masa. Perbezaan kecil begini biasa bagi cabutan rawak dan tidak dibawa ke cabutan seterusnya.`,
+ barsKey:'Garis gelap pada setiap palang ialah 10%, iaitu kadar jika semuanya rawak. Palang emas ialah digit carta anda.',
+ statL:['cabutan dalam data','nombor yang menang','nombor berbeza','jangkaan jika rawak'],
+ repeat:(a,nv)=>`Setiap nombor telah menang kira-kira ${a} kali secara purata${nv?`, dan ${nv} tidak pernah menang`:''}. Dengan cabutan sebanyak ini, setiap nombor akan muncul berulang kali secara kebetulan, dan nombor yang pernah keluar tidak lebih atau kurang berpeluang pada cabutan seterusnya.`,
+ leanH:'Cara ciri condong carta berfungsi',leanLead:'Bacaan BaZi anda menyebut api sebagai unsur paling sesuai dan tanah sebagai yang kedua. Halaman ini menggunakan padanan tradisional He Tu (河图) antara digit dan unsur.',
+ leanNote:'Apabila ciri condong dihidupkan, setiap digit dipilih secara berasingan: digit api (2, 7) diberi 1.6 kali pemberat biasa dan digit tanah (5, 0) diberi 1.3 kali. Kecondongan ini ringan, jadi setiap digit masih kerap muncul. Pilihan menggunakan penjana rawak selamat pelayar anda. Matikan ciri ini untuk pilihan yang sama rata sepenuhnya. Mesin cabutan sebenar tidak tahu apa-apa tentang semua ini.',
+ he:['Air 水','Api 火','Kayu 木','Logam 金','Tanah 土'],
+ th1:'Pertama',th2:'Kedua',th3:'Ketiga',latestH:'Cabutan terkini',latestLead:'Tiga hadiah utama daripada cabutan terkini dalam data. Ketik tarikh untuk melihat kesemua 23 nombor.',thDate:'Tarikh',
+ src:(n,a,b)=>`Data: ${n} cabutan Damacai 4D dari ${a} hingga ${b}.`,
+ foot1:'Keputusan sejak 2005 diambil daripada set data terbuka riverbird83/malaysia-4d (lesen MIT). Keputusan 1992 hingga 2004 diambil daripada go4d.my, dibaca satu tarikh demi satu tarikh. Empat cabutan dari 1994 dan 1996 tiada di sana. Ini salinan tidak rasmi dan tidak disemak dengan laman Damacai sendiri. Cabutan yang tiada pada 2020 dan 2021 ialah ketika cabutan dihentikan semasa sekatan pergerakan. Semak tiket anda dengan keputusan rasmi Damacai.',
+ foot2:'Semakan kos menggunakan jadual hadiah 4D semasa Damacai bagi setiap cabutan (bagi RM1 Besar: RM2,500, RM1,000, RM500, RM180 bagi setiap hadiah permulaan, RM60 bagi setiap hadiah saguhati; bagi RM1 Kecil: RM3,500, RM2,000, RM1,000). Cabutan lama mungkin membayar dengan kadar berbeza. Halaman ini untuk hiburan sahaja dan tiada pautan untuk membeli.',
+ ios:'Di iPhone, ketik Kongsi dalam Safari, kemudian Tambah ke Skrin Utama, untuk menyimpan halaman ini di skrin utama anda.',
+ shareHint:'Tekan lama pada gambar untuk menyimpannya, atau guna butang di bawah.',share:'Kongsi',download:'Muat turun',close:'Tutup',
+ cTag:'HIBURAN SAHAJA',cTitle:'Nombor 4D saya, untuk suka-suka',cTitleG:'Nombor 4D kami, untuk suka-suka',cNext:'Cabutan seterusnya',
+ cWon:(k,d)=>`Menang ${k} hadiah dalam ${d} cabutan sejak 1992`,cNone:d=>`Tiada hadiah dalam ${d} cabutan sejak 1992`,
+ cOdds:'Setiap nombor ada peluang 1 dalam 10,000 yang sama.',cSmall:'Pilihan rawak, bukan ramalan. Belanja hanya mengikut bajet.',shareText:'Nombor 4D saya, untuk suka-suka. Setiap nombor ada peluang yang sama.'
+},
+};
+const LNAME={en:'EN',ms:'BM',zh:'中文'},LOC={en:'en-MY',ms:'ms-MY',zh:'zh-CN'};
+const LANGS=Object.keys(S);
+let lang='en';
+try{const l=localStorage.getItem('lang');if(LANGS.includes(l))lang=l;else{const n=(navigator.language||'').toLowerCase();if(n.startsWith('ms')&&LANGS.includes('ms'))lang='ms';else if(n.startsWith('zh')&&LANGS.includes('zh'))lang='zh'}}catch(e){}
+const T=k=>S[lang][k]??S.en[k];
 const FIRE=[2,7],EARTH=[5,0];
 const PRIZE={big:{'1st':2500,'2nd':1000,'3rd':500,'Starter':180,'Consolation':60},small:{'1st':3500,'2nd':2000,'3rd':1000,'Starter':0,'Consolation':0}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtDate=iso=>{const[y,m,d]=iso.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-MY',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})};
-const rm=v=>'RM'+Math.round(v).toLocaleString('en-MY');
+const fmtDate=iso=>{const[y,m,d]=iso.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString(LOC[lang],{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})};
+const N=v=>Number(v).toLocaleString('en-MY');
+const rm=v=>'RM'+N(Math.round(v));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let D=null,where=null,byDate=null,dates=null,AVG=null,TOT=null;
+let D=null,where=null,dates=null,AVG=null,TOT=null;
+
+/* sound */
+let soundOn=false,ac=null;
+try{soundOn=localStorage.getItem('sound')==='on'}catch(e){}
+function actx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function click(vol=.15,freq=1800){if(!soundOn)return;const a=actx();if(!a)return;const t=a.currentTime,len=.03,b=a.createBuffer(1,Math.floor(a.sampleRate*len),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;const g=a.createGain();g.gain.value=vol;s.connect(f).connect(g).connect(a.destination);s.start(t)}
+function clack(){if(!soundOn)return;const a=actx();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(160,t+.12);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.17);click(.2,900);navigator.vibrate?.(25)}
+let rattle=null;
+function startRattle(){stopRattle();if(!soundOn)return;rattle=setInterval(()=>click(.06+Math.random()*.08,1200+Math.random()*1600),55)}
+function stopRattle(){if(rattle){clearInterval(rattle);rattle=null}}
+$('sound').addEventListener('click',()=>{soundOn=!soundOn;try{localStorage.setItem('sound',soundOn?'on':'off')}catch(e){}if(soundOn){actx();clack()}applyText()});
 
 /* theme */
 const themes=['auto','light','dark'];
-function setTheme(t){if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;$('theme').textContent='Theme: '+t;try{localStorage.setItem('theme',t)}catch(e){}}
-setTheme(document.documentElement.dataset.theme||'auto');
-$('theme').addEventListener('click',()=>{const c=document.documentElement.dataset.theme||'auto';setTheme(themes[(themes.indexOf(c)+1)%3])});
+const curTheme=()=>document.documentElement.dataset.theme||'auto';
+function setTheme(t){if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}$('theme').textContent=T('theme')(t);if(dotsDrawn){drawDots(false);markDots()}}
+$('theme').addEventListener('click',()=>setTheme(themes[(themes.indexOf(curTheme())+1)%3]));
+
+/* language */
+function applyText(){
+  document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=T(el.dataset.t);if(typeof v==='string')el.innerHTML=v});
+  $('langs').innerHTML=LANGS.length>1?LANGS.map(l=>`<button aria-pressed="${l===lang}" data-l="${l}">${LNAME[l]}</button>`).join(''):'';
+  $('langs').hidden=LANGS.length<2;
+  $('langs').querySelectorAll('button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}applyText();refresh()});
+  $('theme').textContent=T('theme')(curTheme());
+  $('sound').textContent=T('sound')(soundOn);$('sound').setAttribute('aria-pressed',soundOn);
+  $('pick').textContent=busy?T('skip'):cur?T('spinAgain'):T('spin');
+  $('copy').textContent=T('copy');
+  $('grp').textContent=groupMode?T('solo'):T('grp');$('grp').setAttribute('aria-pressed',groupMode);
+  $('bet').options[0].text=T('big');$('bet').options[1].text=T('small');
+  $('he').innerHTML=[['1 · 6',0],['2 · 7',1],['3 · 8',0],['4 · 9',0],['5 · 0',1]].map(([d,on],i)=>`<div class="${on?'on':''}"><b>${d}</b><span>${T('he')[i]}</span></div>`).join('');
+  renderNames();tick();
+  if(groupMode&&!busy)renderBalls(gds.concat(Array(4-gds.length).fill(null)),null,[0,1,2,3].map(gname));
+}
 
 /* draw machine */
 const drum=$('drum');
-drum.innerHTML=Array.from({length:10},(_,d)=>{const P=[[18,52],[40,60],[62,54],[28,30],[50,36],[70,30],[14,30],[38,10],[60,12],[50,74]][d];const x=P[0],y=P[1];const j=()=>Math.round((Math.random()-.5)*70)+'px';return `<i class="${FIRE.includes(d)||EARTH.includes(d)?'f':''}" style="left:${x}%;top:${y}%;--x1:${j()};--y1:${j()};--x2:${j()};--y2:${j()};--x3:${j()};--y3:${j()};animation-delay:-${(d*.07).toFixed(2)}s">${d}</i>`}).join('');
+drum.innerHTML=Array.from({length:10},(_,d)=>{const P=[[18,52],[40,60],[62,54],[28,30],[50,36],[70,30],[14,30],[38,10],[60,12],[50,74]][d];const j=()=>Math.round((Math.random()-.5)*70)+'px';return `<i class="${FIRE.includes(d)||EARTH.includes(d)?'f':''}" style="left:${P[0]}%;top:${P[1]}%;--x1:${j()};--y1:${j()};--x2:${j()};--y2:${j()};--x3:${j()};--y3:${j()};animation-delay:-${(d*.07).toFixed(2)}s">${d}</i>`}).join('');
 const rnd=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296};
+const rint=n=>Math.floor(rnd()*n);
 const weights=()=>Array.from({length:10},(_,d)=>!$('lean').checked?1:FIRE.includes(d)?1.6:EARTH.includes(d)?1.3:1);
 function digit(){const w=weights(),t=w.reduce((a,b)=>a+b,0);let r=rnd()*t;for(let d=0;d<10;d++){r-=w[d];if(r<0)return d}return 9}
 const ball=(d,cls)=>`<div class="digit${FIRE.includes(d)||EARTH.includes(d)?' fav':''}${cls?' '+cls:''}">${d}</div>`;
-const picks=[];let cur='',timers=[],busy=false;
-function finish(ds){timers.forEach(clearTimeout);timers=[];busy=false;drum.classList.remove('spinning');
-  $('balls').innerHTML=ds.map(d=>ball(d)).join('');
+const picks=[];let cur='',timers=[],busy=false,pending=null,groupMode=false,gds=[],gnames=['','','',''],curNames=null;
+function renderBalls(ds,cls,names){$('balls').innerHTML=ds.map((d,i)=>{const b=d===null?'<div class="digit wait">?</div>':ball(d,cls&&cls[i]);return names?`<div class="slot">${b}<small>${esc(names[i])}</small></div>`:b}).join('')}
+function finish(ds){timers.forEach(clearTimeout);timers=[];busy=false;drum.classList.remove('spinning');stopRattle();
+  renderBalls(ds);cur=ds.join('');curNames=null;
   picks.unshift(cur);picks.length=Math.min(picks.length,6);
-  $('recent').textContent=picks.length>1?'Earlier picks: '+picks.slice(1).join(', '):'';
-  $('copy').hidden=false;$('copy').textContent='Copy';$('pick').textContent='Spin again';story();}
-let pending=null;
+  $('recent').textContent=picks.length>1?T('earlier')+picks.slice(1).join(', '):'';
+  $('copy').hidden=false;$('copy').textContent=T('copy');$('pick').textContent=T('spinAgain');story();markDots();}
 $('pick').addEventListener('click',()=>{
+  actx&&soundOn&&actx();
   if(busy){finish(pending);return}
-  const ds=[digit(),digit(),digit(),digit()];cur=ds.join('');pending=ds;
+  const ds=[digit(),digit(),digit(),digit()];pending=ds;
   if(reduce){finish(ds);return}
-  busy=true;$('pick').textContent='Skip';$('story').hidden=true;
-  $('balls').innerHTML=ds.map(()=>'<div class="digit wait">?</div>').join('');
-  drum.classList.add('spinning');
-  ds.forEach((d,i)=>timers.push(setTimeout(()=>{const b=$('balls').children[i];b.outerHTML=ball(d,'drop');navigator.vibrate?.(15)},650+i*380)));
+  busy=true;$('pick').textContent=T('skip');$('story').hidden=true;
+  renderBalls([null,null,null,null]);drum.classList.add('spinning');startRattle();
+  ds.forEach((d,i)=>timers.push(setTimeout(()=>{const b=$('balls').children[i];b.outerHTML=ball(d,'drop');clack()},650+i*380)));
   timers.push(setTimeout(()=>finish(ds),650+4*380+250));
 });
-$('balls').addEventListener('click',()=>{if(busy)finish(pending)});
-$('copy').addEventListener('click',()=>{navigator.clipboard?.writeText(cur).then(()=>{$('copy').textContent='Copied'}).catch(()=>{$('copy').textContent=cur})});
+$('balls').addEventListener('click',()=>{if(busy&&!groupMode)finish(pending)});
+$('copy').addEventListener('click',()=>{navigator.clipboard?.writeText(cur).then(()=>{$('copy').textContent=T('copied')}).catch(()=>{$('copy').textContent=cur})});
 
-function story(){const s=$('story');s.hidden=false;
-  if(!where){s.innerHTML=`<b>${cur}</b>. Past draws are still loading.`;return}
-  const h=where[cur]||[];const avg=AVG.count;
-  const last=h.length?h[h.length-1]:null;
-  s.innerHTML=(h.length?`<b>${cur}</b> has won ${h.length} prize${h.length>1?'s':''} in ${D.length.toLocaleString()} draws since 1992, most recently ${last[1]==='Starter'||last[1]==='Consolation'?'a '+last[1].toLowerCase():'the '+last[1]} prize on ${esc(fmtDate(last[0]))}.`:`<b>${cur}</b> hasn't won a prize in ${D.length.toLocaleString()} draws since 1992.`)+
-   ` The average number has won about ${avg.toFixed(0)}, and none of it changes the next draw.`+
-   `<div class="acts"><button class="go" id="s-share">Make a share picture</button><button class="ghost" id="s-hist">See its full history</button></div>`;
+/* group pick */
+function gname(i){return (gnames[i]||'').trim()||T('player')(i+1)}
+function renderNames(){$('names').innerHTML=[0,1,2,3].map(i=>`<input maxlength="16" data-i="${i}" placeholder="${esc(T('name')(i+1))}" value="${esc(gnames[i])}" aria-label="${esc(T('name')(i+1))}">`).join('');
+  $('names').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{gnames[+inp.dataset.i]=inp.value;if(groupMode){renderBalls(gds.concat(Array(4-gds.length).fill(null)),null,[0,1,2,3].map(gname));gbtn()}});
+  gbtn()}
+function gbtn(){const b=$('gspin');if(gds.length<4){b.disabled=false;b.textContent=T('gspin')(gname(gds.length))}else{b.disabled=true;b.textContent=T('gdone')}}
+function gstart(){gds=[];timers.forEach(clearTimeout);busy=false;drum.classList.remove('spinning');stopRattle();renderBalls([null,null,null,null],null,[0,1,2,3].map(gname));$('story').hidden=true;gbtn()}
+$('grp').addEventListener('click',()=>{groupMode=!groupMode;$('group').hidden=!groupMode;$('pick').hidden=groupMode;if(groupMode)gstart();else{curNames=null;renderBalls(cur?cur.split('').map(Number):['?','?','?','?'].map(()=>null));if(!cur)$('balls').innerHTML='<div class="digit">?</div>'.repeat(4)}applyText()});
+$('greset').addEventListener('click',gstart);
+$('gspin').addEventListener('click',()=>{if(gds.length>=4||busy)return;actx&&soundOn&&actx();const d=digit();const i=gds.length;
+  const done=()=>{gds.push(d);busy=false;drum.classList.remove('spinning');stopRattle();const names=[0,1,2,3].map(gname);renderBalls(gds.concat(Array(4-gds.length).fill(null)),gds.map((_,k)=>k===i&&!reduce?'drop':''),names);clack();gbtn();
+    if(gds.length===4){cur=gds.join('');curNames=names;picks.unshift(cur);picks.length=Math.min(picks.length,6);$('recent').textContent=picks.length>1?T('earlier')+picks.slice(1).join(', '):'';$('copy').hidden=false;story(true);markDots()}};
+  if(reduce){done();return}
+  busy=true;$('gspin').disabled=true;drum.classList.add('spinning');startRattle();timers.push(setTimeout(done,700));});
+
+function story(group){const s=$('story');s.hidden=false;
+  const head=group?T('groupDone')(cur)+' ':'';
+  if(!where){s.innerHTML=head+T('storyLoading')(cur);return}
+  const h=where[cur]||[];const last=h.length?h[h.length-1]:null;
+  s.innerHTML=head+(h.length?T('storyWon')(cur,h.length,N(D.length),T('prizeName')[last[1]],esc(fmtDate(last[0]))):T('storyNone')(cur,N(D.length)))+T('storyAvg')(AVG.count.toFixed(0))+
+   `<div class="acts"><button class="go" id="s-share">${T('makeShare')}</button><button class="ghost" id="s-hist">${T('seeHist')}</button></div>`;
   $('s-share').onclick=shareCard;$('s-hist').onclick=()=>{$('q').value=cur;checkNum();$('number').scrollIntoView()};}
 
 /* next draw: Wed/Sat/Sun 19:00 Malaysia time (UTC+8) = 11:00 UTC */
 function nextDraw(){const now=Date.now();const d=new Date(now);for(let i=0;i<8;i++){const c=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+i,11));const myDay=new Date(c.getTime()+8*3600e3).getUTCDay();if([3,6,0].includes(myDay)&&c.getTime()>now)return c}}
-const nextLabel=()=>new Date(nextDraw().getTime()+8*3600e3).toLocaleDateString('en-MY',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+', 7:00 PM';
+const nextLabel=()=>{const s=new Date(nextDraw().getTime()+8*3600e3).toLocaleDateString(LOC[lang],{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});return s+T('at7')};
 function tick(){const n=nextDraw();$('nextdate').textContent=nextLabel();
-  let s=Math.max(0,Math.floor((n-Date.now())/1000));const parts=[[Math.floor(s/86400),'days'],[Math.floor(s%86400/3600),'hours'],[Math.floor(s%3600/60),'minutes']];
+  let s=Math.max(0,Math.floor((n-Date.now())/1000));const parts=[[Math.floor(s/86400),T('days')],[Math.floor(s%86400/3600),T('hours')],[Math.floor(s%3600/60),T('minutes')]];
   $('count').innerHTML=parts.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');}
-tick();setInterval(tick,30000);
+setInterval(tick,30000);
 
-/* He Tu table */
-const HE=[['Water 水','1 · 6',0],['Fire 火','2 · 7',1],['Wood 木','3 · 8',0],['Metal 金','4 · 9',0],['Earth 土','5 · 0',1]];
-$('he').innerHTML=HE.map(([e,d,on])=>`<div class="${on?'on':''}"><b>${d}</b><span>${e}</span></div>`).join('');
+/* 10,000 dots */
+const dc=$('dotc'),dg=dc.getContext('2d');let dotsDrawn=false,winDot=null;
+function dotXY(n){const i=+n,c=i%100,r=Math.floor(i/100);return[(c+.5)*10,(r+.5)*10]}
+function dotColor(){const e=document.createElement('i');e.style.color='var(--dot)';document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c||'#ddd'}
+function drawDots(anim){const col=dotColor();dg.clearRect(0,0,1000,1000);dg.fillStyle=col;
+  if(!anim||reduce){for(let r=0;r<100;r++)for(let c=0;c<100;c++){dg.beginPath();dg.arc(c*10+5,r*10+5,3.3,0,7);dg.fill()}dotsDrawn=true;return}
+  let r=0;const step=()=>{for(let k=0;k<4&&r<100;k++,r++)for(let c=0;c<100;c++){dg.beginPath();dg.arc(c*10+5,r*10+5,3.3,0,7);dg.fill()}if(r<100)requestAnimationFrame(step);else dotsDrawn=true};step()}
+function ring(cls,n){const w=$('dotwrap');w.querySelectorAll('.ring.'+cls).forEach(e=>e.remove());if(n==null)return;const[x,y]=dotXY(n);const e=document.createElement('div');e.className='ring '+cls;
+  const box=dc.getBoundingClientRect(),wb=w.getBoundingClientRect();e.style.left=(box.left-wb.left+x/1000*box.width)+'px';e.style.top=(box.top-wb.top+y/1000*box.height)+'px';w.append(e)}
+function mineNum(){const q=$('q').value.replace(/\D/g,'');return cur||(q.length===4?q:'')}
+function markDots(){ring('mine',mineNum()||null);if(winDot)ring('win',winDot)}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){drawDots(true);o.disconnect();setTimeout(markDots,400)}}).observe(dc);
+addEventListener('resize',markDots);
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(dotsDrawn)drawDots(false)});
+const pad=n=>String(n).padStart(4,'0');
+$('pdraw').addEventListener('click',()=>{if(!dotsDrawn)drawDots(false);const m=mineNum();winDot=pad(rint(10000));markDots();clack();$('dotout').innerHTML=T('dotsOne')(winDot,m)+(m?'':' '+T('dotsNoPick'))});
+$('pyear').addEventListener('click',()=>{const m=mineNum();if(!m){$('dotout').innerHTML=T('dotsYearNo');return}
+  let f=0,a=0;for(let k=0;k<156;k++){const set=new Set();while(set.size<23)set.add(rint(10000));const arr=[...set];if(arr[0]===+m)f++;if(set.has(+m))a++}
+  winDot=null;ring('win',null);markDots();$('dotout').innerHTML=T('dotsYear')(m,f,a)});
 
 /* share card */
 async function makeCard(){
   try{await document.fonts?.ready}catch(e){}
   const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-  g.fillStyle='#c8102e';g.fillRect(0,0,W,H);
-  g.fillStyle='#f2b705';g.fillRect(0,H-300,W,300);
+  const F=(w,s)=>`${w} ${s}px Archivo, Inter, "PingFang SC", "Noto Sans SC", sans-serif`;
+  const fit=(txt,w,s,max)=>{let f=s;g.font=F(w,f);while(g.measureText(txt).width>max&&f>24){f-=2;g.font=F(w,f)}};
+  g.fillStyle='#c8102e';g.fillRect(0,0,W,H);g.fillStyle='#f2b705';g.fillRect(0,H-300,W,300);
   g.fillStyle='#fff';g.textAlign='center';
-  g.font='600 40px Inter, sans-serif';g.globalAlpha=.85;g.fillText('ENTERTAINMENT ONLY',W/2,130);g.globalAlpha=1;
-  g.font='800 84px Archivo, Inter, sans-serif';g.fillText('My 4D pick, just for fun',W/2,240);
+  g.font=F(600,40);g.globalAlpha=.85;g.fillText(T('cTag'),W/2,130);g.globalAlpha=1;
+  const title=curNames?T('cTitleG'):T('cTitle');fit(title,800,84,W-80);g.fillText(title,W/2,240);
   const ds=cur.split(''),r=105,gap=36,x0=W/2-(4*2*r+3*gap)/2+r;
-  ds.forEach((d,i)=>{const x=x0+i*(2*r+gap),y=520;g.beginPath();g.arc(x,y,r+14,0,7);g.fillStyle='#f2b705';g.fill();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#fff';g.fill();g.fillStyle='#141012';g.font='800 150px Archivo, Inter, sans-serif';g.textBaseline='middle';g.fillText(d,x,y+8);g.textBaseline='alphabetic'});
-  g.fillStyle='#fff';g.font='600 44px Inter, sans-serif';g.fillText('Next draw',W/2,780);
-  let fs=64;g.font=`800 ${fs}px Archivo, Inter, sans-serif`;while(g.measureText(nextLabel()).width>W-100&&fs>30){fs-=2;g.font=`800 ${fs}px Archivo, Inter, sans-serif`}g.fillText(nextLabel(),W/2,860);
-  const h=where&&where[cur];g.font='400 38px Inter, sans-serif';g.globalAlpha=.9;
-  if(D)g.fillText(h?`Won ${h.length} prize${h.length>1?'s':''} in ${D.length.toLocaleString()} draws since 1992`:`No prize in ${D.length.toLocaleString()} draws since 1992`,W/2,950);g.globalAlpha=1;
-  g.fillStyle='#141012';g.font='800 46px Archivo, Inter, sans-serif';{let f=46;while(g.measureText('Every number has the same 1 in 10,000 odds.').width>W-80&&f>28){f-=2;g.font=`800 ${f}px Archivo, Inter, sans-serif`}}g.fillText('Every number has the same 1 in 10,000 odds.',W/2,H-200);
-  g.font='400 36px Inter, sans-serif';g.fillText('Random pick, no predictions. Only spend what you planned.',W/2,H-140);
-  g.font='600 32px Inter, sans-serif';g.fillText('kafechew.github.io/4d-fun-picker',W/2,H-70);
+  ds.forEach((d,i)=>{const x=x0+i*(2*r+gap),y=500;g.beginPath();g.arc(x,y,r+14,0,7);g.fillStyle='#f2b705';g.fill();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#fff';g.fill();g.fillStyle='#141012';g.font=F(800,150);g.textBaseline='middle';g.fillText(d,x,y+8);g.textBaseline='alphabetic';
+    if(curNames){g.fillStyle='#fff';fit(curNames[i],600,34,2*r+gap-10);g.fillText(curNames[i],x,y+r+60)}});
+  g.fillStyle='#fff';g.font=F(600,44);g.fillText(T('cNext'),W/2,790);
+  fit(nextLabel(),800,64,W-100);g.fillText(nextLabel(),W/2,870);
+  const h=where&&where[cur];g.globalAlpha=.9;
+  if(D){const l=h?T('cWon')(h.length,N(D.length)):T('cNone')(N(D.length));fit(l,400,38,W-100);g.fillText(l,W/2,950)}g.globalAlpha=1;
+  g.fillStyle='#141012';fit(T('cOdds'),800,46,W-80);g.fillText(T('cOdds'),W/2,H-200);
+  fit(T('cSmall'),400,36,W-80);g.fillText(T('cSmall'),W/2,H-140);
+  g.font=F(600,32);g.fillText('kafechew.github.io/4d-fun-picker',W/2,H-70);
   return c;}
 let cardBlob=null;
-async function shareCard(){if(!cur)return;const c=await makeCard();$('shareimg').src=c.toDataURL('image/png');cardBlob=await new Promise(r=>c.toBlob(r,'image/png'));
+async function shareCard(){if(!cur)return;const c=await makeCard();$('shareimg').src=c.toDataURL('image/png');$('shareimg').alt=T('cTitle')+' '+cur;cardBlob=await new Promise(r=>c.toBlob(r,'image/png'));
   $('sharego').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([cardBlob],'4d-pick.png',{type:'image/png'})]}));
   $('sharedl').hidden=!onGH;
   try{$('sharedlg').showModal()}catch(e){$('sharedlg').setAttribute('open','')}}
-$('sharego').onclick=()=>navigator.share({files:[new File([cardBlob],'4d-pick.png',{type:'image/png'})],text:'My 4D pick, just for fun. Every number has the same odds.'}).catch(()=>{});
+$('sharego').onclick=()=>navigator.share({files:[new File([cardBlob],'4d-pick.png',{type:'image/png'})],text:T('shareText')}).catch(()=>{});
 $('sharedl').onclick=()=>{const a=document.createElement('a');a.href=$('shareimg').src;a.download=`4d-pick-${cur}.png`;document.body.append(a);a.click();a.remove()};
 $('shareclose').onclick=()=>{try{$('sharedlg').close()}catch(e){$('sharedlg').removeAttribute('open')}};
 
 /* number check */
-function checkNum(){const out=$('numout');const q=$('q').value.replace(/\D/g,'').padStart(4,'0').slice(-4);$('q').value=q;
-  if(!where){out.textContent='Past draws are still loading.';return}
-  const h=where[q]||[],bet=$('bet').value,P=PRIZE[bet];
+let numShown=false;
+function checkNum(){const out=$('numout');const q=$('q').value.replace(/\D/g,'').padStart(4,'0').slice(-4);$('q').value=q;numShown=true;markDots();
+  if(!where){out.textContent=T('loading');return}
+  const h=where[q]||[],bet=$('bet').value,P=PRIZE[bet],B=bet==='big'?T('Big'):T('Small');
   const spent=D.length,back=h.reduce((a,[,p])=>a+P[p],0),net=back-spent,avg=AVG[bet];
-  const kinds={};for(const[,p]of h)kinds[p]=(kinds[p]||0)+1;const BET=bet==='big'?'Big':'Small';const KN={'1st':['first prize','first prizes'],'2nd':['second prize','second prizes'],'3rd':['third prize','third prizes'],'Starter':['starter prize','starter prizes'],'Consolation':['consolation prize','consolation prizes']};const kindText=['1st','2nd','3rd','Starter','Consolation'].filter(k=>kinds[k]).map(k=>`${kinds[k]} ${KN[k][kinds[k]>1?1:0]}`).join(', ');
-  const ahead=TOT[bet].ahead;
-  out.innerHTML=`<div class="money"><div><b>${rm(spent)}</b><span>spent, RM1 ${BET} in each of ${D.length.toLocaleString()} draws</span></div><div><b>${rm(back)}</b><span>paid back by ${esc(q)}</span></div><div class="${net<0?'neg':''}"><b>${net<0?'−':'+'}${rm(Math.abs(net))}</b><span>${net<0?'down overall':'up overall'}</span></div></div>`+
-   `<p class="small" style="margin:0">Across all 10,000 numbers, RM1 ${BET} in every draw paid back an average of <b>${(avg*100).toFixed(0)} sen</b> for each RM1. ${ahead.toLocaleString()} of the 10,000 numbers would have ended up ahead, and that says nothing about which will win next.</p>`+
-   `<div class="meter" aria-hidden="true"><div style="width:${Math.min(100,avg*100).toFixed(1)}%"></div></div><p class="small" style="margin:0">The gold part is what came back from each RM1, on average across every number.</p>`+
-   `<h3>${h.length?`${esc(q)} won ${h.length} prize${h.length>1?'s':''}`:`${esc(q)} didn't win a prize in these draws`}</h3>`+
-   (h.length?`<p class="small" style="margin:0">${kindText}. Tap a date to see that draw.</p><ul id="hits">${h.slice().reverse().map(([d,p])=>`<li><a href="#date" data-d="${d}">${esc(fmtDate(d))}</a>: ${esc(p)}</li>`).join('')}</ul>`:'<p class="small">That says nothing about the next draw.</p>');
+  const kinds={};for(const[,p]of h)kinds[p]=(kinds[p]||0)+1;const KN=T('kinds');
+  const kindText=['1st','2nd','3rd','Starter','Consolation'].filter(k=>kinds[k]).map(k=>lang==='zh'?`${KN[k][0].slice(1)}${kinds[k]}次`:`${kinds[k]} ${KN[k][kinds[k]>1?1:0]}`).join(lang==='zh'?'，':', ');
+  out.innerHTML=`<div class="money"><div><b>${rm(spent)}</b><span>${T('spent')(B,N(D.length))}</span></div><div><b>${rm(back)}</b><span>${T('paid')(esc(q))}</span></div><div class="${net<0?'neg':''}"><b>${net<0?'−':'+'}${rm(Math.abs(net))}</b><span>${net<0?T('down'):T('up')}</span></div></div>`+
+   `<p class="small" style="margin:0">${T('avgLine')(B,(avg*100).toFixed(0),N(TOT[bet].ahead))}</p>`+
+   `<div class="meter" aria-hidden="true"><div style="width:${Math.min(100,avg*100).toFixed(1)}%"></div></div><p class="small" style="margin:0">${T('meterNote')}</p>`+
+   `<h3>${h.length?T('wonH')(esc(q),h.length):T('noneH')(esc(q))}</h3>`+
+   (h.length?`<p class="small" style="margin:0">${kindText}. ${T('tapDate')}</p><ul id="hits">${h.slice().reverse().map(([d,p])=>`<li><a href="#date" data-d="${d}">${esc(fmtDate(d))}</a>: ${esc(T('prizeShort')[p])}</li>`).join('')}</ul>`:`<p class="small">${T('nothingNext')}</p>`);
   out.querySelectorAll('a[data-d]').forEach(a=>a.onclick=()=>{showDate(a.dataset.d)});}
 $('find').addEventListener('click',checkNum);$('bet').addEventListener('change',()=>{if($('q').value)checkNum()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')checkNum()});
 
 /* date board */
+let boardIdx=null,boardAsked=null;
 function idxOnOrBefore(iso){let lo=0,hi=dates.length-1,ans=-1;while(lo<=hi){const m=(lo+hi)>>1;if(dates[m]<=iso){ans=m;lo=m+1}else hi=m-1}return ans}
 function showDate(iso){if(!D)return;$('day').value=iso;let i=idxOnOrBefore(iso);if(i<0)i=0;renderBoard(i,iso)}
-function renderBoard(i,asked){const r=D[i];const mine=cur||$('q').value;
-  const note=asked&&asked!==r[0]?`<p class="small">No draw on ${esc(fmtDate(asked))}. This is the nearest draw before it.</p>`:'';
+function renderBoard(i,asked){boardIdx=i;boardAsked=asked;const r=D[i];const mine=cur||$('q').value;const PS=T('prizeShort');
+  const note=asked&&asked!==r[0]?`<p class="small">${T('noDraw')(esc(fmtDate(asked)))}</p>`:'';
   const cell=(n,lab)=>`<div class="${n===mine?'me':''}"><span>${lab}</span><b>${n}</b></div>`;
-  $('board').innerHTML=`<div class="board">${note}<div class="when">${esc(fmtDate(r[0]))}</div><div class="top3">${cell(r[1],'1st')}${cell(r[2],'2nd')}${cell(r[3],'3rd')}</div><h3>Starters</h3><div class="nums">${r[4].split(' ').map(n=>`<span class="${n===mine?'me':''}">${n}</span>`).join('')}</div><h3>Consolation</h3><div class="nums">${r[5].split(' ').map(n=>`<span class="${n===mine?'me':''}">${n}</span>`).join('')}</div>${mine&&where?.[mine]?.some(([d])=>d===r[0])?`<p class="small">Your number ${esc(mine)} is outlined.</p>`:''}<div class="navrow"><button class="btn2" id="bprev" ${i===0?'disabled':''}>Earlier draw</button><button class="btn2" id="bnext" ${i===D.length-1?'disabled':''}>Later draw</button></div></div>`;
+  $('board').innerHTML=`<div class="board">${note}<div class="when">${esc(fmtDate(r[0]))}</div><div class="top3">${cell(r[1],PS['1st'])}${cell(r[2],PS['2nd'])}${cell(r[3],PS['3rd'])}</div><h3>${T('starters')}</h3><div class="nums">${r[4].split(' ').map(n=>`<span class="${n===mine?'me':''}">${n}</span>`).join('')}</div><h3>${T('consol')}</h3><div class="nums">${r[5].split(' ').map(n=>`<span class="${n===mine?'me':''}">${n}</span>`).join('')}</div>${mine&&where?.[mine]?.some(([d])=>d===r[0])?`<p class="small">${T('outlined')(esc(mine))}</p>`:''}<div class="navrow"><button id="bprev" ${i===0?'disabled':''}>${T('earlierDraw')}</button><button id="bnext" ${i===D.length-1?'disabled':''}>${T('laterDraw')}</button></div></div>`;
   $('bprev').onclick=()=>{$('day').value=D[i-1][0];renderBoard(i-1)};$('bnext').onclick=()=>{$('day').value=D[i+1][0];renderBoard(i+1)};}
 $('show').addEventListener('click',()=>{if($('day').value)showDate($('day').value)});
 $('day').addEventListener('change',()=>{if($('day').value)showDate($('day').value)});
@@ -376,38 +615,53 @@ if(onGH){
   if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('iosnote').hidden=false;
 }
 
-/* data, parsed after first paint */
-function init(){
-  D=JSON.parse($('data').textContent);where={};byDate={};dates=D.map(r=>r[0]);
-  const all=[];const kindCount={'1st':0,'2nd':0,'3rd':0,'Starter':0,'Consolation':0};
-  for(const r of D){const nums=[[r[1],'1st'],[r[2],'2nd'],[r[3],'3rd'],...r[4].split(' ').map(n=>[n,'Starter']),...r[5].split(' ').map(n=>[n,'Consolation'])];
-    for(const[n,p]of nums){all.push(n);kindCount[p]++;(where[n]=where[n]||[]).push([r[0],p])}}
-  AVG={count:all.length/10000};TOT={};
-  for(const bet of ['big','small']){const P=PRIZE[bet];let paid=0;for(const k in kindCount)paid+=kindCount[k]*P[k];AVG[bet]=paid/(10000*D.length);
-    let ahead=0;for(const n in where){let b=0;for(const[,p]of where[n])b+=P[p];if(b>D.length)ahead++}TOT[bet]={ahead};}
-  const cnt=Array(10).fill(0);for(const n of all)for(const ch of n)cnt[+ch]++;
-  const tot=all.length*4,max=Math.max(...cnt)/tot;
-  $('bars').innerHTML=cnt.map((c,d)=>{const p=c/tot;const fav=FIRE.includes(d)||EARTH.includes(d);return `<div class="bar"><span class="d">${d}</span><div class="track"><div class="fill${fav?' f':''}" style="width:${(p/(max*1.15)*100).toFixed(1)}%"></div><div class="exp" style="left:${(0.1/(max*1.15)*100).toFixed(1)}%"></div></div><span class="v">${(p*100).toFixed(1)}%</span></div>`}).join('');
-  const lo=Math.min(...cnt)/tot*100,hi=Math.max(...cnt)/tot*100;
-  $('dlead').textContent=`Across ${D.length.toLocaleString()} draws and ${all.length.toLocaleString()} winning numbers (all 23 prizes per draw), every digit lands between ${lo.toFixed(1)}% and ${hi.toFixed(1)}% of the time. Small wobbles like this are normal for random draws and don't carry forward to the next one.`;
-  const distinct=Object.keys(where).length;
-  const expDistinct=Math.round(10000*(1-Math.pow(1-1/10000,all.length)));
-  const never=10000-distinct;
-  $('stat').innerHTML=[[D.length.toLocaleString(),'draws in the data'],[all.length.toLocaleString(),'winning numbers'],[distinct.toLocaleString(),'different numbers seen'],[expDistinct.toLocaleString(),'what pure chance would give']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-  $('repeatnote').textContent=`Each number has won about ${AVG.count.toFixed(0)} prizes on average${never?`, and ${never} never won`:''}. With this many draws, every number comes up again and again by chance alone, and a number that has come up before is no more or less likely next time.`;
-  $('src').textContent=`Data: ${D.length.toLocaleString()} Damacai 4D draws from ${fmtDate(D[0][0])} to ${fmtDate(D[D.length-1][0])}.`;
+/* data-driven parts, redrawn on language change */
+let YS=null,CNT=null,ALLN=0,KC=null;
+function refresh(){
+  if(!D){$('dlead').textContent=T('loading');$('numout').textContent=T('numStart');return}
+  const tot=ALLN*4,max=Math.max(...CNT)/tot;
+  $('bars').innerHTML=CNT.map((c,d)=>{const p=c/tot;const fav=FIRE.includes(d)||EARTH.includes(d);return `<div class="bar"><span class="d">${d}</span><div class="track"><div class="fill${fav?' f':''}" style="width:${(p/(max*1.15)*100).toFixed(1)}%"></div><div class="exp" style="left:${(0.1/(max*1.15)*100).toFixed(1)}%"></div></div><span class="v">${(p*100).toFixed(1)}%</span></div>`}).join('');
+  const lo=(Math.min(...CNT)/tot*100).toFixed(1),hi=(Math.max(...CNT)/tot*100).toFixed(1);
+  $('dlead').textContent=T('dlead')(N(D.length),N(ALLN),lo,hi);
+  const distinct=Object.keys(where).length,expDistinct=Math.round(10000*(1-Math.pow(1-1/10000,ALLN)));
+  $('stat').innerHTML=[N(D.length),N(ALLN),N(distinct),N(expDistinct)].map((v,i)=>`<div><b>${v}</b><span>${esc(T('statL')[i])}</span></div>`).join('');
+  $('repeatnote').textContent=T('repeat')(AVG.count.toFixed(0),10000-distinct);
+  $('src').textContent=T('src')(N(D.length),fmtDate(D[0][0]),fmtDate(D[D.length-1][0]));
   $('latest').innerHTML=D.slice(-8).reverse().map(r=>`<tr><td><a href="#date" data-d="${r[0]}">${esc(fmtDate(r[0]))}</a></td><td class="n">${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td class="n">${esc(r[3])}</td></tr>`).join('');
   $('latest').querySelectorAll('a[data-d]').forEach(a=>a.onclick=()=>showDate(a.dataset.d));
-  /* date section */
-  const lastIso=dates[dates.length-1];$('day').max=lastIso;
   const my=new Date(Date.now()+8*3600e3),md=`-${String(my.getUTCMonth()+1).padStart(2,'0')}-${String(my.getUTCDate()).padStart(2,'0')}`;
   const otd=dates.filter(d=>d.slice(4)===md);
-  $('otdh').textContent=`On ${my.toLocaleDateString('en-MY',{day:'numeric',month:'long',timeZone:'UTC'})} in past years`;
-  $('otd').innerHTML=otd.length?otd.slice().reverse().map(d=>`<button data-d="${d}">${d.slice(0,4)}</button>`).join(''):'<span class="small">No draws fell on this date.</span>';
+  $('otdh').textContent=T('otdH')(my.toLocaleDateString(LOC[lang],{day:'numeric',month:'long',timeZone:'UTC'}));
+  const on=$('otd').querySelector('button.on')?.dataset.d;
+  $('otd').innerHTML=otd.length?otd.slice().reverse().map(d=>`<button data-d="${d}" class="${d===on?'on':''}">${d.slice(0,4)}</button>`).join(''):`<span class="small">${T('otdNone')}</span>`;
   $('otd').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('otd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));showDate(b.dataset.d)});
-  renderBoard(D.length-1);$('day').value=lastIso;
-  if(cur&&!$('story').hidden)story();
+  renderBoard(boardIdx??D.length-1,boardAsked);
+  const lastIso=dates[dates.length-1],lastY=lastIso.slice(0,4),partial=lastIso.slice(5)<'12-25';
+  $('yrs').innerHTML=Object.keys(YS).sort().reverse().map(y=>{const s=YS[y];const p=y===lastY&&partial;return `<article class="yr"><div class="y">${y}</div><div class="n">${T('yDraws')(N(s.n))}${s.sp?T('ySpecial')(s.sp):''}</div><ul>`+
+   `<li>${T('yFirst')(s.first[1],esc(fmtDate(s.first[0])))}</li><li>${T('yLast')(s.last[1],esc(fmtDate(s.last[0])),p)}</li><li>${T('yRange')(s.lo,s.hi)}</li><li>${T('yRep')(s.rep,s.n)}</li><li>${T('yTwice')(N(s.twice))}</li>`+
+   (y==='2020'||y==='2021'?`<li>${T('yCovid')}</li>`:'')+(p?`<li>${T('ySoFar')(esc(fmtDate(lastIso)))}</li>`:'')+`</ul><button data-d="${s.first[0]}">${T('yGo')}</button></article>`}).join('');
+  $('yrs').querySelectorAll('button').forEach(b=>b.onclick=()=>{showDate(b.dataset.d);$('date').scrollIntoView()});
+  if(numShown)checkNum();else $('numout').textContent=T('numStart');
+  if(cur&&!$('story').hidden)story(!!curNames);
 }
+
+function init(){
+  D=JSON.parse($('data').textContent);where={};dates=D.map(r=>r[0]);
+  const kc={'1st':0,'2nd':0,'3rd':0,'Starter':0,'Consolation':0};ALLN=0;CNT=Array(10).fill(0);YS={};
+  for(const r of D){const y=r[0].slice(0,4);const ys=YS[y]=YS[y]||{n:0,sp:0,first:null,last:null,lo:'9999',hi:'0000',rep:0,seen:{},twice:0};
+    ys.n++;const wd=new Date(r[0]+'T00:00:00Z').getUTCDay();if(![0,3,6].includes(wd))ys.sp++;
+    if(!ys.first)ys.first=[r[0],r[1]];ys.last=[r[0],r[1]];if(r[1]<ys.lo)ys.lo=r[1];if(r[1]>ys.hi)ys.hi=r[1];if(new Set(r[1]).size<4)ys.rep++;
+    const nums=[[r[1],'1st'],[r[2],'2nd'],[r[3],'3rd'],...r[4].split(' ').map(n=>[n,'Starter']),...r[5].split(' ').map(n=>[n,'Consolation'])];
+    for(const[n,p]of nums){ALLN++;kc[p]++;for(const ch of n)CNT[+ch]++;(where[n]=where[n]||[]).push([r[0],p]);ys.seen[n]=(ys.seen[n]||0)+1;if(ys.seen[n]===2)ys.twice++}}
+  for(const y in YS)delete YS[y].seen;
+  AVG={count:ALLN/10000};TOT={};
+  for(const bet of ['big','small']){const P=PRIZE[bet];let paid=0;for(const k in kc)paid+=kc[k]*P[k];AVG[bet]=paid/(10000*D.length);
+    let ahead=0;for(const n in where){let b=0;for(const[,p]of where[n])b+=P[p];if(b>D.length)ahead++}TOT[bet]={ahead};}
+  $('day').max=dates[dates.length-1];$('day').value=dates[dates.length-1];
+  refresh();
+  if(cur&&!$('story').hidden)story(!!curNames);
+}
+applyText();refresh();
 const start=()=>requestAnimationFrame(()=>setTimeout(init,0));
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();
 }
