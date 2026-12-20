@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the 4D fun picker was made</title><meta name="description" content="A short case study: how a just-for-fun 4D page was made readable for search engines and AI tools, from 860 KB of script-written text to plain pages in three languages.">
+<link rel="canonical" href="https://4d.kheai.com/how-it-was-made.html"><meta property="og:type" content="article"><meta property="og:title" content="How the 4D fun picker was made"><meta property="og:description" content="A short case study: how a just-for-fun 4D page was made readable for search engines and AI tools, from 860 KB of script-written text to plain pages in three languages."><meta property="og:url" content="https://4d.kheai.com/how-it-was-made.html"><meta property="og:image" content="https://4d.kheai.com/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#c8102e"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="draw/draw.css"><script src="count.js" defer></script>
+</head><body>
+<header><div class="wrap"><a href="./">4D fun picker</a><h1>How the 4D fun picker was made</h1><div>A small case study in making a site easy for people, search engines and AI tools to read.</div></div></header>
+<main class="wrap">
+<h2>What it is</h2><p>A just-for-fun page for a random Damacai 4D pick, with every result since 1992 to look up. Every number has the same 1 in 10,000 odds of 1st prize, so nothing here predicts a draw, and there are no buying or betting links.</p>
+<h2>What changed to make it findable</h2>
+<p>At first the page wrote all its text with scripts. A crawler that doesn't run scripts saw only the title and four question marks, and the page weighed 860 KB because every past draw was packed inside it. These changes followed:</p>
+<ul>
+<li>The text is in the HTML itself, in English, Malay and Chinese, each at its own address and linked to the others.</li>
+<li>The page now weighs about 110 KB. It shows first, then loads the draw history.</li>
+<li>Each of the 5,762 draws has its own small page with all 23 numbers, linked by year and listed in a sitemap.</li>
+<li>A questions section answers what people ask, odds, payouts and draw times, with the answer in the first sentence.</li>
+<li>Link previews have a picture in each language, and shared links open the sender's pick.</li>
+</ul>
+<h2>What was left out on purpose</h2><p>No llms.txt file and no FAQ markup, because neither has a confirmed effect on search or AI answers. No promise of rankings either: nobody outside a search engine can promise that.</p>
+<h2>Where the data comes from</h2><p>Results since 2005 come from the open riverbird83/malaysia-4d dataset (MIT licence), and results from 1992 to 2004 from go4d.my. They are unofficial copies, so check any ticket against Damacai's official results.</p>
+<p><a class="cta" href="https://kheai.com/">See kheai.com</a> &nbsp; <a href="https://kheai.com/blog/what-is-visibility-engineering">What is visibility engineering?</a></p>
+<p class="note">This site is for entertainment only and has no buying or betting links. Every number has the same 1 in 10,000 odds of 1st prize.</p>
+</main>
+</body></html>

@@ -169,6 +169,20 @@ td.n{font:800 18px Archivo,sans-serif}
 .years a{display:inline-block;margin:2px 8px 2px 0;color:var(--ink)}
 .sharerow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .sharerow a,.sharerow button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.cnyband{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:rgba(0,0,0,.2);border:2px solid var(--gold);border-radius:14px;padding:10px 14px;margin:4px 0 16px}
+.cnyband svg{flex:none}.cnyband b{flex:1 1 200px}
+html.cny header{background:radial-gradient(circle at 85% 10%,rgba(242,183,5,.35),transparent 40%),radial-gradient(circle at 10% 90%,rgba(242,183,5,.25),transparent 45%),var(--red)}
+.petal{position:absolute;top:-20px;width:10px;height:10px;border-radius:50%;background:var(--gold);opacity:.75;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(520px) rotate(360deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.labcard{background:var(--panel);border-radius:16px;padding:16px 18px}.labcard h3{margin-top:0}
+.labcard input[type=range]{width:100%}.labcard .nums2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.labcard input[type=number]{width:90px;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#l2c{width:100%;height:auto;display:block;margin-top:8px}
+.tip{background:var(--panel);border-radius:14px;padding:12px 16px;color:var(--ink)}
+dialog video{width:100%;border-radius:12px;display:block;background:#000}
+#cnyrow input{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);width:100%;margin-top:8px;background:var(--card);color:var(--ink)}
 footer{padding:28px 0 48px;padding-bottom:max(48px,env(safe-area-inset-bottom));color:var(--soft);font-size:14px}
 footer p{max-width:80ch}
 .small{font-size:14px;color:var(--soft)}
@@ -181,9 +195,10 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header>
+<header style="position:relative;overflow:hidden">
  <div class="wrap">
   <div class="topbar"><span class="tag" data-t="tag">仅供娱乐</span><span class="btns"><span class="langs" id="langs" role="group" aria-label="Language"></span><button class="mini" id="sound" aria-pressed="false">声音：关</button><button class="mini" id="install" hidden data-t="install">安装应用</button><button class="mini" id="theme">主题：自动</button></span></div>
+  <div class="cnyband" id="cnyband" hidden><svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><line x1="17" y1="0" x2="17" y2="6" stroke="#f2b705" stroke-width="2"/><rect x="9" y="5" width="16" height="4" rx="1" fill="#f2b705"/><ellipse cx="17" cy="22" rx="15" ry="13" fill="#e8402a" stroke="#f2b705" stroke-width="2"/><path d="M17 9v26M9 12c-3 6-3 14 0 20M25 12c3 6 3 14 0 20" stroke="#f2b705" stroke-width="1.2" fill="none"/><rect x="9" y="34" width="16" height="4" rx="1" fill="#f2b705"/><path d="M14 38v6M17 38v6M20 38v6" stroke="#f2b705" stroke-width="1.5"/></svg><b data-t="cnyHi">新春快乐！送一张羊年贺卡吧。</b><button class="mini" id="cnycard" data-t="cnyCard">做贺卡</button></div>
   <h1 data-t="h1">你的4D号码，纯属好玩</h1>
   <p class="sub" data-t="sub">转动小小的搅珠机，随机得到一个大马彩4D号码，也可以选择偏向你命盘里的火、土数字。</p>
   <div class="hero">
@@ -227,7 +242,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
  </div>
 </div>
 
-<nav class="jump" aria-label="Sections"><div class="wrap"><a href="#dots" data-t="navOdds">机会</a><a href="#number" data-t="navNum">你的号码</a><a href="#date" data-t="navDate">按日期</a><a href="#years" data-t="navYears">年度</a><a href="#digits" data-t="navDigits">数字</a><a href="#lean" data-t="navLean">命盘</a><a href="#latest-s" data-t="navLatest">最新</a><a href="#faq" data-t="navFaq">问答</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="wrap"><a href="#dots" data-t="navOdds">机会</a><a href="#number" data-t="navNum">你的号码</a><a href="#date" data-t="navDate">按日期</a><a href="#years" data-t="navYears">年度</a><a href="#digits" data-t="navDigits">数字</a><a href="#lab" data-t="navLab">机会实验室</a><a href="#lean" data-t="navLean">命盘</a><a href="#latest-s" data-t="navLatest">最新</a><a href="#faq" data-t="navFaq">问答</a></div></nav>
 
 <section id="dots">
  <div class="wrap grid2">
@@ -288,6 +303,23 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
  </div>
 </section>
 
+<section id="lab">
+ <div class="wrap">
+  <h2 data-t="labH">机会实验室</h2>
+  <p class="lead" data-t="labLead">用三个可以动手玩的方式，看看4D里的机会是怎么运作的。用的都是和真正开彩一样的一万分之一机会。</p>
+  <div class="labs">
+   <div class="labcard"><h3 data-t="lab1H">号码会不会“快要开出”？</h3><p class="small" id="l1"></p></div>
+   <div class="labcard"><h3 data-t="lab2H">一个号码要等多久才中头奖？</h3><p class="small" id="l2lead"></p>
+    <label class="small"><span data-t="yearsLbl">年数</span>: <b id="l2yv">30</b><input type="range" id="l2y" min="1" max="80" value="30"></label>
+    <p class="small" id="l2out"></p><p class="small" id="l2med"></p>
+    <button class="btn3" id="l2sim" data-t="lab2Btn">模拟100个买家</button><canvas id="l2c" width="640" height="150" hidden></canvas><p class="small" id="l2simout"></p></div>
+   <div class="labcard"><h3 data-t="lab3H">每周的习惯要花多少？</h3><p class="small" data-t="lab3Lead">选一个金额和年数。赢回的钱用的是1992年以来每一期的平均值（RM1大）。</p>
+    <div class="nums2"><label class="small">RM <input type="number" id="l3a" min="1" max="1000" value="10"> <span data-t="perWeek">每周</span></label><label class="small"><input type="number" id="l3y" min="1" max="60" value="30"> <span data-t="forYears">年</span></label></div>
+    <p class="small" id="l3out"></p><p class="small" data-t="lab3Note">这是所有号码的平均值。个别人可能拿回更多或更少，但大多数人拿回的更少。</p></div>
+  </div>
+ </div>
+</section>
+
 <section id="lean">
  <div class="wrap">
   <h2 data-t="leanH">命盘偏向怎么运作</h2>
@@ -331,11 +363,15 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   <p data-t="foot2">花费计算对每一期都使用大马彩现行的4D奖金表（RM1大：RM2,500、RM1,000、RM500，每个特别奖RM180，每个安慰奖RM60；RM1小：RM3,500、RM2,000、RM1,000）。早期的奖金可能不同。本页仅供娱乐，没有任何购买链接。</p>
   <p id="iosnote" hidden data-t="ios">在iPhone上，用Safari点“分享”，再点“添加到主屏幕”，就能把本页放在主屏幕上。</p>
   <p id="countnote" hidden data-t="countNote">访问量由GoatCounter统计，不使用cookie，也不收集个人资料。</p>
+  <p class="tip" id="tip" hidden data-t="tip">喜欢这个网页吗？可以<a href="" target="_blank" rel="noopener">在Ko-fi请kheai喝杯咖啡</a>。你的支持让本站继续运作，而且不放任何投注链接。</p>
+  <p data-t="madeBy">由 <a href="https://kheai.com/">kheai.com</a> 打造，专注于让网站在搜索和AI回答中被看见。<a href="../how-it-was-made.html">这个网站是怎么做的</a> · <a href="../privacy.html">隐私</a></p>
  </div>
 </footer>
 
 <dialog id="sharedlg" aria-label="Share picture">
  <img id="shareimg" alt="">
+ <video id="sharevid" controls playsinline hidden></video>
+ <div id="cnyrow" hidden><input id="cnyfrom" maxlength="24"></div>
  <p class="small" data-t="shareHint">长按图片即可保存，或使用下面的按钮。</p>
  <div class="row"><button class="btn" id="sharego" data-t="share">分享</button><button class="btn2" id="sharedl" data-t="download">下载</button><button class="btn2" id="shareclose" data-t="close">关闭</button></div>
 </dialog>
@@ -407,7 +443,22 @@ en:{
  q6:'Can this page predict 4D numbers?',a6:"No. It picks numbers at random for fun, with an optional light lean toward chart digits that doesn't change the real draw. It has no buying links.",
  shareLink:'Share link',linkCopied:'Link copied',wa:'WhatsApp',sharedPick:n=>`A friend shared <b>${n}</b>, picked just for fun.`,spinOwn:'Spin your own',
  shareLinkText:n=>`My 4D pick, just for fun: ${n}. Every number has the same odds.`,loadFail:"Past draws couldn't load. Check your connection and reload the page.",
- countNote:'Visits are counted with GoatCounter, without cookies or personal data.'
+ countNote:'Visits are counted with GoatCounter, without cookies or personal data.',
+ navLab:'Odds lab',labH:'Odds lab',labLead:'Three hands-on ways to see how chance works in 4D, using the same 1 in 10,000 odds the real draw has.',
+ lab1H:'Does a number become "due"?',
+ lab1:(a,an,b,bn)=>`Across every pair of back-to-back draws since 1992, numbers that had just won a prize won again in the next draw <b>${a}%</b> of the time, about 1 in ${an}. Numbers that hadn't won came up <b>${b}%</b> of the time, about 1 in ${bn}. A win, or a long wait, changes nothing about the next draw.`,
+ lab2H:'How long until a number wins 1st prize?',lab2Lead:r=>`Say someone buys the same number in every draw, at ${r} draws a year as in the last full year.`,yearsLbl:'Years',
+ lab2Out:(y,p)=>`Within ${y} year${y===1?'':'s'}, the chance of at least one 1st prize is <b>${p}%</b>.`,
+ lab2Med:m=>`Half of all such buyers would still be waiting after about ${m} years.`,lab2Btn:'Simulate 100 buyers',
+ lab2Sim:(a,b)=>`Each dot is one pretend buyer, placed at the year their number first won 1st prize. ${a} of the 100 won within 30 years, and ${b} were still waiting after 100 years.`,
+ lab3H:'What does a weekly habit cost?',lab3Lead:'Pick an amount and a number of years. The payback is the average across every draw since 1992, for RM1 Big.',perWeek:'a week',forYears:'years',
+ lab3Out:(s,b,g)=>`Spent: <b>${s}</b>. Paid back on average: <b>${b}</b>. Gap on average: <b>${g}</b>.`,
+ lab3Note:'This is the average across all numbers. One person can get back more or less, and most get back less.',
+ cnyHi:'Happy Lunar New Year! Send a Year of the Goat greeting card.',cnyCard:'Make a card',cnyFrom:'From (optional)',
+ cnyT1:'Happy Lunar New Year',cnyT2:'Wishing you health and happiness in the Year of the Goat.',cnyBy:n=>`From ${n}`,cnyShare:'Happy Lunar New Year! A card for you.',
+ vid:'Make a spin video',vidRec:s=>`Recording, ${s}s`,vidNo:"This browser can't record video, so here's the picture instead.",
+ tip:'Enjoying this page? You can <a href="{kofi}" target="_blank" rel="noopener">buy kheai a coffee on Ko-fi</a>. Tips keep it running, with no betting links.',
+ madeBy:'Built by <a href="https://kheai.com/">kheai.com</a>, visibility engineering for search and AI answers. <a href="{root}how-it-was-made.html">How this site was made</a> · <a href="{root}privacy.html">Privacy</a>'
 },
 ms:{
  tag:'Hiburan sahaja',install:'Pasang aplikasi',theme:t=>'Tema: '+{auto:'auto',light:'cerah',dark:'gelap'}[t],sound:on=>on?'Bunyi: buka':'Bunyi: tutup',
@@ -473,7 +524,22 @@ ms:{
  q6:'Bolehkah halaman ini meramal nombor 4D?',a6:'Tidak. Ia memilih nombor secara rawak untuk suka-suka, dengan pilihan condong ringan ke digit carta yang tidak mengubah cabutan sebenar. Tiada pautan pembelian di sini.',
  shareLink:'Kongsi pautan',linkCopied:'Pautan disalin',wa:'WhatsApp',sharedPick:n=>`Seorang kawan berkongsi <b>${n}</b>, dipilih untuk suka-suka.`,spinOwn:'Putar nombor sendiri',
  shareLinkText:n=>`Nombor 4D saya, untuk suka-suka: ${n}. Setiap nombor ada peluang yang sama.`,loadFail:'Cabutan lalu tidak dapat dimuatkan. Semak sambungan anda dan muat semula halaman.',
- countNote:'Lawatan dikira dengan GoatCounter, tanpa kuki atau data peribadi.'
+ countNote:'Lawatan dikira dengan GoatCounter, tanpa kuki atau data peribadi.',
+ navLab:'Makmal peluang',labH:'Makmal peluang',labLead:'Tiga cara interaktif untuk melihat cara peluang berfungsi dalam 4D, dengan peluang 1 dalam 10,000 yang sama seperti cabutan sebenar.',
+ lab1H:'Adakah nombor "sudah tiba masanya"?',
+ lab1:(a,an,b,bn)=>`Bagi setiap pasangan cabutan berturut-turut sejak 1992, nombor yang baru menang hadiah menang lagi pada cabutan seterusnya <b>${a}%</b> daripada masa, kira-kira 1 dalam ${an}. Nombor yang tidak menang keluar <b>${b}%</b> daripada masa, kira-kira 1 dalam ${bn}. Menang, atau lama menunggu, tidak mengubah apa-apa bagi cabutan seterusnya.`,
+ lab2H:'Berapa lama sebelum nombor menang hadiah pertama?',lab2Lead:r=>`Katakan seseorang membeli nombor yang sama dalam setiap cabutan, ${r} cabutan setahun seperti tahun penuh yang lepas.`,yearsLbl:'Tahun',
+ lab2Out:(y,p)=>`Dalam ${y} tahun, peluang mendapat sekurang-kurangnya satu hadiah pertama ialah <b>${p}%</b>.`,
+ lab2Med:m=>`Separuh daripada pembeli begini masih menunggu selepas kira-kira ${m} tahun.`,lab2Btn:'Simulasi 100 pembeli',
+ lab2Sim:(a,b)=>`Setiap titik ialah seorang pembeli olok-olok, diletakkan pada tahun nombornya mula-mula menang hadiah pertama. ${a} daripada 100 menang dalam 30 tahun, dan ${b} masih menunggu selepas 100 tahun.`,
+ lab3H:'Berapakah kos tabiat mingguan?',lab3Lead:'Pilih jumlah dan bilangan tahun. Pulangan ialah purata bagi setiap cabutan sejak 1992, untuk RM1 Besar.',perWeek:'seminggu',forYears:'tahun',
+ lab3Out:(s,b,g)=>`Dibelanjakan: <b>${s}</b>. Dibayar balik secara purata: <b>${b}</b>. Jurang secara purata: <b>${g}</b>.`,
+ lab3Note:'Ini purata bagi semua nombor. Seseorang boleh mendapat balik lebih atau kurang, dan kebanyakannya mendapat balik kurang.',
+ cnyHi:'Selamat Tahun Baru Cina! Hantar kad ucapan Tahun Kambing.',cnyCard:'Buat kad',cnyFrom:'Daripada (pilihan)',
+ cnyT1:'Selamat Tahun Baru Cina',cnyT2:'Semoga sihat dan bahagia pada Tahun Kambing.',cnyBy:n=>`Daripada ${n}`,cnyShare:'Selamat Tahun Baru Cina! Satu kad untuk anda.',
+ vid:'Buat video putaran',vidRec:s=>`Merakam, ${s}s`,vidNo:'Pelayar ini tidak dapat merakam video, jadi ini gambarnya.',
+ tip:'Suka halaman ini? Anda boleh <a href="{kofi}" target="_blank" rel="noopener">belanja kheai secawan kopi di Ko-fi</a>. Sumbangan membantu laman ini terus berjalan, tanpa pautan pertaruhan.',
+ madeBy:'Dibina oleh <a href="https://kheai.com/">kheai.com</a>, kejuruteraan keterlihatan untuk carian dan jawapan AI. <a href="{root}how-it-was-made.html">Cara laman ini dibina</a> · <a href="{root}privacy.html">Privasi</a>'
 },
 zh:{
  tag:'仅供娱乐',install:'安装应用',theme:t=>'主题：'+{auto:'自动',light:'浅色',dark:'深色'}[t],sound:on=>on?'声音：开':'声音：关',
@@ -539,7 +605,22 @@ zh:{
  q6:'这个网页能预测4D号码吗？',a6:'不能。它只是随机选号码，纯属好玩，可以选择轻微偏向命盘数字，但这不会影响真正的开彩。本页没有任何购买链接。',
  shareLink:'分享链接',linkCopied:'已复制链接',wa:'WhatsApp',sharedPick:n=>`朋友分享了 <b>${n}</b>，纯属好玩选的。`,spinOwn:'自己转一个',
  shareLinkText:n=>`我的4D号码，纯属好玩：${n}。每个号码的机会都一样。`,loadFail:'过往开彩数据无法载入。请检查网络后重新载入页面。',
- countNote:'访问量由GoatCounter统计，不使用cookie，也不收集个人资料。'
+ countNote:'访问量由GoatCounter统计，不使用cookie，也不收集个人资料。',
+ navLab:'机会实验室',labH:'机会实验室',labLead:'用三个可以动手玩的方式，看看4D里的机会是怎么运作的。用的都是和真正开彩一样的一万分之一机会。',
+ lab1H:'号码会不会“快要开出”？',
+ lab1:(a,an,b,bn)=>`1992年以来每两期相邻的开彩中，刚中过奖的号码在下一期再中奖的比例是<b>${a}%</b>，大约${an}分之一。没中奖的号码则是<b>${b}%</b>，大约${bn}分之一。中过奖或等了很久，都不会改变下一期。`,
+ lab2H:'一个号码要等多久才中头奖？',lab2Lead:r=>`假设有人每一期都买同一个号码，像上一个完整年份那样每年${r}期。`,yearsLbl:'年数',
+ lab2Out:(y,p)=>`${y}年内至少中一次头奖的机会是<b>${p}%</b>。`,
+ lab2Med:m=>`这样的买家，有一半在大约${m}年后还在等。`,lab2Btn:'模拟100个买家',
+ lab2Sim:(a,b)=>`每一点代表一个模拟买家，位置是他的号码第一次中头奖的年份。100人中有${a}人在30年内中了，${b}人100年后还在等。`,
+ lab3H:'每周的习惯要花多少？',lab3Lead:'选一个金额和年数。赢回的钱用的是1992年以来每一期的平均值（RM1大）。',perWeek:'每周',forYears:'年',
+ lab3Out:(s,b,g)=>`花费：<b>${s}</b>。平均赢回：<b>${b}</b>。平均差额：<b>${g}</b>。`,
+ lab3Note:'这是所有号码的平均值。个别人可能拿回更多或更少，但大多数人拿回的更少。',
+ cnyHi:'新春快乐！送一张羊年贺卡吧。',cnyCard:'做贺卡',cnyFrom:'署名（可不填）',
+ cnyT1:'新春快乐',cnyT2:'祝你羊年身体健康，万事如意。',cnyBy:n=>`${n} 敬贺`,cnyShare:'新春快乐！送你一张贺卡。',
+ vid:'做转号视频',vidRec:s=>`录制中，${s}秒`,vidNo:'这个浏览器无法录制视频，所以先给你图片。',
+ tip:'喜欢这个网页吗？可以<a href="{kofi}" target="_blank" rel="noopener">在Ko-fi请kheai喝杯咖啡</a>。你的支持让本站继续运作，而且不放任何投注链接。',
+ madeBy:'由 <a href="https://kheai.com/">kheai.com</a> 打造，专注于让网站在搜索和AI回答中被看见。<a href="{root}how-it-was-made.html">这个网站是怎么做的</a> · <a href="{root}privacy.html">隐私</a>'
 },
 };
 const LNAME={en:'EN',ms:'BM',zh:'中文'},LOC={en:'en-MY',ms:'ms-MY',zh:'zh-CN'};
@@ -553,6 +634,7 @@ try{const l=localStorage.getItem('lang');
   if(onSite&&PAGELANG){lang=PAGELANG;if(l&&l!==PAGELANG&&LANGS.includes(l)&&!sessionStorage.getItem('langhop')){sessionStorage.setItem('langhop','1');location.replace(ROOT+LPATH[l]+location.search+location.hash)}}
   else if(LANGS.includes(l))lang=l;else{const n=(navigator.language||'').toLowerCase();if(n.startsWith('ms')&&LANGS.includes('ms'))lang='ms';else if(n.startsWith('zh')&&LANGS.includes('zh'))lang='zh'}}catch(e){}
 const T=k=>S[lang][k]??S.en[k];
+const fill=v=>v.replace(/\{root\}/g,ROOT).replace(/\{kofi\}/g,HTML.dataset.kofi||'');
 const FIRE=[2,7],EARTH=[5,0];
 const PRIZE={big:{'1st':2500,'2nd':1000,'3rd':500,'Starter':180,'Consolation':60},small:{'1st':3500,'2nd':2000,'3rd':1000,'Starter':0,'Consolation':0}};
 const $=id=>document.getElementById(id);
@@ -583,7 +665,8 @@ $('theme').addEventListener('click',()=>setTheme(themes[(themes.indexOf(curTheme
 /* language */
 function applyText(){
   document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
-  document.querySelectorAll('[data-t]').forEach(el=>{const v=T(el.dataset.t);if(typeof v==='string')el.innerHTML=v});
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=T(el.dataset.t);if(typeof v==='string')el.innerHTML=fill(v)});
+  $('cnyfrom').placeholder=T('cnyFrom');$('cnyfrom').setAttribute('aria-label',T('cnyFrom'));
   $('langs').innerHTML=LANGS.length>1?LANGS.map(l=>`<button aria-pressed="${l===lang}" data-l="${l}">${LNAME[l]}</button>`).join(''):'';
   $('langs').hidden=LANGS.length<2;
   $('langs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=b.dataset.l;try{localStorage.setItem('lang',l)}catch(e){}if(onSite&&PAGELANG){if(l!==PAGELANG)location.href=ROOT+LPATH[l]+(cur?'?n='+cur:'')+location.hash;return}lang=l;applyText();refresh()});
@@ -653,8 +736,8 @@ function story(group){const s=$('story');s.hidden=false;
   const h=where[cur]||[];const last=h.length?h[h.length-1]:null;
   s.innerHTML=head+(h.length?T('storyWon')(cur,h.length,N(D.length),T('prizeName')[last[1]],esc(fmtDate(last[0]))):T('storyNone')(cur,N(D.length)))+T('storyAvg')(AVG.count.toFixed(0))+
    `<div class="acts"><button class="go" id="s-share">${T('makeShare')}</button><button class="ghost" id="s-hist">${T('seeHist')}</button></div>`+
-   `<div class="sharerow"><button id="s-link">${T('shareLink')}</button><a id="s-wa" href="${waLink()}" target="_blank" rel="noopener">${T('wa')}</a></div>`;
-  $('s-share').onclick=shareCard;$('s-link').onclick=copyLink;$('s-wa').onclick=()=>window.trackEvent?.('share-whatsapp');$('s-hist').onclick=()=>{$('q').value=cur;checkNum();$('number').scrollIntoView()};}
+   `<div class="sharerow"><button id="s-link">${T('shareLink')}</button><button id="s-vid">${T('vid')}</button><a id="s-wa" href="${waLink()}" target="_blank" rel="noopener">${T('wa')}</a></div>`;
+  $('s-share').onclick=shareCard;$('s-link').onclick=copyLink;$('s-vid').onclick=makeVideo;$('s-wa').onclick=()=>window.trackEvent?.('share-whatsapp');$('s-hist').onclick=()=>{$('q').value=cur;checkNum();$('number').scrollIntoView()};}
 
 /* next draw: Wed/Sat/Sun 19:00 Malaysia time (UTC+8) = 11:00 UTC */
 function nextDraw(){const now=Date.now();const d=new Date(now);for(let i=0;i<8;i++){const c=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+i,11));const myDay=new Date(c.getTime()+8*3600e3).getUTCDay();if([3,6,0].includes(myDay)&&c.getTime()>now)return c}}
@@ -705,14 +788,123 @@ async function makeCard(){
   fit(T('cSmall'),400,36,W-80);g.fillText(T('cSmall'),W/2,H-140);
   g.font=F(600,32);g.fillText(SITE.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-70);
   return c;}
-let cardBlob=null;
-async function shareCard(){if(!cur)return;const c=await makeCard();$('shareimg').src=c.toDataURL('image/png');$('shareimg').alt=T('cTitle')+' '+cur;cardBlob=await new Promise(r=>c.toBlob(r,'image/png'));
-  $('sharego').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([cardBlob],'4d-pick.png',{type:'image/png'})]}));
+let shareFile=null,shareText='',shareURL=null;
+function openShare({blob,name,text,video,cny}){shareFile=new File([blob],name,{type:blob.type});shareText=text;
+  if(shareURL)URL.revokeObjectURL(shareURL);shareURL=URL.createObjectURL(blob);
+  $('shareimg').hidden=!!video;$('sharevid').hidden=!video;if(video){$('sharevid').src=shareURL}else{$('shareimg').src=shareURL}
+  $('cnyrow').hidden=!cny;
+  $('sharego').hidden=!(navigator.canShare&&navigator.canShare({files:[shareFile]}));
   $('sharedl').hidden=!onSite;
-  try{$('sharedlg').showModal()}catch(e){$('sharedlg').setAttribute('open','')}}
-$('sharego').onclick=()=>navigator.share({files:[new File([cardBlob],'4d-pick.png',{type:'image/png'})],text:T('shareText')}).catch(()=>{});
-$('sharedl').onclick=()=>{const a=document.createElement('a');a.href=$('shareimg').src;a.download=`4d-pick-${cur}.png`;document.body.append(a);a.click();a.remove()};
+  if(!$('sharedlg').open){try{$('sharedlg').showModal()}catch(e){$('sharedlg').setAttribute('open','')}}}
+async function shareCard(){if(!cur)return;const c=await makeCard();const blob=await new Promise(r=>c.toBlob(r,'image/png'));$('shareimg').alt=T('cTitle')+' '+cur;
+  openShare({blob,name:`4d-pick-${cur}.png`,text:T('shareText')});window.trackEvent?.('share-picture')}
+$('sharego').onclick=()=>navigator.share({files:[shareFile],text:shareText}).catch(()=>{});
+$('sharedl').onclick=()=>{const a=document.createElement('a');a.href=shareURL;a.download=shareFile.name;document.body.append(a);a.click();a.remove()};
 $('shareclose').onclick=()=>{try{$('sharedlg').close()}catch(e){$('sharedlg').removeAttribute('open')}};
+$('sharedlg').addEventListener('close',()=>{$('sharevid').pause?.()});
+
+/* spin video */
+function sfx(a,out,t,kind){const g=a.createGain();g.connect(out);
+  if(kind==='clack'){const o=a.createOscillator();o.type='triangle';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(160,t+.12);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);o.start(t);o.stop(t+.17);return}
+  const len=.03,b=a.createBuffer(1,Math.floor(a.sampleRate*len),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+  const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1200+Math.random()*1600;g.gain.value=.08+Math.random()*.08;s.connect(f).connect(g);s.start(t)}
+let recording=false;
+async function makeVideo(){if(!cur||recording)return;const btn=$('s-vid');
+  const can=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream;
+  if(!can){btn.textContent=T('vidNo');shareCard();return}
+  try{await document.fonts?.ready}catch(e){}
+  recording=true;window.trackEvent?.('share-video');
+  const W=720,H=1280,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const stream=c.captureStream(30);let a=null,dest=null;
+  try{const C=window.AudioContext||window.webkitAudioContext;a=new C();if(a.state==='suspended')await a.resume();dest=a.createMediaStreamDestination();dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){a=null}
+  const type=['video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  let rec;try{rec=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:2500000}:{})}catch(e){recording=false;btn.textContent=T('vidNo');shareCard();return}
+  const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};const stopped=new Promise(r=>rec.onstop=r);
+  const F=(w,s)=>`${w} ${s}px Archivo, Inter, "PingFang SC", "Noto Sans SC", sans-serif`;
+  const fit=(txt,w,s,max)=>{let f=s;g.font=F(w,f);while(g.measureText(txt).width>max&&f>20){f-=2;g.font=F(w,f)}};
+  const ds=cur.split(''),DUR=6200,DROP=[1700,2250,2800,3350],t0=performance.now();let dropped=0,lastClick=0;
+  const P=[[0,.1],[.35,.2],[.7,.1],[.1,.45],[.45,.5],[.8,.4],[.2,.8],[.5,.85],[.8,.75],[.55,.3]];
+  rec.start(250);
+  await new Promise(res=>{const frame=()=>{const t=performance.now()-t0;
+    g.fillStyle='#c8102e';g.fillRect(0,0,W,H);g.fillStyle='#f2b705';g.fillRect(0,H-260,W,260);
+    g.textAlign='center';g.fillStyle='#fff';g.globalAlpha=.85;g.font=F(600,28);g.fillText(T('cTag'),W/2,90);g.globalAlpha=1;
+    const title=curNames?T('cTitleG'):T('cTitle');fit(title,800,58,W-60);g.fillText(title,W/2,165);
+    const cx=W/2,cy=420,R=170,spin=t<DROP[3];
+    g.beginPath();g.arc(cx,cy,R+12,0,7);g.fillStyle='#f2b705';g.fill();g.beginPath();g.arc(cx,cy,R,0,7);g.fillStyle='#a30d25';g.fill();
+    for(let d=0;d<10;d++){const j=spin?Math.sin(t/90+d*1.7)*40:0,k=spin?Math.cos(t/70+d*2.3)*40:0;const x=cx-R+40+P[d][0]*(2*R-80)+j,y=cy-R+40+P[d][1]*(2*R-80)+k;
+      const r=26;g.beginPath();g.arc(Math.max(cx-R+r,Math.min(cx+R-r,x)),Math.max(cy-R+r,Math.min(cy+R-r,y)),r,0,7);g.fillStyle=FIRE.includes(d)||EARTH.includes(d)?'#f6d36b':'#fff';g.fill();
+      g.fillStyle='#141012';g.font=F(800,26);g.textBaseline='middle';g.fillText(d,Math.max(cx-R+r,Math.min(cx+R-r,x)),Math.max(cy-R+r,Math.min(cy+R-r,y))+2);g.textBaseline='alphabetic'}
+    const br=68,gap=24,x0=W/2-(4*2*br+3*gap)/2+br;
+    ds.forEach((dg,i)=>{const x=x0+i*(2*br+gap);let y=760;const st=DROP[i];
+      g.beginPath();g.arc(x,y,br+8,0,7);g.fillStyle='rgba(255,255,255,.25)';g.fill();
+      if(t<st){g.fillStyle='#fff';g.font=F(800,80);g.textBaseline='middle';g.globalAlpha=.6;g.fillText('?',x,y+4);g.globalAlpha=1;g.textBaseline='alphabetic';return}
+      const p=Math.min(1,(t-st)/260);y=620+(760-620)*(1-Math.pow(1-p,3));
+      g.beginPath();g.arc(x,y,br+8,0,7);g.fillStyle='#f2b705';g.fill();g.beginPath();g.arc(x,y,br,0,7);g.fillStyle='#fff';g.fill();
+      g.fillStyle='#141012';g.font=F(800,96);g.textBaseline='middle';g.fillText(dg,x,y+6);g.textBaseline='alphabetic'});
+    if(t>DROP[3]+300){g.fillStyle='#fff';g.font=F(600,34);g.fillText(T('cNext'),W/2,920);fit(nextLabel(),800,44,W-60);g.fillText(nextLabel(),W/2,975)}
+    g.fillStyle='#141012';fit(T('cOdds'),800,34,W-60);g.fillText(T('cOdds'),W/2,H-170);fit(T('cSmall'),400,28,W-60);g.fillText(T('cSmall'),W/2,H-120);
+    g.font=F(600,28);g.fillText(SITE.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-60);
+    if(a){const now=a.currentTime;if(spin&&t-lastClick>60){sfx(a,dest,now,'click');lastClick=t}while(dropped<4&&t>=DROP[dropped]){sfx(a,dest,now,'clack');dropped++}}
+    const left=Math.ceil((DUR-t)/1000);btn.textContent=T('vidRec')(Math.max(0,left));
+    if(t<DUR)requestAnimationFrame(frame);else res()};requestAnimationFrame(frame)});
+  rec.stop();await stopped;stream.getTracks().forEach(t=>t.stop());try{a&&a.close()}catch(e){}
+  recording=false;btn.textContent=T('vid');
+  const blob=new Blob(chunks,{type:(rec.mimeType||type||'video/webm').split(';')[0]});
+  if(!blob.size){btn.textContent=T('vidNo');shareCard();return}
+  openShare({blob,name:`4d-pick-${cur}.${/mp4/.test(blob.type)?'mp4':'webm'}`,text:T('shareText'),video:true});}
+
+/* Lunar New Year */
+const CNYW={2027:['2027-01-23','2027-02-20']};
+const myIso=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+const cnyOn=/[?&]cny=1/.test(location.search)||Object.values(CNYW).some(([a,b])=>myIso>=a&&myIso<=b);
+if(cnyOn){HTML.classList.add('cny');$('cnyband').hidden=false;
+  if(!reduce){const hd=document.querySelector('header');for(let i=0;i<14;i++){const s=document.createElement('i');s.className='petal';s.style.left=(Math.random()*100)+'%';s.style.animationDuration=(6+Math.random()*6)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.transform=`scale(${.6+Math.random()*.8})`;hd.prepend(s)}}}
+async function cnyCard(){try{await document.fonts?.ready}catch(e){}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const F=(w,s)=>`${w} ${s}px Archivo, Inter, "PingFang SC", "Noto Sans SC", sans-serif`;
+  const fit=(txt,w,s,max)=>{let f=s;g.font=F(w,f);while(g.measureText(txt).width>max&&f>24){f-=2;g.font=F(w,f)}};
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#d4142f');gr.addColorStop(1,'#8e0b1f');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.strokeStyle='#f2b705';g.lineWidth=10;g.strokeRect(40,40,W-80,H-80);g.lineWidth=3;g.strokeRect(62,62,W-124,H-124);
+  for(const[x,y]of[[150,170],[W-150,170]]){g.strokeStyle='#f2b705';g.lineWidth=4;g.beginPath();g.moveTo(x,70);g.lineTo(x,y-70);g.stroke();
+    g.beginPath();g.ellipse(x,y,70,62,0,0,7);g.fillStyle='#e8402a';g.fill();g.lineWidth=5;g.stroke();g.fillStyle='#f2b705';g.fillRect(x-38,y-72,76,14);g.fillRect(x-38,y+58,76,14);
+    g.lineWidth=3;for(const dx of[-14,0,14]){g.beginPath();g.moveTo(x+dx,y+72);g.lineTo(x+dx,y+110);g.stroke()}}
+  g.save();g.translate(W/2,520);g.rotate(Math.PI/4);g.fillStyle='#f2b705';g.fillRect(-190,-190,380,380);g.fillStyle='#c8102e';g.fillRect(-170,-170,340,340);g.restore();
+  g.fillStyle='#f2b705';g.textAlign='center';g.textBaseline='middle';g.font=F(800,230);g.fillText('福',W/2,530);g.textBaseline='alphabetic';
+  g.fillStyle='#fff';fit(T('cnyT1'),800,92,W-200);g.fillText(T('cnyT1'),W/2,900);
+  fit(T('cnyT2'),400,44,W-220);g.fillText(T('cnyT2'),W/2,980);
+  g.fillStyle='#f2b705';g.font=F(800,60);g.fillText('2027',W/2,1080);
+  const from=$('cnyfrom').value.trim();if(from){g.fillStyle='#fff';fit(T('cnyBy')(from),600,46,W-220);g.fillText(T('cnyBy')(from),W/2,1170)}
+  g.fillStyle='rgba(255,255,255,.8)';g.font=F(600,30);g.fillText(SITE.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-95);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));$('shareimg').alt=T('cnyT1');
+  openShare({blob,name:'lunar-new-year-2027.png',text:T('cnyShare'),cny:true})}
+$('cnycard').onclick=()=>{cnyCard();window.trackEvent?.('cny-card')};
+let cnyT=null;$('cnyfrom').addEventListener('input',()=>{clearTimeout(cnyT);cnyT=setTimeout(cnyCard,350)});
+
+/* odds lab */
+let LAB=null;
+function labCalc(){const nums=r=>[r[1],r[2],r[3],...r[4].split(' '),...r[5].split(' ')];let hw=0,tw=0,hn=0,tn=0;
+  for(let i=0;i<D.length-1;i++){const s=new Set(nums(D[i])),n=new Set(nums(D[i+1]));let k=0;for(const x of s)if(n.has(x))k++;hw+=k;tw+=s.size;hn+=n.size-k;tn+=10000-s.size}
+  const ys=Object.keys(YS).sort();const full=ys[ys.length-2];LAB={a:hw/tw,b:hn/tn,R:YS[full].n}}
+const pct=(x,d)=>(x*100).toFixed(d);
+function labDraw(){if(!LAB){$('l1').textContent=T('loading');$('l2lead').textContent=T('loading');return}
+  $('l1').innerHTML=T('lab1')(pct(LAB.a,2),N(Math.round(1/LAB.a)),pct(LAB.b,2),N(Math.round(1/LAB.b)));
+  $('l2lead').textContent=T('lab2Lead')(LAB.R);const y=+$('l2y').value;$('l2yv').textContent=y;
+  $('l2out').innerHTML=T('lab2Out')(y,pct(1-Math.pow(1-1e-4,LAB.R*y),1));
+  $('l2med').textContent=T('lab2Med')(Math.round(Math.log(.5)/Math.log(1-1e-4)/LAB.R));
+  const a=Math.max(1,+$('l3a').value||10),yy=Math.max(1,+$('l3y').value||30),sp=a*52*yy,bk=sp*AVG.big;
+  $('l3out').innerHTML=T('lab3Out')(rm(sp),rm(bk),rm(sp-bk));}
+function labSim(){if(!LAB)return;const cv=$('l2c');cv.hidden=false;const g=cv.getContext('2d'),W=640,H=150;g.clearRect(0,0,W,H);
+  const col=dotColor(),e=document.createElement('i');e.style.color='var(--red)';document.body.append(e);const red=getComputedStyle(e).color;e.style.color='var(--soft)';const soft=getComputedStyle(e).color;e.remove();
+  const ys=Array.from({length:100},()=>Math.ceil(Math.log(1-rnd())/Math.log(1-1e-4))/LAB.R);
+  const bins={};let w30=0,over=0;g.fillStyle=soft;g.font='12px Inter, sans-serif';g.textAlign='center';
+  for(const t of[0,25,50,75,100]){const x=20+t/100*(W-40);g.fillText(t,x,H-4)}
+  g.strokeStyle=col;g.beginPath();g.moveTo(20,H-20);g.lineTo(W-20,H-20);g.stroke();
+  for(const y of ys){if(y<=30)w30++;if(y>100)over++;const b=Math.min(100,Math.floor(y/2)*2);bins[b]=(bins[b]||0)+1;const x=20+Math.min(y,100)/100*(W-40),k=bins[b];
+    g.beginPath();g.arc(x,H-26-(k-1)*9,4,0,7);g.fillStyle=y>100?col:red;g.fill()}
+  $('l2simout').textContent=T('lab2Sim')(w30,over);window.trackEvent?.('lab-sim')}
+$('l2y').addEventListener('input',labDraw);$('l3a').addEventListener('input',labDraw);$('l3y').addEventListener('input',labDraw);$('l2sim').addEventListener('click',labSim);
+
+
 
 /* number check */
 let numShown=false;
@@ -758,7 +950,7 @@ if(onSite){
 /* data-driven parts, redrawn on language change */
 let YS=null,CNT=null,ALLN=0,KC=null;
 function refresh(){
-  if(!D){$('dlead').textContent=T('loading');$('numout').textContent=T('numStart');return}
+  if(!D){$('dlead').textContent=T('loading');$('numout').textContent=T('numStart');labDraw();return}
   const tot=ALLN*4,max=Math.max(...CNT)/tot;
   $('bars').innerHTML=CNT.map((c,d)=>{const p=c/tot;const fav=FIRE.includes(d)||EARTH.includes(d);return `<div class="bar"><span class="d">${d}</span><div class="track"><div class="fill${fav?' f':''}" style="width:${(p/(max*1.15)*100).toFixed(1)}%"></div><div class="exp" style="left:${(0.1/(max*1.15)*100).toFixed(1)}%"></div></div><span class="v">${(p*100).toFixed(1)}%</span></div>`}).join('');
   const lo=(Math.min(...CNT)/tot*100).toFixed(1),hi=(Math.max(...CNT)/tot*100).toFixed(1);
@@ -783,6 +975,7 @@ function refresh(){
   $('yrs').querySelectorAll('button').forEach(b=>b.onclick=()=>{showDate(b.dataset.d);$('date').scrollIntoView()});
   if(numShown)checkNum();else $('numout').textContent=T('numStart');
   if(cur&&!$('story').hidden)story(!!curNames);
+  labDraw();
 }
 
 function init(){fetch(ROOT+'data/draws.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(build).catch(()=>{$('dlead').textContent=T('loadFail');$('numout').textContent=T('loadFail')})}
@@ -799,6 +992,7 @@ function build(rows){
   for(const bet of ['big','small']){const P=PRIZE[bet];let paid=0;for(const k in kc)paid+=kc[k]*P[k];AVG[bet]=paid/(10000*D.length);
     let ahead=0;for(const n in where){let b=0;for(const[,p]of where[n])b+=P[p];if(b>D.length)ahead++}TOT[bet]={ahead};}
   $('day').max=dates[dates.length-1];$('day').value=dates[dates.length-1];
+  labCalc();
   refresh();
   if(cur&&!$('story').hidden)story(!!curNames);
 }
