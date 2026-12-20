@@ -330,6 +330,7 @@ async function makeCard(){
 let cardBlob=null;
 async function shareCard(){if(!cur)return;const c=await makeCard();$('shareimg').src=c.toDataURL('image/png');cardBlob=await new Promise(r=>c.toBlob(r,'image/png'));
   $('sharego').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([cardBlob],'4d-pick.png',{type:'image/png'})]}));
+  $('sharedl').hidden=!onGH;
   try{$('sharedlg').showModal()}catch(e){$('sharedlg').setAttribute('open','')}}
 $('sharego').onclick=()=>navigator.share({files:[new File([cardBlob],'4d-pick.png',{type:'image/png'})],text:'My 4D pick, just for fun. Every number has the same odds.'}).catch(()=>{});
 $('sharedl').onclick=()=>{const a=document.createElement('a');a.href=$('shareimg').src;a.download=`4d-pick-${cur}.png`;document.body.append(a);a.click();a.remove()};
