@@ -94,6 +94,7 @@ label.tog input{width:22px;height:22px;accent-color:var(--gold)}
 .odds p{margin:0}
 nav.jump{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
 nav.jump .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+section.more{padding-top:28px;padding-bottom:4px}.more .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.more .cards a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:16px;padding:14px 16px;border:1px solid transparent}.more .cards a:hover{border-color:var(--gold)}.more .cards b{display:block;font-size:17px}.more .cards span{display:block;color:var(--soft);font-size:14px;margin-top:2px}
 nav.jump a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--panel)}
 section{padding:40px 0;border-bottom:1px solid var(--line);scroll-margin-top:60px}
 .lead{color:var(--soft);max-width:70ch;margin:0 0 20px}
@@ -244,14 +245,16 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
  </div>
 </div>
 
-<nav class="jump" aria-label="Sections"><div class="wrap"><a href="#dots" data-t="navOdds">Odds</a><a href="#number" data-t="navNum">Your number</a><a href="#date" data-t="navDate">Any date</a><a href="#years" data-t="navYears">Years</a><a href="#digits" data-t="navDigits">Digits</a><a href="#lab" data-t="navLab">Odds lab</a><a href="#lean" data-t="navLean">Chart lean</a><a href="#latest-s" data-t="navLatest">Latest</a><a href="#faq" data-t="navFaq">Questions</a><a href="3d/" class="other" data-t="navOther">3D version</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="wrap"><a href="#dots" data-t="navOdds">Odds</a><a href="#number" data-t="navNum">Your number</a><a href="#date" data-t="navDate">Any date</a><a href="#years" data-t="navYears">Years</a><a href="#digits" data-t="navDigits">Digits</a><a href="#lab" data-t="navLab">Odds lab</a><a href="#lean" data-t="navLean">Chart lean</a><a href="#latest-s" data-t="navLatest">Latest</a><a href="#faq" data-t="navFaq">Questions</a><a href="wrapped/" data-t="navWrap">2026 Wrapped</a><a href="quiz/" data-t="navQuiz">Quiz</a><a href="games/" data-t="navGames">Magnum and Toto</a><a href="3d/" class="other" data-t="navOther">3D version</a></div></nav>
+
+<section id="more" class="more"><div class="wrap"><h2 data-t="moreH">More to explore</h2><div class="cards" data-t="moreCards"><a href="wrapped/"><b>2026 Wrapped</b><span>The year's draws in a few quick slides</span></a><a href="quiz/"><b>Odds quiz</b><span>Five questions on how chance really works</span></a><a href="#dots" data-tl="1"><b>35-year timelapse</b><span>Every 1st prize since 1992, lit up on the dots</span></a><a href="games/"><b>Magnum and Toto</b><span>Results from all three 4D games</span></a></div></div></section>
 
 <section id="dots">
  <div class="wrap grid2">
   <div>
    <h2 data-t="dotsH">1 in 10,000, as a picture</h2>
    <p class="lead" data-t="dotsLead">Each dot is one 4D number, from 0000 at the top left to 9999 at the bottom right. In every draw, just one dot wins 1st prize.</p>
-   <div class="search"><button id="pdraw" data-t="dotsBtn1">Run a pretend draw</button><button class="btn3" id="pyear" data-t="dotsBtn2">Run a year of pretend draws</button></div>
+   <div class="search"><button id="pdraw" data-t="dotsBtn1">Run a pretend draw</button><button class="btn3" id="pyear" data-t="dotsBtn2">Run a year of pretend draws</button><button class="btn3" id="ptime" data-t="dotsBtn3">Play 35 years of 1st prizes</button></div>
    <div class="dotout" id="dotout"></div>
    <p class="small" data-t="dotsAny">Each draw also pays 22 smaller prizes, so 23 of the 10,000 numbers win something: about 1 in 435.</p>
   </div>
@@ -294,7 +297,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 <section id="digits">
  <div class="wrap">
   <h2 data-t="digitsH">Each digit shows up about as often as chance says</h2>
-  <p class="lead" id="dlead">Across 5,762 draws and 132,526 winning numbers (all 23 prizes per draw), every digit lands between 9.9% and 10.1% of the time. Small wobbles like this are normal for random draws and don&#39;t carry forward to the next one.</p>
+  <p class="lead" id="dlead">Across 5,764 draws and 132,572 winning numbers (all 23 prizes per draw), every digit lands between 9.9% and 10.1% of the time. Small wobbles like this are normal for random draws and don&#39;t carry forward to the next one.</p>
   <div class="grid2">
    <div><div class="bars" id="bars"></div><div class="key" data-t="barsKey">The dark line on each bar is 10%, what pure chance gives. Gold bars are your chart digits.</div></div>
    <div>
@@ -335,7 +338,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
  <div class="wrap">
   <h2 data-t="latestH">Latest draws</h2>
   <p class="lead" data-t="latestLead">The top three prizes from the most recent draws in the data. Tap a date to see all 23 numbers.</p>
-  <div><table class="stack"><thead><tr><th data-t="thDate">Date</th><th data-t="th1">1st</th><th data-t="th2">2nd</th><th data-t="th3">3rd</th></tr></thead><tbody id="latest"><tr><td><a href="draw/2026-12-13.html">Sun, 13 Dec 2026</a></td><td class="n">3573</td><td class="n">8470</td><td class="n">9633</td></tr><tr><td><a href="draw/2026-12-12.html">Sat, 12 Dec 2026</a></td><td class="n">5850</td><td class="n">7192</td><td class="n">5464</td></tr><tr><td><a href="draw/2026-12-09.html">Wed, 9 Dec 2026</a></td><td class="n">2857</td><td class="n">9069</td><td class="n">2511</td></tr><tr><td><a href="draw/2026-12-06.html">Sun, 6 Dec 2026</a></td><td class="n">8985</td><td class="n">0756</td><td class="n">7581</td></tr><tr><td><a href="draw/2026-12-05.html">Sat, 5 Dec 2026</a></td><td class="n">9553</td><td class="n">6908</td><td class="n">7624</td></tr><tr><td><a href="draw/2026-12-02.html">Wed, 2 Dec 2026</a></td><td class="n">7392</td><td class="n">3250</td><td class="n">4070</td></tr><tr><td><a href="draw/2026-11-29.html">Sun, 29 Nov 2026</a></td><td class="n">6780</td><td class="n">7155</td><td class="n">4596</td></tr><tr><td><a href="draw/2026-11-28.html">Sat, 28 Nov 2026</a></td><td class="n">9934</td><td class="n">9675</td><td class="n">2140</td></tr></tbody></table></div>
+  <div><table class="stack"><thead><tr><th data-t="thDate">Date</th><th data-t="th1">1st</th><th data-t="th2">2nd</th><th data-t="th3">3rd</th></tr></thead><tbody id="latest"><tr><td><a href="draw/2026-12-19.html">Sat, 19 Dec 2026</a></td><td class="n">8767</td><td class="n">5269</td><td class="n">5272</td></tr><tr><td><a href="draw/2026-12-16.html">Wed, 16 Dec 2026</a></td><td class="n">9170</td><td class="n">3354</td><td class="n">1428</td></tr><tr><td><a href="draw/2026-12-13.html">Sun, 13 Dec 2026</a></td><td class="n">3573</td><td class="n">8470</td><td class="n">9633</td></tr><tr><td><a href="draw/2026-12-12.html">Sat, 12 Dec 2026</a></td><td class="n">5850</td><td class="n">7192</td><td class="n">5464</td></tr><tr><td><a href="draw/2026-12-09.html">Wed, 9 Dec 2026</a></td><td class="n">2857</td><td class="n">9069</td><td class="n">2511</td></tr><tr><td><a href="draw/2026-12-06.html">Sun, 6 Dec 2026</a></td><td class="n">8985</td><td class="n">0756</td><td class="n">7581</td></tr><tr><td><a href="draw/2026-12-05.html">Sat, 5 Dec 2026</a></td><td class="n">9553</td><td class="n">6908</td><td class="n">7624</td></tr><tr><td><a href="draw/2026-12-02.html">Wed, 2 Dec 2026</a></td><td class="n">7392</td><td class="n">3250</td><td class="n">4070</td></tr></tbody></table></div>
   <p class="small years siteonly"><span data-t="allDraws">Every draw since 1992, by year:</span> <a href="draw/1992.html">1992</a> <a href="draw/1993.html">1993</a> <a href="draw/1994.html">1994</a> <a href="draw/1995.html">1995</a> <a href="draw/1996.html">1996</a> <a href="draw/1997.html">1997</a> <a href="draw/1998.html">1998</a> <a href="draw/1999.html">1999</a> <a href="draw/2000.html">2000</a> <a href="draw/2001.html">2001</a> <a href="draw/2002.html">2002</a> <a href="draw/2003.html">2003</a> <a href="draw/2004.html">2004</a> <a href="draw/2005.html">2005</a> <a href="draw/2006.html">2006</a> <a href="draw/2007.html">2007</a> <a href="draw/2008.html">2008</a> <a href="draw/2009.html">2009</a> <a href="draw/2010.html">2010</a> <a href="draw/2011.html">2011</a> <a href="draw/2012.html">2012</a> <a href="draw/2013.html">2013</a> <a href="draw/2014.html">2014</a> <a href="draw/2015.html">2015</a> <a href="draw/2016.html">2016</a> <a href="draw/2017.html">2017</a> <a href="draw/2018.html">2018</a> <a href="draw/2019.html">2019</a> <a href="draw/2020.html">2020</a> <a href="draw/2021.html">2021</a> <a href="draw/2022.html">2022</a> <a href="draw/2023.html">2023</a> <a href="draw/2024.html">2024</a> <a href="draw/2025.html">2025</a> <a href="draw/2026.html">2026</a></p>
  </div>
 </section>
@@ -360,7 +363,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
 <footer>
  <div class="wrap">
-  <p id="src">Data: 5,762 Damacai 4D draws from Wed, 1 Jan 1992 to Sun, 13 Dec 2026.</p>
+  <p id="src">Data: 5,764 Damacai 4D draws from Wed, 1 Jan 1992 to Sat, 19 Dec 2026.</p>
   <p data-t="foot1">Results since 2005 come from the open riverbird83/malaysia-4d dataset (MIT licence). Results from 1992 to 2004 come from go4d.my, read one date at a time. Four draws from 1994 and 1996 aren't stored there. These are unofficial copies and weren't checked against Damacai's own site. Draws missing in 2020 and 2021 were the lockdown pauses. Check any ticket against Damacai's official results.</p>
   <p data-t="foot2">The cost check uses Damacai's current 4D prize table for every draw (per RM1 Big: RM2,500, RM1,000, RM500, RM180 for each starter, RM60 for each consolation; per RM1 Small: RM3,500, RM2,000, RM1,000). Older draws may have paid differently. This page is for entertainment only and has no buying links.</p>
   <p id="iosnote" hidden data-t="ios">On an iPhone, tap Share in Safari, then Add to Home Screen, to keep this page on your home screen.</p>
@@ -446,6 +449,11 @@ en:{
  shareLink:'Share link',linkCopied:'Link copied',wa:'WhatsApp',sharedPick:n=>`A friend shared <b>${n}</b>, picked just for fun.`,spinOwn:'Spin your own',
  shareLinkText:n=>`My 4D pick, just for fun: ${n}. Every number has the same odds.`,loadFail:"Past draws couldn't load. Check your connection and reload the page.",
  countNote:'Visits are counted with GoatCounter, without cookies or personal data.',
+ navWrap:'2026 Wrapped',navQuiz:'Quiz',navGames:'Magnum and Toto',moreH:'More to explore',
+ moreCards:'<a href="wrapped/"><b>2026 Wrapped</b><span>The year\'s draws in a few quick slides</span></a><a href="quiz/"><b>Odds quiz</b><span>Five questions on how chance really works</span></a><a href="#dots" data-tl="1"><b>35-year timelapse</b><span>Every 1st prize since 1992, lit up on the dots</span></a><a href="games/"><b>Magnum and Toto</b><span>Results from all three 4D games</span></a>',
+ dotsBtn3:'Play 35 years of 1st prizes',tlStop:'Stop',
+ tlYear:(y,a,b)=>`<b>${y}</b>: ${a} different numbers have won 1st prize so far, and ${b} of them more than once.`,
+ tlDone:(k,a,ea,b,eb)=>`Across ${k} draws since 1992, <b>${a}</b> different numbers won 1st prize, and ${b} won it more than once. Pure chance gives about ${ea} and ${eb}. Gold dots won once, red dots more than once.`,
  navLab:'Odds lab',labH:'Odds lab',labLead:'Three hands-on ways to see how chance works in 4D, using the same 1 in 10,000 odds the real draw has.',
  lab1H:'Does a number become "due"?',
  lab1:(a,an,b,bn)=>`Across every pair of back-to-back draws since 1992, numbers that had just won a prize won again in the next draw <b>${a}%</b> of the time, about 1 in ${an}. Numbers that hadn't won came up <b>${b}%</b> of the time, about 1 in ${bn}. A win, or a long wait, changes nothing about the next draw.`,
@@ -460,7 +468,7 @@ en:{
  cnyT1:'Happy Lunar New Year',cnyT2:'Wishing you health and happiness in the Year of the Goat.',cnyBy:n=>`From ${n}`,cnyShare:'Happy Lunar New Year! A card for you.',
  vid:'Make a spin video',vidRec:s=>`Recording, ${s}s`,vidNo:"This browser can't record video, so here's the picture instead.",
  tip:'Enjoying this page? You can <a href="{kofi}" target="_blank" rel="noopener">buy kheai a coffee on Ko-fi</a>. Tips keep it running, with no betting links.',
- madeBy:'Built by <a href="https://kheai.com/">kheai.com</a>, visibility engineering for search and AI answers. <a href="{root}how-it-was-made.html">How this site was made</a> · <a href="{root}privacy.html">Privacy</a>'
+ madeBy:'Built by <a href="https://kheai.com/">kheai.com</a>, visibility engineering for search and AI answers. <a href="how-it-was-made.html">How this site was made</a> · <a href="privacy.html">Privacy</a>'
 },
 ms:{
  tag:'Hiburan sahaja',install:'Pasang aplikasi',theme:t=>'Tema: '+{auto:'auto',light:'cerah',dark:'gelap'}[t],sound:on=>on?'Bunyi: buka':'Bunyi: tutup',
@@ -527,6 +535,11 @@ ms:{
  shareLink:'Kongsi pautan',linkCopied:'Pautan disalin',wa:'WhatsApp',sharedPick:n=>`Seorang kawan berkongsi <b>${n}</b>, dipilih untuk suka-suka.`,spinOwn:'Putar nombor sendiri',
  shareLinkText:n=>`Nombor 4D saya, untuk suka-suka: ${n}. Setiap nombor ada peluang yang sama.`,loadFail:'Cabutan lalu tidak dapat dimuatkan. Semak sambungan anda dan muat semula halaman.',
  countNote:'Lawatan dikira dengan GoatCounter, tanpa kuki atau data peribadi.',
+ navWrap:'Rumusan 2026',navQuiz:'Kuiz',navGames:'Magnum dan Toto',moreH:'Lagi untuk diterokai',
+ moreCards:'<a href="wrapped/"><b>Rumusan 2026</b><span>Cabutan tahun ini dalam beberapa slaid pantas</span></a><a href="quiz/"><b>Kuiz peluang</b><span>Lima soalan tentang cara peluang sebenarnya berfungsi</span></a><a href="#dots" data-tl="1"><b>Rakaman 35 tahun</b><span>Setiap hadiah pertama sejak 1992, menyala pada titik</span></a><a href="games/"><b>Magnum dan Toto</b><span>Keputusan ketiga-tiga permainan 4D</span></a>',
+ dotsBtn3:'Main 35 tahun hadiah pertama',tlStop:'Berhenti',
+ tlYear:(y,a,b)=>`<b>${y}</b>: setakat ini ${a} nombor berbeza telah memenangi hadiah pertama, dan ${b} daripadanya lebih daripada sekali.`,
+ tlDone:(k,a,ea,b,eb)=>`Dalam ${k} cabutan sejak 1992, <b>${a}</b> nombor berbeza memenangi hadiah pertama, dan ${b} menang lebih daripada sekali. Peluang semata-mata memberi kira-kira ${ea} dan ${eb}. Titik emas menang sekali, titik merah lebih daripada sekali.`,
  navLab:'Makmal peluang',labH:'Makmal peluang',labLead:'Tiga cara interaktif untuk melihat cara peluang berfungsi dalam 4D, dengan peluang 1 dalam 10,000 yang sama seperti cabutan sebenar.',
  lab1H:'Adakah nombor "sudah tiba masanya"?',
  lab1:(a,an,b,bn)=>`Bagi setiap pasangan cabutan berturut-turut sejak 1992, nombor yang baru menang hadiah menang lagi pada cabutan seterusnya <b>${a}%</b> daripada masa, kira-kira 1 dalam ${an}. Nombor yang tidak menang keluar <b>${b}%</b> daripada masa, kira-kira 1 dalam ${bn}. Menang, atau lama menunggu, tidak mengubah apa-apa bagi cabutan seterusnya.`,
@@ -541,7 +554,7 @@ ms:{
  cnyT1:'Selamat Tahun Baru Cina',cnyT2:'Semoga sihat dan bahagia pada Tahun Kambing.',cnyBy:n=>`Daripada ${n}`,cnyShare:'Selamat Tahun Baru Cina! Satu kad untuk anda.',
  vid:'Buat video putaran',vidRec:s=>`Merakam, ${s}s`,vidNo:'Pelayar ini tidak dapat merakam video, jadi ini gambarnya.',
  tip:'Suka halaman ini? Anda boleh <a href="{kofi}" target="_blank" rel="noopener">belanja kheai secawan kopi di Ko-fi</a>. Sumbangan membantu laman ini terus berjalan, tanpa pautan pertaruhan.',
- madeBy:'Dibina oleh <a href="https://kheai.com/">kheai.com</a>, kejuruteraan keterlihatan untuk carian dan jawapan AI. <a href="{root}how-it-was-made.html">Cara laman ini dibina</a> · <a href="{root}privacy.html">Privasi</a>'
+ madeBy:'Dibina oleh <a href="https://kheai.com/">kheai.com</a>, kejuruteraan keterlihatan untuk carian dan jawapan AI. <a href="how-it-was-made.html">Cara laman ini dibina</a> · <a href="privacy.html">Privasi</a>'
 },
 zh:{
  tag:'仅供娱乐',install:'安装应用',theme:t=>'主题：'+{auto:'自动',light:'浅色',dark:'深色'}[t],sound:on=>on?'声音：开':'声音：关',
@@ -608,6 +621,11 @@ zh:{
  shareLink:'分享链接',linkCopied:'已复制链接',wa:'WhatsApp',sharedPick:n=>`朋友分享了 <b>${n}</b>，纯属好玩选的。`,spinOwn:'自己转一个',
  shareLinkText:n=>`我的4D号码，纯属好玩：${n}。每个号码的机会都一样。`,loadFail:'过往开彩数据无法载入。请检查网络后重新载入页面。',
  countNote:'访问量由GoatCounter统计，不使用cookie，也不收集个人资料。',
+ navWrap:'2026回顾',navQuiz:'小测验',navGames:'万能和多多',moreH:'更多好玩的',
+ moreCards:'<a href="wrapped/"><b>2026年度回顾</b><span>用几张卡片快速看完今年的开彩</span></a><a href="quiz/"><b>机会小测验</b><span>五道题，看看机会到底怎么运作</span></a><a href="#dots" data-tl="1"><b>35年缩时</b><span>1992年以来每个头奖，在点阵上一一亮起</span></a><a href="games/"><b>万能和多多</b><span>三家4D的开彩成绩</span></a>',
+ dotsBtn3:'播放35年的头奖',tlStop:'停止',
+ tlYear:(y,a,b)=>`<b>${y}</b>：到目前为止有${a}个不同号码中过头奖，其中${b}个中过不止一次。`,
+ tlDone:(k,a,ea,b,eb)=>`自1992年以来的${k}期中，共有<b>${a}</b>个不同号码中过头奖，其中${b}个中过不止一次。纯靠机会大约是${ea}和${eb}。金色点中过一次，红色点中过不止一次。`,
  navLab:'机会实验室',labH:'机会实验室',labLead:'用三个可以动手玩的方式，看看4D里的机会是怎么运作的。用的都是和真正开彩一样的一万分之一机会。',
  lab1H:'号码会不会“快要开出”？',
  lab1:(a,an,b,bn)=>`1992年以来每两期相邻的开彩中，刚中过奖的号码在下一期再中奖的比例是<b>${a}%</b>，大约${an}分之一。没中奖的号码则是<b>${b}%</b>，大约${bn}分之一。中过奖或等了很久，都不会改变下一期。`,
@@ -622,7 +640,7 @@ zh:{
  cnyT1:'新春快乐',cnyT2:'祝你羊年身体健康，万事如意。',cnyBy:n=>`${n} 敬贺`,cnyShare:'新春快乐！送你一张贺卡。',
  vid:'做转号视频',vidRec:s=>`录制中，${s}秒`,vidNo:'这个浏览器无法录制视频，所以先给你图片。',
  tip:'喜欢这个网页吗？可以<a href="{kofi}" target="_blank" rel="noopener">在Ko-fi请kheai喝杯咖啡</a>。你的支持让本站继续运作，而且不放任何投注链接。',
- madeBy:'由 <a href="https://kheai.com/">kheai.com</a> 打造，专注于让网站在搜索和AI回答中被看见。<a href="{root}how-it-was-made.html">这个网站是怎么做的</a> · <a href="{root}privacy.html">隐私</a>'
+ madeBy:'由 <a href="https://kheai.com/">kheai.com</a> 打造，专注于让网站在搜索和AI回答中被看见。<a href="how-it-was-made.html">这个网站是怎么做的</a> · <a href="privacy.html">隐私</a>'
 },
 };
 const S3={
@@ -844,8 +862,28 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){drawDots(true);o.disc
 addEventListener('resize',markDots);
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(dotsDrawn)drawDots(false)});
 const pad=n=>String(n).padStart(G.d,'0');
-$('pdraw').addEventListener('click',()=>{if(!dotsDrawn)drawDots(false);const m=mineNum();winDot=pad(rint(G.N));markDots();clack();$('dotout').innerHTML=T('dotsOne')(winDot,m)+(m?'':' '+T('dotsNoPick'))});
-$('pyear').addEventListener('click',()=>{const m=mineNum();if(!m){$('dotout').innerHTML=T('dotsYearNo');return}
+$('pdraw').addEventListener('click',()=>{if(!dotsDrawn||tlPainted){tlRun=0;tlPainted=false;drawDots(false)}const m=mineNum();winDot=pad(rint(G.N));markDots();clack();$('dotout').innerHTML=T('dotsOne')(winDot,m)+(m?'':' '+T('dotsNoPick'))});
+let tlRun=0,tlSeq=0,tlPainted=false;
+function tlColors(){const g=document.createElement('i');document.body.append(g);g.style.color='var(--gold)';const a=getComputedStyle(g).color;g.style.color='var(--red)';const b=getComputedStyle(g).color;g.remove();return[a,b]}
+function timelapse(){
+  if(!D){$('dotout').innerHTML=T('loading');return}
+  if(tlRun){tlRun=0;return}
+  const id=++tlSeq;tlRun=id;tlPainted=true;$('ptime').textContent=T('tlStop');
+  winDot=null;ring('win',null);ring('mine',null);drawDots(false);
+  const[gold,red]=tlColors(),cnt=new Uint16Array(G.N),DR=CELL*.42;let i=0,a=0,b=0;
+  const paint=(n,c)=>{const[x,y]=dotXY(n);dg.fillStyle=c;dg.beginPath();dg.arc(x,y,DR,0,7);dg.fill()};
+  const per=reduce?D.length:Math.max(1,Math.ceil(D.length/1500));
+  const finish=done=>{if(tlRun===id)tlRun=0;$('ptime').textContent=T('dotsBtn3');if(!done)return;
+    const k=D.length,p=1/G.N,ea=G.N*(1-Math.pow(1-p,k)),eb=G.N*(1-Math.pow(1-p,k)-k*p*Math.pow(1-p,k-1));
+    $('dotout').innerHTML=T('tlDone')(N(k),N(a),N(Math.round(ea)),N(b),N(Math.round(eb)))};
+  const step=()=>{if(tlRun!==id)return finish(false);
+    for(let k=0;k<per&&i<D.length;k++,i++){const n=+D[i][1];cnt[n]++;if(cnt[n]===1){a++;paint(n,gold)}else if(cnt[n]===2){b++;paint(n,red)}}
+    $('dotout').innerHTML=T('tlYear')(D[i-1][0].slice(0,4),N(a),N(b));
+    if(i<D.length)requestAnimationFrame(step);else finish(true)};
+  step()}
+$('ptime').addEventListener('click',timelapse);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-tl]');if(!a)return;e.preventDefault();$('dots').scrollIntoView({behavior:reduce?'auto':'smooth'});if(!tlRun)setTimeout(timelapse,reduce?0:500)});
+$('pyear').addEventListener('click',()=>{if(tlPainted){tlRun=0;tlPainted=false;drawDots(false);markDots()}const m=mineNum();if(!m){$('dotout').innerHTML=T('dotsYearNo');return}
   let f=0,a=0;for(let k=0;k<156;k++){const set=new Set();while(set.size<G.k)set.add(rint(G.N));const arr=[...set];if(arr[0]===+m)f++;if(set.has(+m))a++}
   winDot=null;ring('win',null);markDots();$('dotout').innerHTML=T('dotsYear')(m,f,a)});
 
@@ -1067,7 +1105,7 @@ function build(rows){
   const kc={'1st':0,'2nd':0,'3rd':0,'Starter':0,'Consolation':0};ALLN=0;CNT=Array(10).fill(0);YS={};
   for(const r of D){const y=r[0].slice(0,4);const ys=YS[y]=YS[y]||{n:0,sp:0,first:null,last:null,lo:'9'.repeat(G.d),hi:'0'.repeat(G.d),rep:0,seen:{},twice:0};
     ys.n++;const wd=new Date(r[0]+'T00:00:00Z').getUTCDay();if(![0,3,6].includes(wd))ys.sp++;
-    if(!ys.first)ys.first=[r[0],r[1]];ys.last=[r[0],r[1]];if(r[1]<ys.lo)ys.lo=r[1];if(r[1]>ys.hi)ys.hi=r[1];if(new Set(r[1]).size<4)ys.rep++;
+    if(!ys.first)ys.first=[r[0],r[1]];ys.last=[r[0],r[1]];if(r[1]<ys.lo)ys.lo=r[1];if(r[1]>ys.hi)ys.hi=r[1];if(new Set(r[1]).size<G.d)ys.rep++;
     const nums=[[r[1],'1st'],[r[2],'2nd'],[r[3],'3rd'],...splitN(r[4]).map(n=>[n,'Starter']),...splitN(r[5]).map(n=>[n,'Consolation'])];
     for(const[n,p]of nums){ALLN++;kc[p]++;for(const ch of n)CNT[+ch]++;(where[n]=where[n]||[]).push([r[0],p]);ys.seen[n]=(ys.seen[n]||0)+1;if(ys.seen[n]===2)ys.twice++}}
   for(const y in YS)delete YS[y].seen;

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The 4D odds quiz: how well do you know chance?</title><meta name="description" content="Five quick questions about how 4D odds really work, with answers from every Damacai draw since 1992. Share your score.">
+<link rel="canonical" href="https://4d.kheai.com/quiz/"><meta property="og:type" content="website"><meta property="og:title" content="The 4D odds quiz: how well do you know chance?"><meta property="og:description" content="Five quick questions about how 4D odds really work, with answers from every Damacai draw since 1992. Share your score."><meta property="og:url" content="https://4d.kheai.com/quiz/"><meta property="og:image" content="https://4d.kheai.com/og-quiz.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#c8102e"><link rel="icon" href="../icon-192.png">
+<script src="../count.js" defer></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140708);--ink:light-dark(#141012,#f6eeee);--soft:light-dark(#5e5458,#c9b9bb);--red:light-dark(#c8102e,#9e0f24);--gold:light-dark(#f2b705,#f5c542);--line:light-dark(#eadfe0,#3a2326);--panel:light-dark(#fbf3f3,#241112);--ok:light-dark(#0f7b3f,#5fd38d);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}header{background:var(--red);color:#fff;padding:16px 0 24px}header a{color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.langs{display:flex;gap:4px}.langs button{font:600 13px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:5px 10px;cursor:pointer}.langs button[aria-pressed=true]{background:#fff;color:var(--red)}
+h1{font:800 clamp(28px,7vw,40px)/1.15 Archivo,Inter,sans-serif;margin:14px 0 6px}
+.prog{display:flex;gap:6px;margin:22px 0 8px}.prog i{flex:1;height:6px;border-radius:6px;background:var(--line)}.prog i.ok{background:var(--ok)}.prog i.bad{background:var(--bad)}.prog i.now{background:var(--gold)}
+.q{font:700 22px/1.3 Archivo,Inter,sans-serif;margin:8px 0 14px}
+.opts{display:grid;gap:10px}.opts button{font:600 17px Inter,system-ui,sans-serif;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--gold)}.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}.opts button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}.opts button:disabled{cursor:default}
+.exp{margin:14px 0;padding:12px 14px;border-left:4px solid var(--gold);background:var(--panel);border-radius:0 12px 12px 0}
+.btn{font:700 16px Inter,system-ui,sans-serif;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;display:inline-block;margin:4px 6px 4px 0}.btn.g{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.score{font:800 72px/1 Archivo,Inter,sans-serif;color:var(--red);margin:20px 0 6px}
+.note{color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding:18px 0 40px;margin-top:30px}
+</style>
+</head><body>
+<header><div class="wrap"><div class="row"><a href="../" id="home">← 4D fun picker</a><div class="langs" id="langs"><button data-l="en">EN</button><button data-l="ms">BM</button><button data-l="zh">中文</button></div></div>
+<h1 id="h1">The 4D odds quiz</h1><div id="sub">Five quick questions about how chance really works, answered with every Damacai draw since 1992.</div></div></header>
+<main class="wrap"><div id="app" aria-live="polite"><noscript>This quiz needs JavaScript.</noscript></div>
+<p class="note" id="note">For entertainment and learning only. Every number has the same 1 in 10,000 odds, and nothing here predicts a draw. No buying or betting links.</p></main>
+<script>
+const Q={"distinct":10000,"draws":5764,"allN":132572,"lo":"9.9","hi":"10.1","rep":132,"repE":133,"just":"0.22","other":"0.23","p30":39,"firstTwice":1129};
+const $=id=>document.getElementById(id),N=v=>Number(v).toLocaleString('en-MY');
+const all10=Q.distinct===10000,dist=all10?null:Math.round(Q.distinct/1000)*1000;
+const L={
+en:{h1:'The 4D odds quiz',sub:'Five quick questions about how chance really works, answered with every Damacai draw since 1992.',home:'4D fun picker',
+ note:'For entertainment and learning only. Every number has the same 1 in 10,000 odds, and nothing here predicts a draw. No buying or betting links.',
+ start:'Start the quiz',next:'Next question',see:'See my score',again:'Play again',share:'Share my score',wa:'WhatsApp',spin:'Spin a fun pick',copied:'Copied, ready to paste',
+ qn:(i,n)=>`Question ${i} of ${n}`,right:'Right.',wrong:'Not quite.',
+ res:s=>s===5?'Perfect score. You know how chance works.':s>=3?'Nicely done. Chance fools most people now and then.':'Chance fools most people. Have another go?',
+ shareText:s=>`I got ${s}/5 on the 4D odds quiz. Can you beat it?`,
+ B:[
+  ['Which is more likely to be the next Damacai 1st prize?',['1234','7381','They have the same chance'],2,'Every number has the same 1 in 10,000 chance. Patterns like 1234 only look special to people.'],
+  ['A number won a prize in the last draw. In the next draw, its chance is…',['Lower, because it just won','The same as any other number','Higher, because it\'s on a streak'],1,`Since 1992, numbers that had just won came up again ${Q.just}% of the time, and all the others ${Q.other}%. A draw doesn't remember the last one.`],
+  ['On average, how much of each RM1 Big bet comes back?',['About 30 sen','About 64 sen','About RM1.10'],1,'Damacai\'s prize table, spread over all 10,000 numbers, pays back about 64 sen for each RM1 on Big. Over time, buyers get back less than they spend.'],
+  ['Since 1992, how often has each digit shown up in Damacai winning numbers?',['About 10% each','It depends a lot on the digit','About 25% for 7 and 8'],0,`Every digit landed between ${Q.lo}% and ${Q.hi}% of the time, which is what chance alone gives.`],
+  ['How many of the 10,000 numbers have won at least one Damacai prize since 1992?',['About 3,000','About 7,000',all10?'All 10,000':'About '+N(dist)],2,`${N(Q.distinct)} of them. With ${N(Q.allN)} winning numbers over ${N(Q.draws)} draws, chance reaches nearly every number.`],
+  ['Someone buys the same number in every draw for 30 years. What\'s the chance of at least one 1st prize?',['About 5%','About 40%','About 95%'],1,`About ${Q.p30}%, at 165 draws a year. More than half of such buyers would still be waiting after 30 years.`],
+  ['Are numbers like 1111 less likely to come up?',['Yes, they\'re rare','No, they\'re the same as any number'],1,`The ten numbers with four of the same digit, 0000 to 9999, won ${Q.rep} Damacai prizes since 1992. Chance alone gives about ${Q.repE}.`],
+  ['Has any number won Damacai 1st prize more than once since 1992?',['Never','Yes, over 1,000 numbers have'],1,`${N(Q.firstTwice)} numbers have, which is about what chance gives across ${N(Q.draws)} draws. A repeat doesn't make a number more likely next time.`]
+ ]},
+ms:{h1:'Kuiz peluang 4D',sub:'Lima soalan pantas tentang cara peluang sebenarnya berfungsi, dijawab dengan setiap cabutan Damacai sejak 1992.',home:'Pemilih 4D',
+ note:'Untuk hiburan dan pembelajaran sahaja. Setiap nombor ada peluang 1 dalam 10,000 yang sama, dan tiada apa-apa di sini meramal cabutan. Tiada pautan pembelian atau pertaruhan.',
+ start:'Mula kuiz',next:'Soalan seterusnya',see:'Lihat markah saya',again:'Main lagi',share:'Kongsi markah saya',wa:'WhatsApp',spin:'Putar nombor untuk suka-suka',copied:'Disalin, sedia untuk ditampal',
+ qn:(i,n)=>`Soalan ${i} daripada ${n}`,right:'Betul.',wrong:'Belum tepat.',
+ res:s=>s===5?'Markah penuh. Anda faham cara peluang berfungsi.':s>=3?'Bagus. Peluang kadang-kadang mengelirukan kebanyakan orang.':'Peluang mengelirukan kebanyakan orang. Cuba sekali lagi?',
+ shareText:s=>`Saya dapat ${s}/5 dalam kuiz peluang 4D. Boleh anda kalahkan?`,
+ B:[
+  ['Nombor mana lebih berpeluang menjadi hadiah pertama Damacai seterusnya?',['1234','7381','Kedua-duanya sama'],2,'Setiap nombor ada peluang 1 dalam 10,000 yang sama. Corak seperti 1234 hanya nampak istimewa kepada manusia.'],
+  ['Satu nombor menang hadiah dalam cabutan lepas. Dalam cabutan seterusnya, peluangnya…',['Lebih rendah, kerana baru menang','Sama seperti nombor lain','Lebih tinggi, kerana sedang bertuah'],1,`Sejak 1992, nombor yang baru menang keluar semula ${Q.just}% daripada masa, dan nombor lain ${Q.other}%. Cabutan tidak mengingati cabutan sebelumnya.`],
+  ['Secara purata, berapa banyak daripada setiap RM1 pertaruhan Besar dibayar balik?',['Kira-kira 30 sen','Kira-kira 64 sen','Kira-kira RM1.10'],1,'Jadual hadiah Damacai, dibahagikan kepada kesemua 10,000 nombor, membayar balik kira-kira 64 sen bagi setiap RM1 Besar. Lama-kelamaan, pembeli mendapat balik kurang daripada yang dibelanjakan.'],
+  ['Sejak 1992, berapa kerap setiap digit muncul dalam nombor menang Damacai?',['Kira-kira 10% setiap satu','Sangat bergantung pada digit','Kira-kira 25% bagi 7 dan 8'],0,`Setiap digit muncul antara ${Q.lo}% dan ${Q.hi}% daripada masa, iaitu apa yang diberi oleh peluang semata-mata.`],
+  ['Berapa banyak daripada 10,000 nombor pernah memenangi sekurang-kurangnya satu hadiah Damacai sejak 1992?',['Kira-kira 3,000','Kira-kira 7,000',all10?'Kesemua 10,000':'Kira-kira '+N(dist)],2,`${N(Q.distinct)} daripadanya. Dengan ${N(Q.allN)} nombor menang dalam ${N(Q.draws)} cabutan, peluang sampai ke hampir setiap nombor.`],
+  ['Seseorang membeli nombor yang sama dalam setiap cabutan selama 30 tahun. Apakah peluang sekurang-kurangnya satu hadiah pertama?',['Kira-kira 5%','Kira-kira 40%','Kira-kira 95%'],1,`Kira-kira ${Q.p30}%, pada 165 cabutan setahun. Lebih separuh pembeli begini masih menunggu selepas 30 tahun.`],
+  ['Adakah nombor seperti 1111 kurang berpeluang keluar?',['Ya, ia jarang','Tidak, sama seperti nombor lain'],1,`Sepuluh nombor dengan empat digit yang sama, 0000 hingga 9999, memenangi ${Q.rep} hadiah Damacai sejak 1992. Peluang semata-mata memberi kira-kira ${Q.repE}.`],
+  ['Adakah mana-mana nombor pernah memenangi hadiah pertama Damacai lebih daripada sekali sejak 1992?',['Tidak pernah','Ya, lebih 1,000 nombor'],1,`${N(Q.firstTwice)} nombor pernah, iaitu kira-kira apa yang diberi oleh peluang dalam ${N(Q.draws)} cabutan. Ulangan tidak menjadikan nombor lebih berpeluang pada kali seterusnya.`]
+ ]},
+zh:{h1:'4D机会小测验',sub:'五道快问快答，看看机会到底怎么运作，答案来自1992年以来大马彩的每一期开彩。',home:'4D好玩选号',
+ note:'仅供娱乐和学习。每个号码的机会都是一万分之一，这里没有任何东西能预测开彩。没有购买或投注链接。',
+ start:'开始测验',next:'下一题',see:'看我的分数',again:'再玩一次',share:'分享我的分数',wa:'WhatsApp',spin:'转一个好玩的号码',copied:'已复制，可以贴上',
+ qn:(i,n)=>`第${i}题，共${n}题`,right:'答对了。',wrong:'不太对。',
+ res:s=>s===5?'满分！你很懂机会是怎么运作的。':s>=3?'很不错。机会偶尔会骗到大多数人。':'机会会骗到大多数人。再试一次？',
+ shareText:s=>`我在4D机会小测验拿了${s}/5分，你能赢我吗？`,
+ B:[
+  ['下一期大马彩头奖，哪个号码更有可能？',['1234','7381','两个机会一样'],2,'每个号码的机会都是一万分之一。像1234这样的规律，只是人看起来觉得特别。'],
+  ['一个号码上一期刚中奖。下一期它的机会……',['更低，因为刚中过','和其他号码一样','更高，因为正走运'],1,`1992年以来，刚中奖的号码下一期再开出的比例是${Q.just}%，其他号码是${Q.other}%。开彩不会记得上一期。`],
+  ['平均来说，每RM1买大能拿回多少？',['大约30仙','大约64仙','大约RM1.10'],1,'把大马彩的奖金表平均分到全部一万个号码，买大每RM1大约拿回64仙。长期来看，买的人拿回的比花出去的少。'],
+  ['1992年以来，每个数字在大马彩中奖号码里出现的比例是？',['每个大约10%','差别很大，要看是哪个数字','7和8大约25%'],0,`每个数字出现的比例都在${Q.lo}%到${Q.hi}%之间，正是纯靠机会会有的结果。`],
+  ['1992年以来，一万个号码中有多少个至少中过一次大马彩的奖？',['大约3,000个','大约7,000个',all10?'全部10,000个':'大约'+N(dist)+'个'],2,`共有${N(Q.distinct)}个。${N(Q.draws)}期共开出${N(Q.allN)}个中奖号码，机会几乎会落到每个号码上。`],
+  ['有人连续30年每期都买同一个号码，至少中一次头奖的机会是？',['大约5%','大约40%','大约95%'],1,`以每年165期计算，大约是${Q.p30}%。这样买的人，有一半以上30年后还在等。`],
+  ['像1111这样的号码比较难开出吗？',['是，很少见','不是，和任何号码一样'],1,`0000到9999这十个四位相同的号码，1992年以来共中了${Q.rep}次大马彩奖。纯靠机会大约是${Q.repE}次。`],
+  ['1992年以来，有号码中过不止一次大马彩头奖吗？',['从来没有','有，超过1,000个号码'],1,`有${N(Q.firstTwice)}个号码，这差不多是${N(Q.draws)}期里纯靠机会会有的数目。中过的号码下一期并不会更容易中。`]
+ ]}};
+const qs=new URLSearchParams(location.search);let lang=qs.get('lang');
+if(!L[lang]){try{lang=localStorage.getItem('lang')}catch(e){}}
+if(!L[lang]){const n=(navigator.language||'').toLowerCase();lang=n.startsWith('zh')?'zh':n.startsWith('ms')?'ms':'en'}
+let order=[],i=0,marks=[],answered=false;
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+function pick5(){const idx=[...Array(L.en.B.length).keys()];for(let k=idx.length-1;k>0;k--){const j=rnd(k+1);[idx[k],idx[j]]=[idx[j],idx[k]]}return idx.slice(0,5)}
+function texts(){const t=L[lang];$('h1').textContent=t.h1;$('sub').textContent=t.sub;$('note').textContent=t.note;$('home').textContent='← '+t.home;
+  document.documentElement.lang=lang==='zh'?'zh-Hans':lang;$('langs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))}
+function prog(){return '<div class="prog">'+order.map((_,k)=>`<i class="${k<marks.length?(marks[k]?'ok':'bad'):k===i?'now':''}"></i>`).join('')+'</div>'}
+function intro(){texts();$('app').innerHTML=`<p style="margin-top:22px"><button class="btn" id="st">${L[lang].start}</button></p>`;$('st').onclick=()=>{order=pick5();i=0;marks=[];show()}}
+function show(){texts();const t=L[lang],[q,opts,ans,exp]=t.B[order[i]];answered=marks.length>i;
+  $('app').innerHTML=prog()+`<div style="color:var(--soft);font-size:14px">${t.qn(i+1,order.length)}</div><div class="q">${q}</div><div class="opts">${opts.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><div id="fb"></div>`;
+  const bs=[...$('app').querySelectorAll('.opts button')];
+  const reveal=k=>{bs.forEach((b,j)=>{b.disabled=true;if(j===ans)b.classList.add('ok');else if(j===k)b.classList.add('bad')});
+    $('fb').innerHTML=`<div class="exp"><b>${k===ans?t.right:t.wrong}</b> ${exp}</div><button class="btn" id="nx">${i+1<order.length?t.next:t.see}</button>`;
+    $('nx').onclick=()=>{i++;if(i<order.length)show();else end()};$('nx').focus()};
+  if(answered)reveal(marks[i]?ans:-1);
+  bs.forEach(b=>b.onclick=()=>{if(marks.length>i)return;const k=+b.dataset.k;marks.push(k===ans);reveal(k);$('app').querySelector('.prog').outerHTML=prog()})}
+function end(){texts();const t=L[lang],s=marks.filter(Boolean).length,url=location.origin+location.pathname;
+  $('app').innerHTML=prog()+`<div class="score">${s}/5</div><p>${t.res(s)}</p><p><button class="btn" id="sh">${t.share}</button><a class="btn g" id="wa" target="_blank" rel="noopener">${t.wa}</a></p><p><button class="btn g" id="ag">${t.again}</button><a class="btn g" href="../">${t.spin}</a></p><p id="cp" style="color:var(--soft)"></p>`;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(t.shareText(s)+' '+url);
+  $('sh').onclick=()=>{if(navigator.share)navigator.share({title:t.h1,text:t.shareText(s),url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t.shareText(s)+' '+url);$('cp').textContent=t.copied}};
+  $('ag').onclick=()=>{order=pick5();i=0;marks=[];show()}}
+$('langs').querySelectorAll('button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}
+  if(!order.length)intro();else if(i>=order.length)end();else show()});
+intro();
+</script>
+</body></html>

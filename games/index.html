@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Damacai, Magnum and Sports Toto 4D results in one place</title><meta name="description" content="Look up any 4D number or date across Damacai, Magnum and Sports Toto results, with the latest draws from all three games. An unofficial copy for reference, with no betting links.">
+<link rel="canonical" href="https://4d.kheai.com/games/"><meta property="og:type" content="article"><meta property="og:title" content="Damacai, Magnum and Sports Toto 4D results in one place"><meta property="og:description" content="Look up any 4D number or date across Damacai, Magnum and Sports Toto results, with the latest draws from all three games. An unofficial copy for reference, with no betting links."><meta property="og:url" content="https://4d.kheai.com/games/"><meta property="og:image" content="https://4d.kheai.com/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#c8102e"><link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="../draw/draw.css"><script src="../count.js" defer></script>
+</head><body>
+<header><div class="wrap"><a href="../">4D fun picker</a><h1>Damacai, Magnum and Sports Toto 4D results</h1><div>Look up a number or a date across all three 4D games. Every number has the same 1 in 10,000 odds in each game's next draw.</div></div></header>
+<main class="wrap">
+<style>.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.gcard{background:var(--panel);border-radius:16px;padding:14px}.gcard h3{margin:0}.gcard .sub{color:var(--soft);font-size:14px}.gcard .top3{margin-top:10px;gap:6px}.gcard .top3 div{background:var(--bg);padding:8px 4px}.gcard .top3 b{font-size:22px}
+.f{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.f input{font:600 20px Inter,system-ui,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:9em}.f button{font:600 16px Inter,system-ui,sans-serif;padding:10px 18px;border-radius:999px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.res{margin-top:10px}.res .gcard{margin-top:10px}.res ul{margin:6px 0 0;padding-left:20px}</style>
+<h2>Latest draws</h2><div class="gcards"><div class="gcard"><h3><a href="../draw/">Damacai 4D</a></h3><div class="sub">Sat, 19 Dec 2026</div><div class="top3"><div><span>1st</span><b>8767</b></div><div><span>2nd</span><b>5269</b></div><div><span>3rd</span><b>5272</b></div></div><p><a href="../draw/2026-12-19.html">All numbers from this draw</a></p></div><div class="gcard"><h3><a href="../magnum/">Magnum 4D</a></h3><div class="sub">Sat, 19 Dec 2026</div><div class="top3"><div><span>1st</span><b>3400</b></div><div><span>2nd</span><b>7170</b></div><div><span>3rd</span><b>2502</b></div></div><p><a href="../magnum/2026-12-19.html">All numbers from this draw</a></p></div><div class="gcard"><h3><a href="../toto/">Sports Toto 4D</a></h3><div class="sub">Sat, 19 Dec 2026</div><div class="top3"><div><span>1st</span><b>4524</b></div><div><span>2nd</span><b>3413</b></div><div><span>3rd</span><b>2191</b></div></div><p><a href="../toto/2026-12-19.html">All numbers from this draw</a></p></div></div>
+<h2 id="number">One number, three games</h2><p>Type any four digits to see every prize it won at each game, in all the draws in this data.</p>
+<div class="f"><input id="q" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Four-digit number"><button id="go">Check</button></div><div class="res" id="out" aria-live="polite"></div>
+<h2 id="date">What came out on a date?</h2><p>Pick any day to see each game's draw on that day, or the nearest one before it.</p>
+<div class="f"><input id="day" type="date" min="1985-04-25" aria-label="Date"><button id="show">Show</button></div><div class="res" id="dout" aria-live="polite"></div>
+<h2>Every result, by game</h2><p class="links"><a href="../draw/">Damacai 4D: 5,764 draws since 1992</a><br><a href="../magnum/">Magnum 4D: 6,856 draws since 1985</a><br><a href="../toto/">Sports Toto 4D: 5,710 draws since 1992</a></p>
+<p><a class="cta" href="../">Spin a random number for fun</a></p>
+<p class="note">Damacai results since 2005, and all Magnum and Sports Toto results, are unofficial copies from the open riverbird83/malaysia-4d dataset (MIT licence). Damacai results from 1992 to 2004 come from go4d.my. Sports Toto consolation numbers start in mid-2011, and its draws from late April to the end of May 2026 are missing from the source. Check any ticket against each game's official results. This site is for entertainment only and has no buying or betting links.</p>
+</main>
+<script>
+const G=[{"id":"damacai","name":"Damacai 4D","path":"draw/","file":"draws.json","since":"1992-01-01"},{"id":"magnum","name":"Magnum 4D","path":"magnum/","file":"magnum.json","since":"1985-04-25"},{"id":"toto","name":"Sports Toto 4D","path":"toto/","file":"toto.json","since":"1992-05-06"}],$=id=>document.getElementById(id),cache={};
+const T={'1st':'1st prize','2nd':'2nd prize','3rd':'3rd prize',sp:'special or starter prize',co:'consolation'};
+const fd=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const get=g=>cache[g.id]||(cache[g.id]=fetch('../data/'+g.file).then(r=>{if(!r.ok)throw 0;return r.json()}));
+const tiers=r=>[[r[1],'1st'],[r[2],'2nd'],[r[3],'3rd'],...r[4].split(' ').map(n=>[n,'sp']),...(r[5]?r[5].split(' ').map(n=>[n,'co']):[])];
+function check(){const q=$('q').value.replace(/\D/g,'');if(q.length!==4){$('out').textContent='Type four digits, like 0427.';return}
+  $('out').textContent='Loading past draws…';
+  Promise.all(G.map(get)).then(all=>{let tot=0,html='';all.forEach((R,i)=>{const g=G[i];let hits=[],w=0;for(const r of R){const t=tiers(r);w+=t.length;for(const[n,k]of t)if(n===q)hits.push([r[0],k])}
+    tot+=hits.length;const avg=(w/10000).toFixed(0);const firsts=hits.filter(h=>h[1]==='1st').length;
+    html+='<div class="gcard"><h3>'+g.name+'</h3><p><b>'+q+'</b> won '+hits.length+' prize'+(hits.length===1?'':'s')+' in '+R.length.toLocaleString('en-MY')+' draws since '+g.since.slice(0,4)+(firsts?', including '+firsts+' 1st prize'+(firsts===1?'':'s'):'')+'. The average number won about '+avg+'.</p>'+
+    (hits.length?'<ul>'+hits.slice(-5).reverse().map(h=>'<li><a href="../'+g.path+h[0]+'.html">'+fd(h[0])+'</a>: '+T[h[1]]+'</li>').join('')+'</ul>'+(hits.length>5?'<p class="sub">Showing the latest 5.</p>':''):'')+'</div>'});
+  $('out').innerHTML='<p>Across all three games, <b>'+q+'</b> won '+tot+' prizes. Past wins don\'t change its odds in the next draw.</p>'+html}).catch(()=>{$('out').textContent='The past draws didn\'t load. Check your connection and try again.'})}
+function show(){const d=$('day').value;if(!d)return;$('dout').textContent='Loading past draws…';
+  Promise.all(G.map(get)).then(all=>{$('dout').innerHTML=all.map((R,i)=>{const g=G[i];let r=null;for(let k=R.length-1;k>=0;k--)if(R[k][0]<=d){r=R[k];break}
+    if(!r)return '<div class="gcard"><h3>'+g.name+'</h3><p>No draws in this data before then. It starts on '+fd(g.since)+'.</p></div>';
+    return '<div class="gcard"><h3>'+g.name+'</h3><div class="sub">'+fd(r[0])+(r[0]===d?'':', the nearest draw before')+'</div><div class="top3"><div><span>1st</span><b>'+r[1]+'</b></div><div><span>2nd</span><b>'+r[2]+'</b></div><div><span>3rd</span><b>'+r[3]+'</b></div></div><p><a href="../'+g.path+r[0]+'.html">All numbers from this draw</a></p></div>'}).join('')}).catch(()=>{$('dout').textContent='The past draws didn\'t load. Check your connection and try again.'})}
+$('go').onclick=check;$('q').onkeydown=e=>{if(e.key==='Enter')check()};$('show').onclick=show;
+$('day').max="2026-12-19";
+const qn=(new URLSearchParams(location.search).get('n')||'').replace(/\D/g,'');if(qn.length===4){$('q').value=qn;check()}
+</script>
+</body></html>
