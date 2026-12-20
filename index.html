@@ -26,6 +26,7 @@ h3{font-size:18px;margin:18px 0 8px;font-weight:800}
 header{background:var(--red);color:var(--redink);padding:18px 0 32px;padding-top:max(18px,env(safe-area-inset-top))}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .topbar .tag{font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.topbar .tag{white-space:nowrap}.topbar .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .mini{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
 header p.sub{margin:8px 0 0;max-width:62ch;opacity:.92}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:20px}
@@ -134,7 +135,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 <body>
 <header>
  <div class="wrap">
-  <div class="topbar"><span class="tag">Entertainment only</span><span><button class="mini" id="install" hidden>Add to home screen</button> <button class="mini" id="theme" aria-label="Colour theme">Theme: auto</button></span></div>
+  <div class="topbar"><span class="tag">Entertainment only</span><span class="btns"><button class="mini" id="install" hidden>Install app</button><button class="mini" id="theme" aria-label="Colour theme">Theme: auto</button></span></div>
   <h1>Your 4D pick, just for fun</h1>
   <p class="sub">Spin the little draw machine for a random four-digit number for Damacai 4D, with an optional lean toward your chart's fire and earth digits.</p>
   <div class="hero">
