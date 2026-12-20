@@ -243,7 +243,7 @@ dialog .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
  </div>
 </div>
 
-<nav class="jump" aria-label="Sections"><div class="wrap"><a href="#dots" data-t="navOdds">机会</a><a href="#number" data-t="navNum">你的号码</a><a href="#date" data-t="navDate">按日期</a><a href="#years" data-t="navYears">年度</a><a href="#digits" data-t="navDigits">数字</a><a href="#lab" data-t="navLab">机会实验室</a><a href="#lean" data-t="navLean">命盘</a><a href="#latest-s" data-t="navLatest">最新</a><a href="#faq" data-t="navFaq">问答</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="wrap"><a href="#dots" data-t="navOdds">机会</a><a href="#number" data-t="navNum">你的号码</a><a href="#date" data-t="navDate">按日期</a><a href="#years" data-t="navYears">年度</a><a href="#digits" data-t="navDigits">数字</a><a href="#lab" data-t="navLab">机会实验室</a><a href="#lean" data-t="navLean">命盘</a><a href="#latest-s" data-t="navLatest">最新</a><a href="#faq" data-t="navFaq">问答</a><a href="{other}" class="other" data-t="navOther">3D版</a></div></nav>
 
 <section id="dots">
  <div class="wrap grid2">
@@ -435,7 +435,7 @@ en:{
  cTag:'ENTERTAINMENT ONLY',cTitle:'My 4D pick, just for fun',cTitleG:'Our 4D pick, just for fun',cNext:'Next draw',
  cWon:(k,d)=>`Won ${k} prize${k>1?'s':''} in ${d} draws since 1992`,cNone:d=>`No prize in ${d} draws since 1992`,
  cOdds:'Every number has the same 1 in 10,000 odds.',cSmall:'Random pick, no predictions. Only spend what you planned.',shareText:'My 4D pick, just for fun. Every number has the same odds.',
- navFaq:'Questions',allDraws:'Every draw since 1992, by year:',faqH:'Questions people ask about 4D',
+ navFaq:'Questions',navOther:'3D version',allDraws:'Every draw since 1992, by year:',faqH:'Questions people ask about 4D',
  q1:'What are the odds of winning Damacai 4D?',a1:'Every four-digit number has a 1 in 10,000 chance of being the 1st prize in a draw. Each draw has 23 winning numbers across all its prizes, so any one number has about a 1 in 435 chance of winning something.',
  q2:'How much does a RM1 4D bet pay?',a2:"Per RM1 Big, Damacai's prize table pays RM2,500 for 1st, RM1,000 for 2nd, RM500 for 3rd, RM180 for each of the 10 starters and RM60 for each of the 10 consolation numbers. Per RM1 Small, it pays RM3,500, RM2,000 and RM1,000 for the top three only. These figures are from Damacai's how-to-play page, read on 20 December 2026.",
  q3:'How much does 4D pay back on average?',a3:"About 64 sen for every RM1 on a Big bet and about 65 sen on a Small bet, averaged over all 10,000 numbers. That's the prize table spread across every possible number, so over time buyers get back less than they spend.",
@@ -516,7 +516,7 @@ ms:{
  cTag:'HIBURAN SAHAJA',cTitle:'Nombor 4D saya, untuk suka-suka',cTitleG:'Nombor 4D kami, untuk suka-suka',cNext:'Cabutan seterusnya',
  cWon:(k,d)=>`Menang ${k} hadiah dalam ${d} cabutan sejak 1992`,cNone:d=>`Tiada hadiah dalam ${d} cabutan sejak 1992`,
  cOdds:'Setiap nombor ada peluang 1 dalam 10,000 yang sama.',cSmall:'Pilihan rawak, bukan ramalan. Belanja hanya mengikut bajet.',shareText:'Nombor 4D saya, untuk suka-suka. Setiap nombor ada peluang yang sama.',
- navFaq:'Soalan',allDraws:'Setiap cabutan sejak 1992, mengikut tahun:',faqH:'Soalan lazim tentang 4D',
+ navFaq:'Soalan',navOther:'Versi 3D',allDraws:'Setiap cabutan sejak 1992, mengikut tahun:',faqH:'Soalan lazim tentang 4D',
  q1:'Apakah peluang memenangi Damacai 4D?',a1:'Setiap nombor empat digit ada peluang 1 dalam 10,000 untuk menjadi hadiah pertama dalam satu cabutan. Setiap cabutan ada 23 nombor yang menang bagi semua hadiahnya, jadi satu nombor ada peluang kira-kira 1 dalam 435 untuk memenangi apa-apa hadiah.',
  q2:'Berapakah bayaran bagi pertaruhan 4D RM1?',a2:'Bagi setiap RM1 Big, jadual hadiah Damacai membayar RM2,500 untuk hadiah pertama, RM1,000 untuk kedua, RM500 untuk ketiga, RM180 untuk setiap 10 hadiah permulaan dan RM60 untuk setiap 10 hadiah saguhati. Bagi setiap RM1 Small, ia membayar RM3,500, RM2,000 dan RM1,000 untuk tiga hadiah teratas sahaja. Angka ini daripada halaman cara bermain Damacai, dibaca pada 20 Disember 2026.',
  q3:'Berapakah pulangan purata 4D?',a3:'Kira-kira 64 sen bagi setiap RM1 untuk pertaruhan Big dan kira-kira 65 sen untuk Small, purata bagi kesemua 10,000 nombor. Itulah jadual hadiah yang dibahagikan kepada setiap nombor, jadi lama-kelamaan pembeli mendapat balik kurang daripada yang dibelanjakan.',
@@ -597,7 +597,7 @@ zh:{
  cTag:'仅供娱乐',cTitle:'我的4D号码，纯属好玩',cTitleG:'我们的4D号码，纯属好玩',cNext:'下一期开彩',
  cWon:(k,d)=>`1992年以来${d}期中中过${k}次奖`,cNone:d=>`1992年以来${d}期中没中过奖`,
  cOdds:'每个号码的机会都是一万分之一。',cSmall:'随机号码，不是预测。只花预算内的钱。',shareText:'我的4D号码，纯属好玩。每个号码的机会都一样。',
- navFaq:'问答',allDraws:'1992年以来每一期，按年份：',faqH:'关于4D的常见问题',
+ navFaq:'问答',navOther:'3D版',allDraws:'1992年以来每一期，按年份：',faqH:'关于4D的常见问题',
  q1:'大马彩4D中奖机会有多大？',a1:'每个四位数号码在一期里中头奖的机会是一万分之一。每期所有奖项共有23个中奖号码，所以任何一个号码中到某个奖的机会大约是435分之一。',
  q2:'买RM1的4D能赢多少？',a2:'按大马彩的奖金表，每RM1大：头奖RM2,500、二奖RM1,000、三奖RM500，10个特别奖每个RM180，10个安慰奖每个RM60。每RM1小只有前三奖，分别是RM3,500、RM2,000和RM1,000。这些数字来自大马彩的玩法说明页，于2026年12月20日查阅。',
  q3:'4D平均能赢回多少？',a3:'以全部一万个号码平均计算，买大每RM1大约赢回64仙，买小大约65仙。这是把奖金分摊到每个号码的结果，所以长期来看，买的人拿回的钱比花出去的少。',
@@ -624,20 +624,97 @@ zh:{
  madeBy:'由 <a href="https://kheai.com/">kheai.com</a> 打造，专注于让网站在搜索和AI回答中被看见。<a href="{root}how-it-was-made.html">这个网站是怎么做的</a> · <a href="{root}privacy.html">隐私</a>'
 },
 };
+const S3={
+en:{
+ h1:'Your 3D pick, just for fun',sub:"Spin the little draw machine for a random three-digit number for Damacai 3D, with an optional lean toward your chart's fire and earth digits.",
+ odds1:'<b>Every number has the same odds.</b> Any 3D number has a 1 in 1,000 chance of being the 1st prize in a draw, whatever you pick.',
+ navOther:'4D version',dotsH:'1 in 1,000, as a picture',dotsLead:'Each dot is one 3D number, from 000 at the top left to 999 at the bottom right. In every draw, just one dot wins 1st prize.',
+ dotsAny:'Each draw also has a 2nd and 3rd prize, so 3 of the 1,000 numbers win something on a Big bet: about 1 in 333.',
+ dotsOne:(w,m)=>`Pretend 1st prize: <b>${w}</b>.`+(m?(w===m?` <b>${m}</b> won! That happens about once in 1,000 draws.`:` <b>${m}</b> missed, like 999 of the 1,000 numbers.`):''),
+ dotsYear:(m,f,a)=>`156 pretend draws, about one year: <b>${m}</b> won 1st prize ${f} time${f===1?'':'s'} and any prize ${a} time${a===1?'':'s'}. On average, a 1st prize takes about 1,000 draws, which is about 6 years at three draws a week.`,
+ numLead:'Type any three digits to see every prize it won, and what buying it in every draw would have cost against what it paid back.',
+ avgLine:(b,sen,ahead)=>`Across all 1,000 numbers, RM1 ${b} in every draw paid back an average of <b>${sen} sen</b> for each RM1. ${ahead} of the 1,000 numbers would have ended up ahead, and that says nothing about which will win next.`,
+ dateLead:"Pick a birthday, an anniversary or any day since 1 January 1992 to see that draw's three 3D numbers. On a day with no draw, you'll see the nearest one before it.",
+ dlead:(d,w,lo,hi)=>`Across ${d} draws and ${w} winning numbers (the top three per draw), every digit lands between ${lo}% and ${hi}% of the time. Small wobbles like this are normal for random draws and don't carry forward to the next one.`,
+ yRep:(r,n)=>`1st prizes with a repeated digit, like 112: ${r} of ${n}`,latestLead:'The three winning numbers from the most recent draws. Tap a date to see that draw.',
+ foot2:"The cost check uses Damacai's current 3D prize table for every draw (per RM1 Big: RM250 for 1st, RM210 for 2nd, RM150 for 3rd; per RM1 Small: RM660 for 1st only). Damacai sets 3D numbers as the last three digits of each draw's top three 1+3D numbers. Early draws may come from before the 3D game existed, so they show what 3D would have been. This page is for entertainment only and has no buying links.",
+ faqH:'Questions people ask about 3D',
+ q1:'What are the odds of winning Damacai 3D?',a1:'Every three-digit number has a 1 in 1,000 chance of being the 1st prize in a draw. A Big bet also wins on the 2nd and 3rd prizes, so any one number has about a 1 in 333 chance of winning something on Big.',
+ q2:'How much does a RM1 3D bet pay?',a2:"Per RM1 Big, Damacai's 3D prize table pays RM250 for 1st, RM210 for 2nd and RM150 for 3rd. Per RM1 Small, it pays RM660 for 1st only. These figures are from Damacai's how-to-play page, read on 20 December 2026.",
+ q3:'How much does 3D pay back on average?',a3:'About 61 sen for every RM1 on a Big bet and about 66 sen on a Small bet, averaged over all 1,000 numbers. So over time, buyers get back less than they spend.',
+ q4:'Where do 3D winning numbers come from?',a4:"Damacai says 3D winning numbers are the last three digits of the 1+3D winning numbers. So when the 1st prize there is 3573, the 3D 1st prize is 573.",
+ q5:'Are some 3D numbers lucky or due to win?',a5:'No. Each draw is separate, so a number that came up last week is no more or less likely next time. Across every draw since 1992, each digit shows up about 10% of the time, which is what chance alone gives.',
+ q6:'When are Damacai 3D draws?',a6:'3D uses the same draws as 4D: every Wednesday, Saturday and Sunday at 7:00 PM Malaysia time, plus some special draws, usually on a Tuesday.',
+ labLead:'Three hands-on ways to see how chance works in 3D, using the same 1 in 1,000 odds the real draw has.',
+ cTitle:'My 3D pick, just for fun',cTitleG:'Our 3D pick, just for fun',cOdds:'Every number has the same 1 in 1,000 odds.',shareText:'My 3D pick, just for fun. Every number has the same odds.',
+ shareLinkText:n=>`My 3D pick, just for fun: ${n}. Every number has the same odds.`
+},
+ms:{
+ h1:'Nombor 3D anda, untuk suka-suka',sub:'Putar mesin cabutan kecil untuk mendapatkan nombor tiga digit rawak bagi Damacai 3D, dengan pilihan untuk condong ke digit api dan tanah dalam carta anda.',
+ odds1:'<b>Setiap nombor ada peluang yang sama.</b> Mana-mana nombor 3D ada peluang 1 dalam 1,000 untuk memenangi hadiah pertama dalam satu cabutan, apa pun nombor pilihan anda.',
+ navOther:'Versi 4D',dotsH:'1 dalam 1,000, dalam gambar',dotsLead:'Setiap titik ialah satu nombor 3D, dari 000 di kiri atas hingga 999 di kanan bawah. Dalam setiap cabutan, hanya satu titik memenangi hadiah pertama.',
+ dotsAny:'Setiap cabutan juga ada hadiah kedua dan ketiga, jadi 3 daripada 1,000 nombor memenangi sesuatu bagi pertaruhan Besar: kira-kira 1 dalam 333.',
+ dotsOne:(w,m)=>`Hadiah pertama olok-olok: <b>${w}</b>.`+(m?(w===m?` <b>${m}</b> menang! Ini berlaku kira-kira sekali dalam 1,000 cabutan.`:` <b>${m}</b> tidak menang, sama seperti 999 daripada 1,000 nombor.`):''),
+ dotsYear:(m,f,a)=>`156 cabutan olok-olok, kira-kira setahun: <b>${m}</b> menang hadiah pertama ${f} kali dan apa-apa hadiah ${a} kali. Secara purata, hadiah pertama mengambil masa kira-kira 1,000 cabutan, iaitu kira-kira 6 tahun pada tiga cabutan seminggu.`,
+ numLead:'Taip mana-mana tiga digit untuk melihat semua hadiah yang pernah dimenanginya, dan perbandingan kos membelinya dalam setiap cabutan dengan jumlah yang dibayar balik.',
+ avgLine:(b,sen,ahead)=>`Bagi kesemua 1,000 nombor, RM1 ${b} dalam setiap cabutan membayar balik purata <b>${sen} sen</b> bagi setiap RM1. ${ahead} daripada 1,000 nombor akan untung, dan itu tidak menunjukkan nombor mana yang akan menang seterusnya.`,
+ dateLead:'Pilih hari jadi, ulang tahun atau mana-mana hari sejak 1 Januari 1992 untuk melihat tiga nombor 3D cabutan itu. Jika tiada cabutan pada hari itu, anda akan melihat cabutan terdekat sebelumnya.',
+ dlead:(d,w,lo,hi)=>`Dalam ${d} cabutan dan ${w} nombor yang menang (tiga teratas setiap cabutan), setiap digit muncul antara ${lo}% dan ${hi}% daripada masa. Perbezaan kecil begini biasa bagi cabutan rawak dan tidak dibawa ke cabutan seterusnya.`,
+ yRep:(r,n)=>`Hadiah pertama dengan digit berulang, seperti 112: ${r} daripada ${n}`,latestLead:'Tiga nombor yang menang daripada cabutan terkini. Ketik tarikh untuk melihat cabutan itu.',
+ foot2:'Semakan kos menggunakan jadual hadiah 3D Damacai semasa bagi setiap cabutan (setiap RM1 Besar: RM250 untuk pertama, RM210 untuk kedua, RM150 untuk ketiga; setiap RM1 Kecil: RM660 untuk pertama sahaja). Damacai menetapkan nombor 3D sebagai tiga digit terakhir bagi tiga nombor teratas 1+3D setiap cabutan. Cabutan awal mungkin sebelum permainan 3D wujud, jadi ia menunjukkan keputusan 3D yang sepatutnya. Halaman ini untuk hiburan sahaja dan tiada pautan pembelian.',
+ faqH:'Soalan lazim tentang 3D',
+ q1:'Apakah peluang memenangi Damacai 3D?',a1:'Setiap nombor tiga digit ada peluang 1 dalam 1,000 untuk menjadi hadiah pertama dalam satu cabutan. Pertaruhan Besar juga menang bagi hadiah kedua dan ketiga, jadi satu nombor ada peluang kira-kira 1 dalam 333 untuk memenangi sesuatu bagi pertaruhan Besar.',
+ q2:'Berapakah bayaran bagi pertaruhan 3D RM1?',a2:'Bagi setiap RM1 Besar, jadual hadiah 3D Damacai membayar RM250 untuk hadiah pertama, RM210 untuk kedua dan RM150 untuk ketiga. Bagi setiap RM1 Kecil, ia membayar RM660 untuk hadiah pertama sahaja. Angka ini daripada halaman cara bermain Damacai, dibaca pada 20 Disember 2026.',
+ q3:'Berapakah pulangan purata 3D?',a3:'Kira-kira 61 sen bagi setiap RM1 untuk pertaruhan Besar dan kira-kira 66 sen untuk Kecil, purata bagi kesemua 1,000 nombor. Jadi lama-kelamaan, pembeli mendapat balik kurang daripada yang dibelanjakan.',
+ q4:'Dari mana datangnya nombor 3D yang menang?',a4:'Damacai menyatakan nombor 3D yang menang ialah tiga digit terakhir nombor 1+3D yang menang. Jadi apabila hadiah pertama di sana ialah 3573, hadiah pertama 3D ialah 573.',
+ q5:'Adakah nombor 3D tertentu bertuah atau sudah tiba masanya untuk menang?',a5:'Tidak. Setiap cabutan berasingan, jadi nombor yang keluar minggu lepas tidak lebih atau kurang berpeluang pada cabutan seterusnya. Dalam semua cabutan sejak 1992, setiap digit keluar kira-kira 10% daripada masa, sama seperti peluang semata-mata.',
+ q6:'Bilakah cabutan Damacai 3D diadakan?',a6:'3D menggunakan cabutan yang sama dengan 4D: setiap Rabu, Sabtu dan Ahad pada jam 7:00 malam waktu Malaysia, serta beberapa cabutan khas, biasanya hari Selasa.',
+ labLead:'Tiga cara interaktif untuk melihat cara peluang berfungsi dalam 3D, dengan peluang 1 dalam 1,000 yang sama seperti cabutan sebenar.',
+ cTitle:'Nombor 3D saya, untuk suka-suka',cTitleG:'Nombor 3D kami, untuk suka-suka',cOdds:'Setiap nombor ada peluang 1 dalam 1,000 yang sama.',shareText:'Nombor 3D saya, untuk suka-suka. Setiap nombor ada peluang yang sama.',
+ shareLinkText:n=>`Nombor 3D saya, untuk suka-suka: ${n}. Setiap nombor ada peluang yang sama.`
+},
+zh:{
+ h1:'你的3D号码，纯属好玩',sub:'转动小小的搅珠机，随机得到一个大马彩3D号码，也可以选择偏向你命盘里的火、土数字。',
+ odds1:'<b>每个号码的机会都一样。</b>无论你选什么，任何3D号码在一期里中头奖的机会都是千分之一。',
+ navOther:'4D版',dotsH:'千分之一，一看就懂',dotsLead:'每一点代表一个3D号码，从左上角的000到右下角的999。每一期只有一点会中头奖。',
+ dotsAny:'每一期还有二奖和三奖，所以买大的话，一千个号码中有3个会中奖：大约333分之一。',
+ dotsOne:(w,m)=>`模拟头奖：<b>${w}</b>。`+(m?(w===m?` <b>${m}</b>中了！这大约一千期才发生一次。`:` <b>${m}</b>没中，和一千个号码中的999个一样。`):''),
+ dotsYear:(m,f,a)=>`156期模拟开彩，大约一年：<b>${m}</b>中了头奖${f}次，中任何奖${a}次。平均要大约一千期才中一次头奖，以每周三期计算大约是6年。`,
+ numLead:'输入任何三位数字，看看它中过哪些奖，以及每期都买它的花费和赢回的钱。',
+ avgLine:(b,sen,ahead)=>`以全部一千个号码计算，每期买RM1${b}，每RM1平均赢回<b>${sen}仙</b>。一千个号码中有${ahead}个最后会赚钱，但这完全不能说明下一期谁会中。`,
+ dateLead:'选一个生日、纪念日或1992年1月1日以来的任何日子，查看那一期的三个3D号码。如果那天没有开彩，会显示之前最近的一期。',
+ dlead:(d,w,lo,hi)=>`在${d}期、${w}个中奖号码（每期前三奖）中，每个数字出现的比例都在${lo}%到${hi}%之间。随机开彩有这样的小波动很正常，也不会延续到下一期。`,
+ yRep:(r,n)=>`有重复数字的头奖（如112）：${n}个中有${r}个`,latestLead:'最近几期的三个中奖号码。点日期可查看那一期。',
+ foot2:'花费计算对每一期都使用大马彩现行的3D奖金表（每RM1大：头奖RM250、二奖RM210、三奖RM150；每RM1小：只有头奖RM660）。大马彩以每期1+3D前三奖号码的最后三位数作为3D号码。早期的开彩可能在3D游戏推出之前，所以显示的是当时3D应有的结果。本页仅供娱乐，没有任何购买链接。',
+ faqH:'关于3D的常见问题',
+ q1:'大马彩3D中奖机会有多大？',a1:'每个三位数号码在一期里中头奖的机会是千分之一。买大还可以中二奖和三奖，所以任何一个号码买大中到某个奖的机会大约是333分之一。',
+ q2:'买RM1的3D能赢多少？',a2:'按大马彩的3D奖金表，每RM1大：头奖RM250、二奖RM210、三奖RM150。每RM1小只有头奖，RM660。这些数字来自大马彩的玩法说明页，于2026年12月20日查阅。',
+ q3:'3D平均能赢回多少？',a3:'以全部一千个号码平均计算，买大每RM1大约赢回61仙，买小大约66仙。所以长期来看，买的人拿回的钱比花出去的少。',
+ q4:'3D中奖号码是怎么来的？',a4:'大马彩说明3D中奖号码是1+3D中奖号码的最后三位数。所以当那边的头奖是3573，3D头奖就是573。',
+ q5:'有没有幸运号码或快要开出的3D号码？',a5:'没有。每一期都是独立的，上星期开出的号码，下一期的机会不会更高也不会更低。1992年以来的所有开彩中，每个数字出现的比例都在10%左右，和纯随机一样。',
+ q6:'大马彩3D什么时候开彩？',a6:'3D和4D用同一期开彩：每个星期三、星期六和星期日，马来西亚时间晚上7点，另外还有一些特别期，通常是星期二。',
+ labLead:'用三个可以动手玩的方式，看看3D里的机会是怎么运作的。用的都是和真正开彩一样的千分之一机会。',
+ cTitle:'我的3D号码，纯属好玩',cTitleG:'我们的3D号码，纯属好玩',cOdds:'每个号码的机会都是千分之一。',shareText:'我的3D号码，纯属好玩。每个号码的机会都一样。',
+ shareLinkText:n=>`我的3D号码，纯属好玩：${n}。每个号码的机会都一样。`
+},
+};
 const LNAME={en:'EN',ms:'BM',zh:'中文'},LOC={en:'en-MY',ms:'ms-MY',zh:'zh-CN'};
 const LANGS=Object.keys(S);
 const HTML=document.documentElement,ROOT=HTML.dataset.root||'',PAGELANG=HTML.dataset.pagelang||'',SITE=HTML.dataset.site||'https://kafechew.github.io/4d-fun-picker/';
+const G=HTML.dataset.game==='3d'?{d:3,N:1000,cols:40,rows:25,k:3}:{d:4,N:10000,cols:100,rows:100,k:23},GP=HTML.dataset.gpath||'';
 const onSite=/(^|\.)github\.io$|(^|\.)kheai\.com$/.test(location.hostname);
 const LPATH={en:'',ms:'ms/',zh:'zh/'};
 const QN=(new URLSearchParams(location.search).get('n')||'').replace(/\D/g,'');
 let lang='en';
 try{const l=localStorage.getItem('lang');
-  if(onSite&&PAGELANG){lang=PAGELANG;if(l&&l!==PAGELANG&&LANGS.includes(l)&&!sessionStorage.getItem('langhop')){sessionStorage.setItem('langhop','1');location.replace(ROOT+LPATH[l]+location.search+location.hash)}}
+  if(onSite&&PAGELANG){lang=PAGELANG;if(l&&l!==PAGELANG&&LANGS.includes(l)&&!sessionStorage.getItem('langhop')){sessionStorage.setItem('langhop','1');location.replace(ROOT+GP+LPATH[l]+location.search+location.hash)}}
   else if(LANGS.includes(l))lang=l;else{const n=(navigator.language||'').toLowerCase();if(n.startsWith('ms')&&LANGS.includes('ms'))lang='ms';else if(n.startsWith('zh')&&LANGS.includes('zh'))lang='zh'}}catch(e){}
-const T=k=>S[lang][k]??S.en[k];
-const fill=v=>v.replace(/\{root\}/g,ROOT).replace(/\{kofi\}/g,HTML.dataset.kofi||'');
+const T=k=>(G.d===3?S3[lang]?.[k]:undefined)??S[lang][k]??S.en[k];
+const fill=v=>v.replace(/\{other\}/g,ROOT+(G.d===3?'':'3d/')+LPATH[lang]).replace(/\{root\}/g,ROOT).replace(/\{kofi\}/g,HTML.dataset.kofi||'');
 const FIRE=[2,7],EARTH=[5,0];
-const PRIZE={big:{'1st':2500,'2nd':1000,'3rd':500,'Starter':180,'Consolation':60},small:{'1st':3500,'2nd':2000,'3rd':1000,'Starter':0,'Consolation':0}};
+const PRIZE=G.d===3?{big:{'1st':250,'2nd':210,'3rd':150,'Starter':0,'Consolation':0},small:{'1st':660,'2nd':0,'3rd':0,'Starter':0,'Consolation':0}}:{big:{'1st':2500,'2nd':1000,'3rd':500,'Starter':180,'Consolation':60},small:{'1st':3500,'2nd':2000,'3rd':1000,'Starter':0,'Consolation':0}};
+const IDX=[...Array(G.d).keys()];
+const splitN=s=>s?s.split(' '):[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=iso=>{const[y,m,d]=iso.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString(LOC[lang],{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})};
@@ -670,7 +747,7 @@ function applyText(){
   $('cnyfrom').placeholder=T('cnyFrom');$('cnyfrom').setAttribute('aria-label',T('cnyFrom'));
   $('langs').innerHTML=LANGS.length>1?LANGS.map(l=>`<button aria-pressed="${l===lang}" data-l="${l}">${LNAME[l]}</button>`).join(''):'';
   $('langs').hidden=LANGS.length<2;
-  $('langs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=b.dataset.l;try{localStorage.setItem('lang',l)}catch(e){}if(onSite&&PAGELANG){if(l!==PAGELANG)location.href=ROOT+LPATH[l]+(cur?'?n='+cur:'')+location.hash;return}lang=l;applyText();refresh()});
+  $('langs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=b.dataset.l;try{localStorage.setItem('lang',l)}catch(e){}if(onSite&&PAGELANG){if(l!==PAGELANG)location.href=ROOT+GP+LPATH[l]+(cur?'?n='+cur:'')+location.hash;return}lang=l;applyText();refresh()});
   $('theme').textContent=T('theme')(curTheme());
   $('sound').textContent=T('sound')(soundOn);$('sound').setAttribute('aria-pressed',soundOn);
   $('pick').textContent=busy?T('skip'):cur?T('spinAgain'):T('spin');
@@ -679,7 +756,7 @@ function applyText(){
   $('bet').options[0].text=T('big');$('bet').options[1].text=T('small');
   $('he').innerHTML=[['1 · 6',0],['2 · 7',1],['3 · 8',0],['4 · 9',0],['5 · 0',1]].map(([d,on],i)=>`<div class="${on?'on':''}"><b>${d}</b><span>${T('he')[i]}</span></div>`).join('');
   renderNames();tick();
-  if(groupMode&&!busy)renderBalls(gds.concat(Array(4-gds.length).fill(null)),null,[0,1,2,3].map(gname));
+  if(groupMode&&!busy)renderBalls(gds.concat(Array(G.d-gds.length).fill(null)),null,IDX.map(gname));
 }
 
 /* draw machine */
@@ -690,7 +767,7 @@ const rint=n=>Math.floor(rnd()*n);
 const weights=()=>Array.from({length:10},(_,d)=>!$('lean').checked?1:FIRE.includes(d)?1.6:EARTH.includes(d)?1.3:1);
 function digit(){const w=weights(),t=w.reduce((a,b)=>a+b,0);let r=rnd()*t;for(let d=0;d<10;d++){r-=w[d];if(r<0)return d}return 9}
 const ball=(d,cls)=>`<div class="digit${FIRE.includes(d)||EARTH.includes(d)?' fav':''}${cls?' '+cls:''}">${d}</div>`;
-const picks=[];let cur='',timers=[],busy=false,pending=null,groupMode=false,gds=[],gnames=['','','',''],curNames=null;
+const picks=[];let cur='',timers=[],busy=false,pending=null,groupMode=false,gds=[],gnames=Array(G.d).fill(''),curNames=null;
 function renderBalls(ds,cls,names){$('balls').innerHTML=ds.map((d,i)=>{const b=d===null?'<div class="digit wait">?</div>':ball(d,cls&&cls[i]);return names?`<div class="slot">${b}<small>${esc(names[i])}</small></div>`:b}).join('')}
 function finish(ds){timers.forEach(clearTimeout);timers=[];busy=false;drum.classList.remove('spinning');stopRattle();
   renderBalls(ds);cur=ds.join('');curNames=null;
@@ -700,10 +777,10 @@ function finish(ds){timers.forEach(clearTimeout);timers=[];busy=false;drum.class
 $('pick').addEventListener('click',()=>{
   actx&&soundOn&&actx();
   if(busy){finish(pending);return}
-  const ds=[digit(),digit(),digit(),digit()];pending=ds;
+  const ds=IDX.map(()=>digit());pending=ds;
   if(reduce){finish(ds);return}
   busy=true;$('pick').textContent=T('skip');$('story').hidden=true;
-  renderBalls([null,null,null,null]);drum.classList.add('spinning');startRattle();
+  renderBalls(IDX.map(()=>null));drum.classList.add('spinning');startRattle();
   ds.forEach((d,i)=>timers.push(setTimeout(()=>{const b=$('balls').children[i];b.outerHTML=ball(d,'drop');clack()},650+i*380)));
   timers.push(setTimeout(()=>finish(ds),650+4*380+250));
 });
@@ -712,21 +789,21 @@ $('copy').addEventListener('click',()=>{navigator.clipboard?.writeText(cur).then
 
 /* group pick */
 function gname(i){return (gnames[i]||'').trim()||T('player')(i+1)}
-function renderNames(){$('names').innerHTML=[0,1,2,3].map(i=>`<input maxlength="16" data-i="${i}" placeholder="${esc(T('name')(i+1))}" value="${esc(gnames[i])}" aria-label="${esc(T('name')(i+1))}">`).join('');
-  $('names').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{gnames[+inp.dataset.i]=inp.value;if(groupMode){renderBalls(gds.concat(Array(4-gds.length).fill(null)),null,[0,1,2,3].map(gname));gbtn()}});
+function renderNames(){$('names').innerHTML=IDX.map(i=>`<input maxlength="16" data-i="${i}" placeholder="${esc(T('name')(i+1))}" value="${esc(gnames[i])}" aria-label="${esc(T('name')(i+1))}">`).join('');
+  $('names').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{gnames[+inp.dataset.i]=inp.value;if(groupMode){renderBalls(gds.concat(Array(G.d-gds.length).fill(null)),null,IDX.map(gname));gbtn()}});
   gbtn()}
-function gbtn(){const b=$('gspin');if(gds.length<4){b.disabled=false;b.textContent=T('gspin')(gname(gds.length))}else{b.disabled=true;b.textContent=T('gdone')}}
-function gstart(){gds=[];timers.forEach(clearTimeout);busy=false;drum.classList.remove('spinning');stopRattle();renderBalls([null,null,null,null],null,[0,1,2,3].map(gname));$('story').hidden=true;gbtn()}
-$('grp').addEventListener('click',()=>{groupMode=!groupMode;$('group').hidden=!groupMode;$('pick').hidden=groupMode;if(groupMode)gstart();else{curNames=null;renderBalls(cur?cur.split('').map(Number):['?','?','?','?'].map(()=>null));if(!cur)$('balls').innerHTML='<div class="digit">?</div>'.repeat(4)}applyText()});
+function gbtn(){const b=$('gspin');if(gds.length<G.d){b.disabled=false;b.textContent=T('gspin')(gname(gds.length))}else{b.disabled=true;b.textContent=T('gdone')}}
+function gstart(){gds=[];timers.forEach(clearTimeout);busy=false;drum.classList.remove('spinning');stopRattle();renderBalls(IDX.map(()=>null),null,IDX.map(gname));$('story').hidden=true;gbtn()}
+$('grp').addEventListener('click',()=>{groupMode=!groupMode;$('group').hidden=!groupMode;$('pick').hidden=groupMode;if(groupMode)gstart();else{curNames=null;renderBalls(cur?cur.split('').map(Number):IDX.map(()=>null));if(!cur)$('balls').innerHTML='<div class="digit">?</div>'.repeat(G.d)}applyText()});
 $('greset').addEventListener('click',gstart);
-$('gspin').addEventListener('click',()=>{if(gds.length>=4||busy)return;actx&&soundOn&&actx();const d=digit();const i=gds.length;
-  const done=()=>{gds.push(d);busy=false;drum.classList.remove('spinning');stopRattle();const names=[0,1,2,3].map(gname);renderBalls(gds.concat(Array(4-gds.length).fill(null)),gds.map((_,k)=>k===i&&!reduce?'drop':''),names);clack();gbtn();
-    if(gds.length===4){cur=gds.join('');curNames=names;picks.unshift(cur);picks.length=Math.min(picks.length,6);$('recent').textContent=picks.length>1?T('earlier')+picks.slice(1).join(', '):'';$('copy').hidden=false;story(true);markDots()}};
+$('gspin').addEventListener('click',()=>{if(gds.length>=G.d||busy)return;actx&&soundOn&&actx();const d=digit();const i=gds.length;
+  const done=()=>{gds.push(d);busy=false;drum.classList.remove('spinning');stopRattle();const names=IDX.map(gname);renderBalls(gds.concat(Array(G.d-gds.length).fill(null)),gds.map((_,k)=>k===i&&!reduce?'drop':''),names);clack();gbtn();
+    if(gds.length===G.d){cur=gds.join('');curNames=names;picks.unshift(cur);picks.length=Math.min(picks.length,6);$('recent').textContent=picks.length>1?T('earlier')+picks.slice(1).join(', '):'';$('copy').hidden=false;story(true);markDots()}};
   if(reduce){done();return}
   busy=true;$('gspin').disabled=true;drum.classList.add('spinning');startRattle();timers.push(setTimeout(done,700));});
 
 let sharedIn='';
-function pickURL(){const base=onSite?location.origin+location.pathname:SITE+LPATH[lang];return base+'?n='+cur}
+function pickURL(){const base=onSite?location.origin+location.pathname:SITE+GP+LPATH[lang];return base+'?n='+cur}
 function waLink(){return 'https://wa.me/?text='+encodeURIComponent(T('shareLinkText')(cur)+' '+pickURL())}
 async function copyLink(){const u=pickURL();window.trackEvent?.('share-link');
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:T('shareLinkText')(cur),url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -750,22 +827,24 @@ setInterval(tick,30000);
 
 /* 10,000 dots */
 const dc=$('dotc'),dg=dc.getContext('2d');let dotsDrawn=false,winDot=null;
-function dotXY(n){const i=+n,c=i%100,r=Math.floor(i/100);return[(c+.5)*10,(r+.5)*10]}
+const CELL=1000/G.cols;
+function dotXY(n){const i=+n,c=i%G.cols,r=Math.floor(i/G.cols);return[(c+.5)*CELL,(r+.5)*CELL]}
 function dotColor(){const e=document.createElement('i');e.style.color='var(--dot)';document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c||'#ddd'}
-function drawDots(anim){const col=dotColor();dg.clearRect(0,0,1000,1000);dg.fillStyle=col;
-  if(!anim||reduce){for(let r=0;r<100;r++)for(let c=0;c<100;c++){dg.beginPath();dg.arc(c*10+5,r*10+5,3.3,0,7);dg.fill()}dotsDrawn=true;return}
-  let r=0;const step=()=>{for(let k=0;k<4&&r<100;k++,r++)for(let c=0;c<100;c++){dg.beginPath();dg.arc(c*10+5,r*10+5,3.3,0,7);dg.fill()}if(r<100)requestAnimationFrame(step);else dotsDrawn=true};step()}
+function drawDots(anim){const col=dotColor();dg.clearRect(0,0,dc.width,dc.height);dg.fillStyle=col;
+  const DR=CELL*.33,dot=(r,c)=>{dg.beginPath();dg.arc((c+.5)*CELL,(r+.5)*CELL,DR,0,7);dg.fill()};
+  if(!anim||reduce){for(let r=0;r<G.rows;r++)for(let c=0;c<G.cols;c++)dot(r,c);dotsDrawn=true;return}
+  let r=0;const per=Math.max(1,Math.round(G.rows/25));const step=()=>{for(let k=0;k<per&&r<G.rows;k++,r++)for(let c=0;c<G.cols;c++)dot(r,c);if(r<G.rows)requestAnimationFrame(step);else dotsDrawn=true};step()}
 function ring(cls,n){const w=$('dotwrap');w.querySelectorAll('.ring.'+cls).forEach(e=>e.remove());if(n==null)return;const[x,y]=dotXY(n);const e=document.createElement('div');e.className='ring '+cls;
-  const box=dc.getBoundingClientRect(),wb=w.getBoundingClientRect();e.style.left=(box.left-wb.left+x/1000*box.width)+'px';e.style.top=(box.top-wb.top+y/1000*box.height)+'px';w.append(e)}
+  const box=dc.getBoundingClientRect(),wb=w.getBoundingClientRect();e.style.left=(box.left-wb.left+x/dc.width*box.width)+'px';e.style.top=(box.top-wb.top+y/dc.height*box.height)+'px';w.append(e)}
 function mineNum(){const q=$('q').value.replace(/\D/g,'');return cur||(q.length===4?q:'')}
 function markDots(){ring('mine',mineNum()||null);if(winDot)ring('win',winDot)}
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){drawDots(true);o.disconnect();setTimeout(markDots,400)}}).observe(dc);
 addEventListener('resize',markDots);
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(dotsDrawn)drawDots(false)});
-const pad=n=>String(n).padStart(4,'0');
-$('pdraw').addEventListener('click',()=>{if(!dotsDrawn)drawDots(false);const m=mineNum();winDot=pad(rint(10000));markDots();clack();$('dotout').innerHTML=T('dotsOne')(winDot,m)+(m?'':' '+T('dotsNoPick'))});
+const pad=n=>String(n).padStart(G.d,'0');
+$('pdraw').addEventListener('click',()=>{if(!dotsDrawn)drawDots(false);const m=mineNum();winDot=pad(rint(G.N));markDots();clack();$('dotout').innerHTML=T('dotsOne')(winDot,m)+(m?'':' '+T('dotsNoPick'))});
 $('pyear').addEventListener('click',()=>{const m=mineNum();if(!m){$('dotout').innerHTML=T('dotsYearNo');return}
-  let f=0,a=0;for(let k=0;k<156;k++){const set=new Set();while(set.size<23)set.add(rint(10000));const arr=[...set];if(arr[0]===+m)f++;if(set.has(+m))a++}
+  let f=0,a=0;for(let k=0;k<156;k++){const set=new Set();while(set.size<G.k)set.add(rint(G.N));const arr=[...set];if(arr[0]===+m)f++;if(set.has(+m))a++}
   winDot=null;ring('win',null);markDots();$('dotout').innerHTML=T('dotsYear')(m,f,a)});
 
 /* share card */
@@ -778,7 +857,7 @@ async function makeCard(){
   g.fillStyle='#fff';g.textAlign='center';
   g.font=F(600,40);g.globalAlpha=.85;g.fillText(T('cTag'),W/2,130);g.globalAlpha=1;
   const title=curNames?T('cTitleG'):T('cTitle');fit(title,800,84,W-80);g.fillText(title,W/2,240);
-  const ds=cur.split(''),r=105,gap=36,x0=W/2-(4*2*r+3*gap)/2+r;
+  const ds=cur.split(''),r=105,gap=36,x0=W/2-(ds.length*2*r+(ds.length-1)*gap)/2+r;
   ds.forEach((d,i)=>{const x=x0+i*(2*r+gap),y=500;g.beginPath();g.arc(x,y,r+14,0,7);g.fillStyle='#f2b705';g.fill();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#fff';g.fill();g.fillStyle='#141012';g.font=F(800,150);g.textBaseline='middle';g.fillText(d,x,y+8);g.textBaseline='alphabetic';
     if(curNames){g.fillStyle='#fff';fit(curNames[i],600,34,2*r+gap-10);g.fillText(curNames[i],x,y+r+60)}});
   g.fillStyle='#fff';g.font=F(600,44);g.fillText(T('cNext'),W/2,790);
@@ -823,29 +902,29 @@ async function makeVideo(){if(!cur||recording)return;const btn=$('s-vid');
   const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};const stopped=new Promise(r=>rec.onstop=r);
   const F=(w,s)=>`${w} ${s}px Archivo, Inter, "PingFang SC", "Noto Sans SC", sans-serif`;
   const fit=(txt,w,s,max)=>{let f=s;g.font=F(w,f);while(g.measureText(txt).width>max&&f>20){f-=2;g.font=F(w,f)}};
-  const ds=cur.split(''),DUR=6200,DROP=[1700,2250,2800,3350],t0=performance.now();let dropped=0,lastClick=0;
+  const ds=cur.split(''),DUR=6200,DROP=[1700,2250,2800,3350].slice(0,cur.length),t0=performance.now();let dropped=0,lastClick=0;
   const P=[[0,.1],[.35,.2],[.7,.1],[.1,.45],[.45,.5],[.8,.4],[.2,.8],[.5,.85],[.8,.75],[.55,.3]];
   rec.start(250);
   await new Promise(res=>{const frame=()=>{const t=performance.now()-t0;
     g.fillStyle='#c8102e';g.fillRect(0,0,W,H);g.fillStyle='#f2b705';g.fillRect(0,H-260,W,260);
     g.textAlign='center';g.fillStyle='#fff';g.globalAlpha=.85;g.font=F(600,28);g.fillText(T('cTag'),W/2,90);g.globalAlpha=1;
     const title=curNames?T('cTitleG'):T('cTitle');fit(title,800,58,W-60);g.fillText(title,W/2,165);
-    const cx=W/2,cy=420,R=170,spin=t<DROP[3];
+    const cx=W/2,cy=420,R=170,spin=t<DROP[DROP.length-1];
     g.beginPath();g.arc(cx,cy,R+12,0,7);g.fillStyle='#f2b705';g.fill();g.beginPath();g.arc(cx,cy,R,0,7);g.fillStyle='#a30d25';g.fill();
     for(let d=0;d<10;d++){const j=spin?Math.sin(t/90+d*1.7)*40:0,k=spin?Math.cos(t/70+d*2.3)*40:0;const x=cx-R+40+P[d][0]*(2*R-80)+j,y=cy-R+40+P[d][1]*(2*R-80)+k;
       const r=26;g.beginPath();g.arc(Math.max(cx-R+r,Math.min(cx+R-r,x)),Math.max(cy-R+r,Math.min(cy+R-r,y)),r,0,7);g.fillStyle=FIRE.includes(d)||EARTH.includes(d)?'#f6d36b':'#fff';g.fill();
       g.fillStyle='#141012';g.font=F(800,26);g.textBaseline='middle';g.fillText(d,Math.max(cx-R+r,Math.min(cx+R-r,x)),Math.max(cy-R+r,Math.min(cy+R-r,y))+2);g.textBaseline='alphabetic'}
-    const br=68,gap=24,x0=W/2-(4*2*br+3*gap)/2+br;
+    const br=68,gap=24,x0=W/2-(ds.length*2*br+(ds.length-1)*gap)/2+br;
     ds.forEach((dg,i)=>{const x=x0+i*(2*br+gap);let y=760;const st=DROP[i];
       g.beginPath();g.arc(x,y,br+8,0,7);g.fillStyle='rgba(255,255,255,.25)';g.fill();
       if(t<st){g.fillStyle='#fff';g.font=F(800,80);g.textBaseline='middle';g.globalAlpha=.6;g.fillText('?',x,y+4);g.globalAlpha=1;g.textBaseline='alphabetic';return}
       const p=Math.min(1,(t-st)/260);y=620+(760-620)*(1-Math.pow(1-p,3));
       g.beginPath();g.arc(x,y,br+8,0,7);g.fillStyle='#f2b705';g.fill();g.beginPath();g.arc(x,y,br,0,7);g.fillStyle='#fff';g.fill();
       g.fillStyle='#141012';g.font=F(800,96);g.textBaseline='middle';g.fillText(dg,x,y+6);g.textBaseline='alphabetic'});
-    if(t>DROP[3]+300){g.fillStyle='#fff';g.font=F(600,34);g.fillText(T('cNext'),W/2,920);fit(nextLabel(),800,44,W-60);g.fillText(nextLabel(),W/2,975)}
+    if(t>DROP[DROP.length-1]+300){g.fillStyle='#fff';g.font=F(600,34);g.fillText(T('cNext'),W/2,920);fit(nextLabel(),800,44,W-60);g.fillText(nextLabel(),W/2,975)}
     g.fillStyle='#141012';fit(T('cOdds'),800,34,W-60);g.fillText(T('cOdds'),W/2,H-170);fit(T('cSmall'),400,28,W-60);g.fillText(T('cSmall'),W/2,H-120);
     g.font=F(600,28);g.fillText(SITE.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-60);
-    if(a){const now=a.currentTime;if(spin&&t-lastClick>60){sfx(a,dest,now,'click');lastClick=t}while(dropped<4&&t>=DROP[dropped]){sfx(a,dest,now,'clack');dropped++}}
+    if(a){const now=a.currentTime;if(spin&&t-lastClick>60){sfx(a,dest,now,'click');lastClick=t}while(dropped<DROP.length&&t>=DROP[dropped]){sfx(a,dest,now,'clack');dropped++}}
     const left=Math.ceil((DUR-t)/1000);btn.textContent=T('vidRec')(Math.max(0,left));
     if(t<DUR)requestAnimationFrame(frame);else res()};requestAnimationFrame(frame)});
   rec.stop();await stopped;stream.getTracks().forEach(t=>t.stop());try{a&&a.close()}catch(e){}
@@ -883,20 +962,20 @@ let cnyT=null;$('cnyfrom').addEventListener('input',()=>{clearTimeout(cnyT);cnyT
 
 /* odds lab */
 let LAB=null;
-function labCalc(){const nums=r=>[r[1],r[2],r[3],...r[4].split(' '),...r[5].split(' ')];let hw=0,tw=0,hn=0,tn=0;
-  for(let i=0;i<D.length-1;i++){const s=new Set(nums(D[i])),n=new Set(nums(D[i+1]));let k=0;for(const x of s)if(n.has(x))k++;hw+=k;tw+=s.size;hn+=n.size-k;tn+=10000-s.size}
+function labCalc(){const nums=r=>[r[1],r[2],r[3],...splitN(r[4]),...splitN(r[5])];let hw=0,tw=0,hn=0,tn=0;
+  for(let i=0;i<D.length-1;i++){const s=new Set(nums(D[i])),n=new Set(nums(D[i+1]));let k=0;for(const x of s)if(n.has(x))k++;hw+=k;tw+=s.size;hn+=n.size-k;tn+=G.N-s.size}
   const ys=Object.keys(YS).sort();const full=ys[ys.length-2];LAB={a:hw/tw,b:hn/tn,R:YS[full].n}}
 const pct=(x,d)=>(x*100).toFixed(d);
 function labDraw(){if(!LAB){$('l1').textContent=T('loading');$('l2lead').textContent=T('loading');return}
   $('l1').innerHTML=T('lab1')(pct(LAB.a,2),N(Math.round(1/LAB.a)),pct(LAB.b,2),N(Math.round(1/LAB.b)));
   $('l2lead').textContent=T('lab2Lead')(LAB.R);const y=+$('l2y').value;$('l2yv').textContent=y;
-  $('l2out').innerHTML=T('lab2Out')(y,pct(1-Math.pow(1-1e-4,LAB.R*y),1));
-  $('l2med').textContent=T('lab2Med')(Math.round(Math.log(.5)/Math.log(1-1e-4)/LAB.R));
+  $('l2out').innerHTML=T('lab2Out')(y,pct(1-Math.pow(1-1/G.N,LAB.R*y),1));
+  $('l2med').textContent=T('lab2Med')(Math.round(Math.log(.5)/Math.log(1-1/G.N)/LAB.R));
   const a=Math.max(1,+$('l3a').value||10),yy=Math.max(1,+$('l3y').value||30),sp=a*52*yy,bk=sp*AVG.big;
   $('l3out').innerHTML=T('lab3Out')(rm(sp),rm(bk),rm(sp-bk));}
 function labSim(){if(!LAB)return;const cv=$('l2c');cv.hidden=false;const g=cv.getContext('2d'),W=640,H=150;g.clearRect(0,0,W,H);
   const col=dotColor(),e=document.createElement('i');e.style.color='var(--red)';document.body.append(e);const red=getComputedStyle(e).color;e.style.color='var(--soft)';const soft=getComputedStyle(e).color;e.remove();
-  const ys=Array.from({length:100},()=>Math.ceil(Math.log(1-rnd())/Math.log(1-1e-4))/LAB.R);
+  const ys=Array.from({length:100},()=>Math.ceil(Math.log(1-rnd())/Math.log(1-1/G.N))/LAB.R);
   const bins={};let w30=0,over=0;g.fillStyle=soft;g.font='12px Inter, sans-serif';g.textAlign='center';
   for(const t of[0,25,50,75,100]){const x=20+t/100*(W-40);g.fillText(t,x,H-4)}
   g.strokeStyle=col;g.beginPath();g.moveTo(20,H-20);g.lineTo(W-20,H-20);g.stroke();
@@ -909,7 +988,7 @@ $('l2y').addEventListener('input',labDraw);$('l3a').addEventListener('input',lab
 
 /* number check */
 let numShown=false;
-function checkNum(){const out=$('numout');const q=$('q').value.replace(/\D/g,'').padStart(4,'0').slice(-4);$('q').value=q;numShown=true;markDots();
+function checkNum(){const out=$('numout');const q=$('q').value.replace(/\D/g,'').padStart(G.d,'0').slice(-G.d);$('q').value=q;numShown=true;markDots();
   if(!where){out.textContent=T('loading');return}
   const h=where[q]||[],bet=$('bet').value,P=PRIZE[bet],B=bet==='big'?T('Big'):T('Small');
   const spent=D.length,back=h.reduce((a,[,p])=>a+P[p],0),net=back-spent,avg=AVG[bet];
@@ -931,7 +1010,7 @@ function showDate(iso){if(!D)return;$('day').value=iso;let i=idxOnOrBefore(iso);
 function renderBoard(i,asked){boardIdx=i;boardAsked=asked;const r=D[i];const mine=cur||$('q').value;const PS=T('prizeShort');
   const note=asked&&asked!==r[0]?`<p class="small">${T('noDraw')(esc(fmtDate(asked)))}</p>`:'';
   const cell=(n,lab)=>`<div class="${n===mine?'me':''}"><span>${lab}</span><b>${n}</b></div>`;
-  $('board').innerHTML=`<div class="board">${note}<div class="when">${esc(fmtDate(r[0]))}</div><div class="top3">${cell(r[1],PS['1st'])}${cell(r[2],PS['2nd'])}${cell(r[3],PS['3rd'])}</div><h3>${T('starters')}</h3><div class="nums">${r[4].split(' ').map(n=>`<span class="${n===mine?'me':''}">${n}</span>`).join('')}</div><h3>${T('consol')}</h3><div class="nums">${r[5].split(' ').map(n=>`<span class="${n===mine?'me':''}">${n}</span>`).join('')}</div>${mine&&where?.[mine]?.some(([d])=>d===r[0])?`<p class="small">${T('outlined')(esc(mine))}</p>`:''}<div class="navrow"><button id="bprev" ${i===0?'disabled':''}>${T('earlierDraw')}</button><button id="bnext" ${i===D.length-1?'disabled':''}>${T('laterDraw')}</button></div></div>`;
+  $('board').innerHTML=`<div class="board">${note}<div class="when">${esc(fmtDate(r[0]))}</div><div class="top3">${cell(r[1],PS['1st'])}${cell(r[2],PS['2nd'])}${cell(r[3],PS['3rd'])}</div>${r[4]?`<h3>${T('starters')}</h3><div class="nums">${splitN(r[4]).map(n=>`<span class="${n===mine?'me':''}">${n}</span>`).join('')}</div><h3>${T('consol')}</h3><div class="nums">${splitN(r[5]).map(n=>`<span class="${n===mine?'me':''}">${n}</span>`).join('')}</div>`:''}${mine&&where?.[mine]?.some(([d])=>d===r[0])?`<p class="small">${T('outlined')(esc(mine))}</p>`:''}<div class="navrow"><button id="bprev" ${i===0?'disabled':''}>${T('earlierDraw')}</button><button id="bnext" ${i===D.length-1?'disabled':''}>${T('laterDraw')}</button></div></div>`;
   $('bprev').onclick=()=>{$('day').value=D[i-1][0];renderBoard(i-1)};$('bnext').onclick=()=>{$('day').value=D[i+1][0];renderBoard(i+1)};}
 $('show').addEventListener('click',()=>{if($('day').value)showDate($('day').value)});
 $('day').addEventListener('change',()=>{if($('day').value)showDate($('day').value)});
@@ -956,9 +1035,9 @@ function refresh(){
   $('bars').innerHTML=CNT.map((c,d)=>{const p=c/tot;const fav=FIRE.includes(d)||EARTH.includes(d);return `<div class="bar"><span class="d">${d}</span><div class="track"><div class="fill${fav?' f':''}" style="width:${(p/(max*1.15)*100).toFixed(1)}%"></div><div class="exp" style="left:${(0.1/(max*1.15)*100).toFixed(1)}%"></div></div><span class="v">${(p*100).toFixed(1)}%</span></div>`}).join('');
   const lo=(Math.min(...CNT)/tot*100).toFixed(1),hi=(Math.max(...CNT)/tot*100).toFixed(1);
   $('dlead').textContent=T('dlead')(N(D.length),N(ALLN),lo,hi);
-  const distinct=Object.keys(where).length,expDistinct=Math.round(10000*(1-Math.pow(1-1/10000,ALLN)));
+  const distinct=Object.keys(where).length,expDistinct=Math.round(G.N*(1-Math.pow(1-1/G.N,ALLN)));
   $('stat').innerHTML=[N(D.length),N(ALLN),N(distinct),N(expDistinct)].map((v,i)=>`<div><b>${v}</b><span>${esc(T('statL')[i])}</span></div>`).join('');
-  $('repeatnote').textContent=T('repeat')(AVG.count.toFixed(0),10000-distinct);
+  $('repeatnote').textContent=T('repeat')(AVG.count.toFixed(0),G.N-distinct);
   $('src').textContent=T('src')(N(D.length),fmtDate(D[0][0]),fmtDate(D[D.length-1][0]));
   $('latest').innerHTML=D.slice(-8).reverse().map(r=>`<tr><td><a href="#date" data-d="${r[0]}">${esc(fmtDate(r[0]))}</a></td><td class="n">${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td class="n">${esc(r[3])}</td></tr>`).join('');
   $('latest').querySelectorAll('a[data-d]').forEach(a=>a.onclick=()=>showDate(a.dataset.d));
@@ -981,16 +1060,17 @@ function refresh(){
 
 function init(){fetch(ROOT+'data/draws.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(build).catch(()=>{$('dlead').textContent=T('loadFail');$('numout').textContent=T('loadFail')})}
 function build(rows){
+  if(G.d===3)rows=rows.map(r=>[r[0],r[1].slice(-3),r[2].slice(-3),r[3].slice(-3),'','']);
   D=rows;where={};dates=D.map(r=>r[0]);
   const kc={'1st':0,'2nd':0,'3rd':0,'Starter':0,'Consolation':0};ALLN=0;CNT=Array(10).fill(0);YS={};
-  for(const r of D){const y=r[0].slice(0,4);const ys=YS[y]=YS[y]||{n:0,sp:0,first:null,last:null,lo:'9999',hi:'0000',rep:0,seen:{},twice:0};
+  for(const r of D){const y=r[0].slice(0,4);const ys=YS[y]=YS[y]||{n:0,sp:0,first:null,last:null,lo:'9'.repeat(G.d),hi:'0'.repeat(G.d),rep:0,seen:{},twice:0};
     ys.n++;const wd=new Date(r[0]+'T00:00:00Z').getUTCDay();if(![0,3,6].includes(wd))ys.sp++;
     if(!ys.first)ys.first=[r[0],r[1]];ys.last=[r[0],r[1]];if(r[1]<ys.lo)ys.lo=r[1];if(r[1]>ys.hi)ys.hi=r[1];if(new Set(r[1]).size<4)ys.rep++;
-    const nums=[[r[1],'1st'],[r[2],'2nd'],[r[3],'3rd'],...r[4].split(' ').map(n=>[n,'Starter']),...r[5].split(' ').map(n=>[n,'Consolation'])];
+    const nums=[[r[1],'1st'],[r[2],'2nd'],[r[3],'3rd'],...splitN(r[4]).map(n=>[n,'Starter']),...splitN(r[5]).map(n=>[n,'Consolation'])];
     for(const[n,p]of nums){ALLN++;kc[p]++;for(const ch of n)CNT[+ch]++;(where[n]=where[n]||[]).push([r[0],p]);ys.seen[n]=(ys.seen[n]||0)+1;if(ys.seen[n]===2)ys.twice++}}
   for(const y in YS)delete YS[y].seen;
-  AVG={count:ALLN/10000};TOT={};
-  for(const bet of ['big','small']){const P=PRIZE[bet];let paid=0;for(const k in kc)paid+=kc[k]*P[k];AVG[bet]=paid/(10000*D.length);
+  AVG={count:ALLN/G.N};TOT={};
+  for(const bet of ['big','small']){const P=PRIZE[bet];let paid=0;for(const k in kc)paid+=kc[k]*P[k];AVG[bet]=paid/(G.N*D.length);
     let ahead=0;for(const n in where){let b=0;for(const[,p]of where[n])b+=P[p];if(b>D.length)ahead++}TOT[bet]={ahead};}
   $('day').max=dates[dates.length-1];$('day').value=dates[dates.length-1];
   labCalc();
