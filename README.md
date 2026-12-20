@@ -1,6 +1,6 @@
 # 4D fun picker
 
-A small static page in English and Malay for a random four-digit pick, for fun. A little draw machine spins and drops the four balls (alone, or passing the phone so friends each spin a digit), with optional sound, with an optional light lean toward the digits 2, 7, 5 and 0. It also shows the 1 in 10,000 odds as 10,000 dots with pretend draws, a fact card for every year since 1992, a number's prize history since 1992, what buying it in every draw would have cost against what it paid back, the full result for any date, digit frequency and the latest draws, and it makes a share picture of your pick. It has a dark mode and can be added to a phone's home screen.
+A small static page in English, Malay and Chinese for a random four-digit pick, for fun. A little draw machine spins and drops the four balls (alone, or passing the phone so friends each spin a digit), with optional sound, with an optional light lean toward the digits 2, 7, 5 and 0. It also shows the 1 in 10,000 odds as 10,000 dots with pretend draws, a fact card for every year since 1992, a number's prize history since 1992, what buying it in every draw would have cost against what it paid back, the full result for any date, digit frequency and the latest draws, and it makes a share picture of your pick. It has a dark mode and can be added to a phone's home screen.
 
 **For entertainment only.** Every 4D number has the same odds in every draw. Past results and the picker's digit lean cannot predict or improve a result. There are no buying or betting links.
 
