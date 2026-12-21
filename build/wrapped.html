@@ -1,0 +1,155 @@
+<style>
+:root{color-scheme:dark;--red:#c8102e;--deep:#5c0614;--gold:#f5c542;--ink:#fff;--soft:#f3d9dc}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#140708;color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.story{position:relative;width:min(100vw,480px);height:min(100dvh,860px);overflow:hidden;background:radial-gradient(120% 80% at 20% 10%,#e0243f 0%,var(--red) 35%,var(--deep) 100%);border-radius:0}
+@media (min-width:520px){.story{border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}}
+.bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5}.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}.bars i b{display:block;height:100%;width:0;background:#fff}
+.top{position:absolute;top:24px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:6;font-size:14px}
+.top a{color:#fff;text-decoration:none;opacity:.9}.langs{display:flex;gap:4px}.langs button{font:600 13px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:5px 10px;cursor:pointer}.langs button[aria-pressed=true]{background:#fff;color:var(--red)}
+.slide{position:absolute;inset:0;padding:96px 28px 130px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s;pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.kick{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.big{font:800 clamp(64px,22vw,120px)/1 Archivo,Inter,sans-serif;color:var(--gold);margin:10px 0 6px;font-variant-numeric:tabular-nums;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.big.sm{font-size:clamp(44px,14vw,72px)}
+h1,h2{font:800 clamp(26px,7vw,36px)/1.15 Archivo,Inter,sans-serif;margin:6px 0 10px}
+p{margin:0 0 10px;color:var(--soft)}p b{color:#fff}
+.balls{display:flex;gap:8px;margin:8px 0 14px}.balls span{width:56px;height:56px;border-radius:50%;background:#fff;color:#141012;display:grid;place-items:center;font:800 28px Archivo,Inter,sans-serif;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 0 0 4px var(--gold)}
+.digits{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;align-items:end;height:110px;margin:10px 0 14px}.digits div{background:rgba(255,255,255,.25);border-radius:6px 6px 0 0;position:relative}.digits div.hi{background:var(--gold)}.digits span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:12px;color:var(--soft)}
+.f{display:flex;gap:8px;margin:12px 0}.f input{font:700 26px Archivo,Inter,sans-serif;width:7em;padding:10px 12px;border-radius:14px;border:0;color:#141012;letter-spacing:.1em}
+.btn{font:700 16px Inter,system-ui,sans-serif;border:0;border-radius:999px;padding:12px 18px;cursor:pointer;background:var(--gold);color:#141012;text-decoration:none;display:inline-block}.btn.g{background:rgba(255,255,255,.16);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;position:relative;z-index:4}
+.out{font-size:16px}.out ul{margin:6px 0;padding-left:20px;color:var(--soft)}
+.tap{position:absolute;top:60px;bottom:0;width:35%;z-index:3}.tap.l{left:0}.tap.r{right:0;width:65%}
+.foot{position:absolute;bottom:14px;left:28px;right:28px;font-size:12px;color:rgba(255,255,255,.7);z-index:4}
+.nav2{position:absolute;bottom:58px;left:28px;right:28px;display:flex;justify-content:space-between;z-index:4}.nav2 button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head><body>
+<div class="stage"><div class="story" id="story" role="region" aria-roledescription="slideshow" aria-label="2026 Wrapped">
+<div class="bars" id="bars"></div>
+<div class="top"><a href="../" id="home">← 4D fun picker</a><div class="langs" id="langs"><button data-l="en">EN</button><button data-l="ms">BM</button><button data-l="zh">中文</button></div></div>
+<div class="tap l" id="tl" aria-hidden="true"></div><div class="tap r" id="tr" aria-hidden="true"></div>
+<div id="slides" aria-live="polite"><div class="slide on"><div class="kick">2026 Wrapped</div><h1>The year in Damacai, Magnum and Toto 4D draws</h1><p>A quick look back at 2026, and how chance shaped it. Every number had the same odds all year.</p></div></div>
+<div class="nav2"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+<div class="foot" id="foot"></div>
+</div></div>
+<script>
+const W=__W__,Y=__Y__;
+const $=id=>document.getElementById(id),N=v=>Number(v).toLocaleString('en-MY');
+const LOC={en:'en-GB',ms:'ms-MY',zh:'zh-CN'};
+const GN={en:{damacai:'Damacai',magnum:'Magnum',toto:'Sports Toto'},ms:{damacai:'Damacai',magnum:'Magnum',toto:'Sports Toto'},zh:{damacai:'大马彩',magnum:'万能',toto:'多多'}};
+const TIER={en:['1st','2nd','3rd','special','consolation'],ms:['pertama','kedua','ketiga','istimewa','saguhati'],zh:['头奖','二奖','三奖','特别奖','安慰奖']};
+const L={
+en:{
+ kick:'2026 Wrapped',foot:'Unofficial copies of past results, for entertainment only. No buying or betting links.',
+ s0:['Your 2026 in 4D','A year of Damacai, Magnum and Sports Toto draws, wrapped up. Tap or swipe to go on.'],
+ s1:(w,g)=>['Damacai draws in 2026',`That's <b>${N(w.nums)}</b> winning numbers, from ${g.d1} to ${g.d2}.`+(g.mt?` Magnum had ${g.m} draws and Sports Toto ${g.t} in this data.`:'')],
+ s2:(w,g)=>['The year opened with',`Damacai's first 1st prize of 2026, drawn on ${g.d1}. The latest is <b>${w.fL}</b>, on ${g.d2}.`],
+ s3:w=>['The most-seen digit',`<b>${w.dTop}</b> made up ${w.dTopP}% of Damacai's 2026 winning digits, and ${w.dLow} the fewest at ${w.dLowP}%. Pure chance gives 10% each, so this is a normal wobble.`],
+ s4:w=>['numbers won more than one Damacai prize',`Chance alone predicts about <b>${N(w.twiceE)}</b>. The most for one number was ${w.maxK} prizes${w.maxCount<=3?', by '+w.maxNums.join(', '):', shared by '+w.maxCount+' numbers'}.`],
+ s5:(w,g)=>['times one number won at two games on the same day',`Chance alone predicts about <b>${N(w.ovE)}</b>. With up to 69 winning numbers a day across three games, overlaps happen all the time.`+(g.ex?` One of them: <b>${w.ovEx[1]}</b> on ${g.ex}.`:'')],
+ s6:w=>['numbers won at all three games in 2026',`Chance alone predicts about <b>${N(w.all3E)}</b>. A number that wins at one game is no more likely to win at another.`],
+ s7:w=>['spent on one RM1 Big number, every Damacai draw',`On average that paid back about <b>RM${N(w.back)}</b>. Some people got more, and most got less.`],
+ you:['Your number in 2026','Type any four digits to see what it won this year at each game.'],chk:'Check',
+ youRes:(n,k,avg,lines)=>`<p><b>${n}</b> won ${k} prize${k===1?'':'s'} in 2026 across the three games. The average number won about ${avg}.</p>`+(lines.length?'<ul>'+lines.join('')+'</ul>':''),
+ youLine:(g,d,t)=>`<li>${g}: ${t} prize, ${d}</li>`,youBad:'Type four digits, like 0427.',
+ end:['Every number had the same odds all year.','Here\'s to 2027. Share this with a friend, or spin a fun pick for the new year.'],
+ share:'Share',wa:'WhatsApp',spin:'Spin a 2027 pick',quiz:'Take the odds quiz',copied:'Link copied',
+ shareText:'2026 Wrapped: a year of 4D draws, and how chance shaped it. Every number had the same odds.'
+},
+ms:{
+ kick:'Rumusan 2026',foot:'Salinan tidak rasmi keputusan lalu, untuk hiburan sahaja. Tiada pautan pembelian atau pertaruhan.',
+ s0:['2026 anda dalam 4D','Setahun cabutan Damacai, Magnum dan Sports Toto, dalam satu rumusan. Ketik atau leret untuk teruskan.'],
+ s1:(w,g)=>['cabutan Damacai pada 2026',`Itu <b>${N(w.nums)}</b> nombor yang menang, dari ${g.d1} hingga ${g.d2}.`+(g.mt?` Magnum ada ${g.m} cabutan dan Sports Toto ${g.t} dalam data ini.`:'')],
+ s2:(w,g)=>['Tahun ini bermula dengan',`Hadiah pertama Damacai yang pertama pada 2026, dicabut pada ${g.d1}. Yang terkini ialah <b>${w.fL}</b>, pada ${g.d2}.`],
+ s3:w=>['Digit paling kerap',`<b>${w.dTop}</b> ialah ${w.dTopP}% daripada digit menang Damacai pada 2026, dan ${w.dLow} paling sedikit pada ${w.dLowP}%. Peluang semata-mata memberi 10% setiap satu, jadi ini perbezaan yang biasa.`],
+ s4:w=>['nombor memenangi lebih daripada satu hadiah Damacai',`Peluang semata-mata menjangkakan kira-kira <b>${N(w.twiceE)}</b>. Paling banyak bagi satu nombor ialah ${w.maxK} hadiah${w.maxCount<=3?', oleh '+w.maxNums.join(', '):', dikongsi oleh '+w.maxCount+' nombor'}.`],
+ s5:(w,g)=>['kali satu nombor menang di dua permainan pada hari yang sama',`Peluang semata-mata menjangkakan kira-kira <b>${N(w.ovE)}</b>. Dengan sehingga 69 nombor menang sehari dalam tiga permainan, pertindihan selalu berlaku.`+(g.ex?` Salah satunya: <b>${w.ovEx[1]}</b> pada ${g.ex}.`:'')],
+ s6:w=>['nombor menang di ketiga-tiga permainan pada 2026',`Peluang semata-mata menjangkakan kira-kira <b>${N(w.all3E)}</b>. Nombor yang menang di satu permainan tidak lebih berpeluang menang di permainan lain.`],
+ s7:w=>['dibelanjakan untuk satu nombor RM1 Besar, setiap cabutan Damacai',`Secara purata, ia membayar balik kira-kira <b>RM${N(w.back)}</b>. Ada orang mendapat lebih, dan kebanyakannya mendapat kurang.`],
+ you:['Nombor anda pada 2026','Taip mana-mana empat digit untuk melihat apa yang dimenanginya tahun ini di setiap permainan.'],chk:'Semak',
+ youRes:(n,k,avg,lines)=>`<p><b>${n}</b> memenangi ${k} hadiah pada 2026 dalam tiga permainan. Purata setiap nombor ialah kira-kira ${avg}.</p>`+(lines.length?'<ul>'+lines.join('')+'</ul>':''),
+ youLine:(g,d,t)=>`<li>${g}: hadiah ${t}, ${d}</li>`,youBad:'Taip empat digit, seperti 0427.',
+ end:['Setiap nombor ada peluang yang sama sepanjang tahun.','Selamat menyambut 2027. Kongsi dengan rakan, atau putar nombor untuk suka-suka bagi tahun baharu.'],
+ share:'Kongsi',wa:'WhatsApp',spin:'Putar nombor 2027',quiz:'Cuba kuiz peluang',copied:'Pautan disalin',
+ shareText:'Rumusan 2026: setahun cabutan 4D, dan bagaimana peluang membentuknya. Setiap nombor ada peluang yang sama.'
+},
+zh:{
+ kick:'2026年度回顾',foot:'过往成绩的非官方副本，仅供娱乐。没有购买或投注链接。',
+ s0:['你的2026年4D回顾','大马彩、万能和多多一整年的开彩，一次看完。点一下或滑动继续。'],
+ s1:(w,g)=>['2026年大马彩开彩期数',`共有<b>${N(w.nums)}</b>个中奖号码，从${g.d1}到${g.d2}。`+(g.mt?`这份数据里，万能有${g.m}期，多多有${g.t}期。`:'')],
+ s2:(w,g)=>['今年的第一个头奖',`大马彩2026年第一个头奖，于${g.d1}开出。最新的头奖是<b>${w.fL}</b>，于${g.d2}开出。`],
+ s3:w=>['出现最多的数字',`<b>${w.dTop}</b>占大马彩2026年中奖数字的${w.dTopP}%，最少的是${w.dLow}，占${w.dLowP}%。纯靠机会每个数字是10%，所以这只是正常的波动。`],
+ s4:w=>['个号码中过不止一次大马彩奖',`纯靠机会大约会是<b>${N(w.twiceE)}</b>个。单个号码最多中了${w.maxK}次${w.maxCount<=3?'，是'+w.maxNums.join('、'):'，共有'+w.maxCount+'个号码'}。`],
+ s5:(w,g)=>['次同一个号码在同一天两家都中奖',`纯靠机会大约是<b>${N(w.ovE)}</b>次。三家每天最多开出69个中奖号码，重叠是常有的事。`+(g.ex?`其中一次：${g.ex}的<b>${w.ovEx[1]}</b>。`:'')],
+ s6:w=>['个号码2026年在三家都中过奖',`纯靠机会大约是<b>${N(w.all3E)}</b>个。在一家中奖的号码，在另一家并不会更容易中。`],
+ s7:w=>['每期大马彩都买一个RM1大号码的花费',`平均大约赢回<b>RM${N(w.back)}</b>。有人拿回更多，但大多数人拿回更少。`],
+ you:['你的号码在2026年','输入任何四位数字，看看它今年在每一家中过什么奖。'],chk:'查看',
+ youRes:(n,k,avg,lines)=>`<p><b>${n}</b>在2026年三家共中了${k}次奖。平均每个号码大约中${avg}次。</p>`+(lines.length?'<ul>'+lines.join('')+'</ul>':''),
+ youLine:(g,d,t)=>`<li>${g}：${t}，${d}</li>`,youBad:'请输入四位数字，例如0427。',
+ end:['今年每个号码的机会都一样。','祝2027年一切顺利。分享给朋友，或为新年转一个好玩的号码。'],
+ share:'分享',wa:'WhatsApp',spin:'转一个2027号码',quiz:'做机会小测验',copied:'链接已复制',
+ shareText:'2026年度回顾：一整年的4D开彩，看看机会如何运作。每个号码的机会都一样。'
+}};
+const qs=new URLSearchParams(location.search);let lang=qs.get('lang');
+if(!L[lang]){try{lang=localStorage.getItem('lang')}catch(e){}}
+if(!L[lang]){const n=(navigator.language||'').toLowerCase();lang=n.startsWith('zh')?'zh':n.startsWith('ms')?'ms':'en'}
+const fd=(iso,o)=>new Date('2026-'+iso.slice(-5)+'T00:00:00Z').toLocaleDateString(LOC[lang],Object.assign({timeZone:'UTC'},o||{day:'numeric',month:'short'}));
+let slides=[],cur=0,timer=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function build(){
+  const t=L[lang],w=W,gn=GN[lang],gm=Object.fromEntries(w.games.map(g=>[g.id,g.n]));
+  const g={d1:fd(w.d1,{day:'numeric',month:'long'}),d2:fd(w.d2,{day:'numeric',month:'long'}),m:gm.magnum,t:gm.toto,mt:!!gm.magnum,ex:w.ovEx?fd(w.ovEx[0],{day:'numeric',month:'long'}):''};
+  const S=[];const add=(html,auto=true)=>S.push({html,auto});
+  add(`<div class="kick">${t.kick}</div><h1>${t.s0[0]}</h1><p>${t.s0[1]}</p>`);
+  let a=t.s1(w,g);add(`<div class="kick">${t.kick}</div><div class="big">${N(w.nD)}</div><h2>${a[0]}</h2><p>${a[1]}</p>`);
+  a=t.s2(w,g);add(`<div class="kick">${t.kick}</div><h2>${a[0]}</h2><div class="balls">${w.f1.split('').map(d=>`<span>${d}</span>`).join('')}</div><p>${a[1]}</p>`);
+  a=t.s3(w);add(`<div class="kick">${t.kick}</div><h2>${a[0]}</h2><div class="big">${w.dTop}</div><div class="digits" id="dg"></div><p>${a[1]}</p>`);
+  a=t.s4(w);add(`<div class="kick">${t.kick}</div><div class="big">${N(w.twice)}</div><h2>${a[0]}</h2><p>${a[1]}</p>`);
+  if(w.ov!=null){a=t.s5(w,g);add(`<div class="kick">${t.kick}</div><div class="big">${N(w.ov)}</div><h2>${a[0]}</h2><p>${a[1]}</p>`);
+    a=t.s6(w);add(`<div class="kick">${t.kick}</div><div class="big">${N(w.all3)}</div><h2>${a[0]}</h2><p>${a[1]}</p>`)}
+  a=t.s7(w);add(`<div class="kick">${t.kick}</div><div class="big sm">RM${N(w.nD)}</div><h2>${a[0]}</h2><p>${a[1]}</p>`);
+  add(`<div class="kick">${t.kick}</div><h2>${t.you[0]}</h2><p>${t.you[1]}</p><div class="f"><input id="yn" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="${t.you[0]}"><button class="btn" id="yb">${t.chk}</button></div><div class="out" id="yo" aria-live="polite"></div>`,false);
+  add(`<div class="kick">${t.kick}</div><h2>${t.end[0]}</h2><p>${t.end[1]}</p><div class="acts"><button class="btn" id="sh">${t.share}</button><a class="btn g" id="wa" target="_blank" rel="noopener">${t.wa}</a></div><div class="acts"><a class="btn g" href="../">${t.spin}</a><a class="btn g" href="../quiz/">${t.quiz}</a></div><p id="cp"></p>`,false);
+  slides=S;
+  $('slides').innerHTML=S.map((s,i)=>`<section class="slide" aria-label="${i+1} / ${S.length}">${s.html}</section>`).join('');
+  $('bars').innerHTML=S.map(()=>'<i><b></b></i>').join('');
+  $('foot').textContent=t.foot;$('home').textContent='← '+(lang==='zh'?'4D好玩选号':lang==='ms'?'Pemilih 4D':'4D fun picker');
+  document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+  $('langs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  wire();go(cur,true);
+}
+function wire(){
+  const t=L[lang];
+  const dg=document.getElementById('dg');if(dg){const P=W.dP||[];dg.innerHTML=P.map((p,i)=>`<div class="${i===W.dTop?'hi':''}" style="height:${Math.max(10,Math.min(100,20+(p-9)*40))}%"><span>${i}</span></div>`).join('')}
+  const yb=$('yb');if(yb){const run=()=>{const n=$('yn').value.replace(/\D/g,'');if(n.length!==4){$('yo').textContent=t.youBad;return}
+    let k=0,lines=[];for(const g of W.games){for(const[d,s]of(Y[g.id]||[])){const a=s.match(/.{4}/g);a.forEach((x,i)=>{if(x===n){k++;const ti=i<3?i:(i<13?3:4);lines.push([d,t.youLine(GN[lang][g.id],fd(d),TIER[lang][ti])])}})}}
+    lines.sort((a,b)=>a[0]<b[0]?-1:1);
+    $('yo').innerHTML=t.youRes(n,k,(W.allNums||W.nums)/10000>=10?Math.round((W.allNums||W.nums)/10000):((W.allNums||W.nums)/10000).toFixed(1),lines.slice(-6).map(l=>l[1]));};
+    yb.onclick=run;$('yn').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')run()};$('yn').onclick=e=>e.stopPropagation()}
+  const url=location.origin+location.pathname;
+  const sh=$('sh');if(sh){sh.onclick=e=>{e.stopPropagation();if(navigator.share)navigator.share({title:'2026 Wrapped',text:t.shareText,url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t.shareText+' '+url);$('cp').textContent=t.copied}};
+    $('wa').href='https://wa.me/?text='+encodeURIComponent(t.shareText+' '+url);$('wa').onclick=e=>e.stopPropagation()}
+}
+function go(i,silent){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  document.querySelectorAll('.slide').forEach((s,k)=>s.classList.toggle('on',k===cur));
+  document.querySelectorAll('.bars b').forEach((b,k)=>{b.style.transition='none';b.style.width=k<cur?'100%':'0'});
+  clearTimeout(timer);
+  const bar=document.querySelectorAll('.bars b')[cur];
+  if(slides[cur]&&slides[cur].auto&&!reduce){requestAnimationFrame(()=>{bar.style.transition='width 6s linear';bar.style.width='100%'});timer=setTimeout(()=>go(cur+1),6000)}
+  else if(bar)bar.style.width='100%';
+  const it=!(slides[cur]&&slides[cur].auto);$('tl').hidden=it;$('tr').hidden=it;
+  $('prev').disabled=cur===0;$('next').disabled=cur===slides.length-1;
+}
+$('tl').onclick=()=>go(cur-1);$('tr').onclick=()=>go(cur+1);$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null;$('story').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('story').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1))},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer)});
+$('langs').querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(x){}build()});
+build();
+</script>
+</body></html>

@@ -18,3 +18,13 @@ A small static page in English, Malay and Chinese for a random four-digit pick, 
 - `data/`: the same draw history as CSV and JSON, 1 Jan 1992 to 13 Dec 2026 (5,762 draws). Draws since 2005 are mostly from the open [riverbird83/malaysia-4d](https://github.com/riverbird83/malaysia-4d) dataset (MIT licence). Draws from 1992 to 2004 are from go4d.my, which has no record of four draws from 1994 and 1996. These are unofficial copies, not checked against Damacai's official site. The 2020 and 2021 gaps are the lockdown pauses when no draws were held.
 
 Hosted with GitHub Pages from the `main` branch, root folder, at https://4d.kheai.com/.
+
+## Refreshing the draws from this repo alone
+
+Everything the refresh needs is in `build/`, so a refresh doesn't depend on any outside folder:
+
+1. Download `damacai_draws.csv`, `magnum_draws.csv` and `sportstoto_draws.csv` from https://raw.githubusercontent.com/riverbird83/malaysia-4d/main/data/ into an empty scratch folder.
+2. `python3 -I build/mt_data.py data/damacai_4d_history.json <scratch>/damacai_draws.csv <scratch>/magnum_draws.csv <scratch>/sportstoto_draws.csv <work>`
+3. `python3 -I build/check.py data/damacai_4d_history.json <work>` (stops if any game lost draws or a number looks wrong)
+4. `node build/build.js build/template.html <work>/damacai_4d_history.json . build/site.json`, then copy `<work>/damacai_4d_history.json` and `.csv` into `data/`.
+5. Commit with a message like "Add draws up to YYYY-MM-DD" and push to main. Keep CNAME.
